@@ -870,5 +870,21 @@ export const en = {
   "workspace.documents": "Academic documents",
   "workspace.technical": "Technical support",
   "workspace.scholarships": "Scholarships & support",
-  "workspace.changeCategory": "Change the category of the existing draft? Other information will be kept."
+  "workspace.changeCategory": "Change the category of the existing draft? Other information will be kept.",
+  "site.eyebrow": "BSU · Digital student services",
+  "site.heroTitle": "Connecting with your university, made easier.",
+  "site.heroDesc": "Submit requests, track responses and find answers with BİLİK AI. Your university is a step closer.",
+  "site.assurance": "Private-key tracking · Anonymous requests in eligible categories",
+  "site.mediaCaption": "University services in one place",
+  "site.servicesTitle": "How can we help you?",
+  "site.servicesDesc": "Choose a topic to start your request.",
+  "site.educationDesc": "Classes, grades and examinations",
+  "site.documentsDesc": "Certificates, transcripts and other documents",
+  "site.technicalDesc": "System access and technical issues",
+  "site.scholarshipsDesc": "Scholarships and student support",
+  "site.aiTitle": "Have a question? Start here.",
+  "site.aiText": "Find university information more easily. Ask about faculties, the library and student services.",
+  "site.footerDesc": "A digital request and information platform for students.",
+  "site.footerServices": "Services",
+  "site.footerSupport": "Contact and information"
 };

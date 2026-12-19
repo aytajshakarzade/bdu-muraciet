@@ -868,5 +868,21 @@ export const az = {
   "workspace.documents": "Akademik sənədlər",
   "workspace.technical": "Texniki dəstək",
   "workspace.scholarships": "Təqaüd və dəstək",
-  "workspace.changeCategory": "Mövcud qaralamanın kateqoriyasını dəyişmək istəyirsən? Digər məlumatlar saxlanacaq."
+  "workspace.changeCategory": "Mövcud qaralamanın kateqoriyasını dəyişmək istəyirsən? Digər məlumatlar saxlanacaq.",
+  "site.eyebrow": "BDU · Rəqəmsal tələbə xidmətləri",
+  "site.heroTitle": "Universitetlə əlaqə daha asandır.",
+  "site.heroDesc": "Müraciət edin, cavabları izləyin və BİLİK AI ilə suallarınıza cavab tapın. Universitetiniz bir addım yaxın.",
+  "site.assurance": "Məxfi açarla izləmə · Uyğun kateqoriyalarda anonim müraciət",
+  "site.mediaCaption": "Universitet xidmətləri bir məkanda",
+  "site.servicesTitle": "Sizə necə kömək edə bilərik?",
+  "site.servicesDesc": "Mövzunuzu seçin və müraciətə birbaşa başlayın.",
+  "site.educationDesc": "Dərslər, qiymətlər və imtahanlarla bağlı məsələlər",
+  "site.documentsDesc": "Arayışlar, transkriptlər və digər sənədlər",
+  "site.technicalDesc": "Sistemlərə giriş və texniki problemlər",
+  "site.scholarshipsDesc": "Təqaüdlər və tələbə dəstək məsələləri",
+  "site.aiTitle": "Sualın var? Buradan başla.",
+  "site.aiText": "Universitet məlumatlarını daha rahat tap. Fakültələr, kitabxana və tələbə xidmətləri barədə köməkçidən soruş.",
+  "site.footerDesc": "Tələbələr üçün rəqəmsal müraciət və məlumat platforması.",
+  "site.footerServices": "Xidmətlər",
+  "site.footerSupport": "Əlaqə və məlumat"
 };

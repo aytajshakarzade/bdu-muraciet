@@ -870,5 +870,21 @@ export const tr = {
   "workspace.documents": "Akademik belgeler",
   "workspace.technical": "Teknik destek",
   "workspace.scholarships": "Burs ve destek",
-  "workspace.changeCategory": "Mevcut taslağın kategorisini değiştirmek istiyor musun? Diğer bilgiler korunacak."
+  "workspace.changeCategory": "Mevcut taslağın kategorisini değiştirmek istiyor musun? Diğer bilgiler korunacak.",
+  "site.eyebrow": "BDÜ · Dijital öğrenci hizmetleri",
+  "site.heroTitle": "Üniversitenizle iletişim artık daha kolay.",
+  "site.heroDesc": "Başvuru gönderin, yanıtları takip edin ve BİLİK AI ile sorularınızı yanıtlayın. Üniversiteniz bir adım daha yakın.",
+  "site.assurance": "Gizli anahtarla takip · Uygun kategorilerde anonim başvuru",
+  "site.mediaCaption": "Üniversite hizmetleri tek yerde",
+  "site.servicesTitle": "Size nasıl yardımcı olabiliriz?",
+  "site.servicesDesc": "Konunuzu seçerek başvurunuza başlayın.",
+  "site.educationDesc": "Dersler, notlar ve sınavlar",
+  "site.documentsDesc": "Belgeler, transkriptler ve diğer evraklar",
+  "site.technicalDesc": "Sistem erişimi ve teknik sorunlar",
+  "site.scholarshipsDesc": "Burslar ve öğrenci destek konuları",
+  "site.aiTitle": "Sorunuz mu var? Buradan başlayın.",
+  "site.aiText": "Üniversite bilgilerine daha kolay ulaşın. Fakülteler, kütüphane ve öğrenci hizmetlerini asistana sorun.",
+  "site.footerDesc": "Öğrenciler için dijital başvuru ve bilgi platformu.",
+  "site.footerServices": "Hizmetler",
+  "site.footerSupport": "İletişim ve bilgi"
 };
