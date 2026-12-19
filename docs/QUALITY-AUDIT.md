@@ -12,7 +12,7 @@ Baza: `96a2864c6730c8d5443e5da87272ae554a4025bc` (istifadəçinin əvvəlki 3D d
 | P2 | Tez-tez istifadə olunan xidmətlərə keçid tələbədən əlavə addım tələb edirdi. | Ana səhifədə sürətli izləmə və kateqoriya üzrə birbaşa form seçimi. Mövcud 3D səhnə və brend saxlanılır. |
 | P2 | Mövcud olmayan maskot animasiya şəkilləri, lazımsız vaxtlayıcılar və təkrarlanan göstərici hərəkəti emalı. | Mövcud 3D obyektə vəziyyətə görə vizual effekt, artıq vaxtlayıcılar və olmayan fayl sorğuları silindi. |
 | P2 | Klaviatura ilə izləmə tablarının idarəsi, fokus, bəzi etiketlər və kiçik ekranlarda əməliyyat sahələri. | ARIA tab vəziyyəti, ox düymələri, fokus üslubu, aydın etiketlər, adaptiv ölçülər və `prefers-reduced-motion`. |
-| P2 | Manifestdə 512 px ikon mövcud deyildi; service worker köhnə keşdən və runtime konfiqurasiyasından istifadə edə bilərdi. | 512 px ikon, manifest və statik keş versiyası yeniləndi; runtime env, API və başqa origin sorğuları keşdən çıxarıldı. |
+| P2 | Service worker köhnə keşdən və runtime konfiqurasiyasından istifadə edə bilərdi; lokal nüsxədə 512 px ikon yox idi, GitHub bazasında orijinal 512 px ikonun mövcudluğu sonradan təsdiqləndi. | Orijinal 512 px ikon saxlanıldı, manifest və statik keş versiyası yeniləndi; runtime env, API və başqa origin sorğuları keşdən çıxarıldı. |
 | P3 | Səthi dizayn uyğunsuzluqları — ağır kölgələr, form elementləri və kart küncləri. | Lokal `polish.css`: vahid vizual ritm, daha aydın çağırışlar, 3D effekt və əsas struktur qorunub. |
 
 ## Təkrar yoxlama
