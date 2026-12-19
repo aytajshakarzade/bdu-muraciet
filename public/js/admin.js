@@ -1,7 +1,6 @@
 /**
  * BDU Müraciət Sistemi — İdarəetmə paneli
  * ------------------------------------------------------------------
- * Giriş: istifadəçi adı "torrent", şifrə "0618" (SHA-256 heşləri yoxlanılır).
  * Sessiya sessionStorage-da saxlanılır; "Çıxış" düyməsi ilə bağlanır.
  *
  * İmkanlar: idarə lövhəsi, müraciətlər (filtr/sıralama/prioritet/son tarix/dövr),
@@ -34,7 +33,7 @@ import { t, applyTranslations, initLangSelect, onLangChange } from './i18n/index
 
 const ADMIN_CREDENTIALS = {
   usernameHash: 'cad4058f8c157d4d98682319b31129b4a48d3bd2d7a563149338370c0785c381',
-  passwordHash: '3d1d6f19aaabe37e908b01aabe9314e61efc9d3e3db37c2f45926f08c11d6cbe'
+  passwordHash: null
 };
 
 const SESSION_KEY = 'bdu_admin_session_v1';
@@ -138,6 +137,7 @@ async function handleLoginSubmit(e) {
   const btn = $('#login-submit');
   const username = (userInput?.value || '').trim();
   const password = passInput?.value || '';
+  if (!ADMIN_CREDENTIALS.passwordHash) { alert("Admin girişi deaktivdir."); return; }
 
   setLoginError('');
 
