@@ -1,6 +1,20 @@
 # BDU Müraciət Sistemi
 
-## Cari versiya
+## v4.0 — Professional upgrade (staging/PR)
+
+Bu versiyada məxfi izləmə açarı, təsdiqlənmiş hesab sahibliyi, fərdi admin rolları və şöbə üzrə giriş, SLA eskalasiyası, audit tarixçəsi, yeni responsive portal və dashboard, şifrəli backup və izolyasiya olunmuş testlər təqdim olunur.
+
+**Vacib:** Bu versiyanı mövcud canlı xidmətə birbaşa deploy etməyin. Server açarlarını, məlumatların ehtiyat nüsxəsini və köhnə müraciətlərin təhlükəsiz keçidini əvvəlcə yoxlayın. Ətraflı: [v4 deploy və miqrasiya planı](docs/DEPLOYMENT-V4.md).
+
+```bash
+npm ci
+npm ci --prefix server
+npm test
+npx playwright install --with-deps chromium
+npm run test:e2e
+```
+
+## Əvvəlki canlı versiya (v3; arxiv məlumatı)
 
 - [Tələbə portalı](https://bdu-muraciet-fsjm.onrender.com) və [admin paneli](https://bdu-muraciet-desk.onrender.com)
 - İdarəetmə paneli və API `server/` qovluğundan işləyir. Render-də build əmri `npm ci --prefix server --omit=dev`, start əmri `node server/index.mjs`.

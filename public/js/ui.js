@@ -76,7 +76,7 @@ export function setLoading(button, loading) {
 export function clearErrors(form) {
   if (!form) return;
   form.querySelectorAll('.field-error').forEach((el) => { el.textContent = ''; });
-  form.querySelectorAll('.invalid').forEach((el) => el.classList.remove('invalid'));
+  form.querySelectorAll('.invalid').forEach((el) => {el.classList.remove('invalid');el.removeAttribute('aria-invalid');});
 }
 
 const FIELD_ID_MAP = { full_name: 'name', study_level: 'level' };
@@ -89,11 +89,13 @@ export function showFieldErrors(form, errors) {
     if (err) err.textContent = message;
     const inputName = key === 'contact' ? 'email' : key;
     const input = form.querySelector(`[name="${inputName}"]`) || document.getElementById(`f-${errId}`);
-    if (input) input.classList.add('invalid');
+    if (input) {input.classList.add('invalid');input.setAttribute('aria-invalid','true');if(err)input.setAttribute('aria-describedby',err.id);}
   });
   const first = form.querySelector('.field-error:not(:empty)');
   if (first) {
     const field = first.closest('.field') || first;
-    field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    field.scrollIntoView({ behavior: 'auto', block: 'center' });
+    const control=field.querySelector('input, select, textarea')||form.querySelector('[aria-invalid=true]');
+    control?.focus({preventScroll:true});
   }
 }

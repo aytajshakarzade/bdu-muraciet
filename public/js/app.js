@@ -24,7 +24,7 @@ import {
 import {
   createAppeal, verifyAppealAccess, appendToAppeal,
   downloadAttachment, pingAi,
-  listSavedAppeals, saveLocalAppeal, removeLocalAppeal, linkAppealToUser,
+  listSavedAppeals, saveLocalAppeal, removeLocalAppeal, rememberAccess,
   searchAppealsByEmail
 } from './store.js';
 import { getSuggestedQuestions, answerQuestion } from './chatbot.js';
@@ -295,6 +295,7 @@ function renderRoutePreview() {
 }
 
 function initApplyForm() {
+  try{localStorage.removeItem(CONFIG.storageKeys.draft);localStorage.removeItem(CONFIG.storageKeys.myAppeals)}catch{}
   fillCategorySelect();
   fillSelect(
     $('#f-faculty'),
@@ -418,6 +419,7 @@ function initApplyForm() {
     setTrackTab('code');
     const codeInput = $('#track-code');
     if (codeInput) codeInput.value = res.code;
+    $('#track-access-key').value=res.accessKey||'';
     $('#track-form')?.requestSubmit();
   });
   $('#success-new-btn')?.addEventListener('click', () => resetApply());
@@ -600,7 +602,7 @@ function showDraft(visible) {
 function saveDraft() {
   try {
     const d = collectApplyData();
-    localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...d, step: state.apply.step, saved_at: Date.now() }));
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ category:d.category,faculty:d.faculty,study_level:d.study_level,priority:d.priority,anonymous:d.anonymous, saved_at: Date.now() }));
     showDraft(true);
   } catch {
     /* brauzer yaddaşı əlçatan deyilsə keç */
@@ -610,7 +612,7 @@ function saveDraft() {
 function restoreDraft() {
   let draft = null;
   try {
-    draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null');
   } catch {
     draft = null;
   }
@@ -645,7 +647,7 @@ function restoreDraft() {
 
 function clearDraft() {
   showDraft(false);
-  try { localStorage.removeItem(DRAFT_KEY); } catch { /* */ }
+  try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* */ }
 }
 
 async function submitAppeal() {
@@ -670,6 +672,7 @@ async function submitAppeal() {
       const errEl = document.getElementById('f-type-error');
       if (errEl) errEl.textContent = errors.anonymous;
     }
+    form.querySelector('[aria-invalid=true],.is-invalid')?.focus();
     showToast(t('apply.checkFields'), 'error');
     return;
   }
@@ -695,16 +698,11 @@ async function submitAppeal() {
       attachments: []
     };
 
-    const { appeal } = await createAppeal({...payload,consent:data.consent}, state.apply.files);
+    const { appeal,accessKey } = await createAppeal({...payload,consent:data.consent}, state.apply.files);
 
     saveLocalAppeal({ code: appeal.code, subject: appeal.subject, created_at: appeal.created_at });
-    // Giriş edilmiş istifadəçi üçün müraciəti hesaba bağlayırıq (RLS: yalnız öz id-si)
-    try {
-      const auth = getAuthState();
-      if (!data.anonymous && auth?.user && auth.user.id) await linkAppealToUser(auth.user.id, appeal.code);
-    } catch { /* əlaqə yaradılmadısa əsas axın davam edir */ }
-
-    state.apply.lastResult = { code: appeal.code };
+    rememberAccess(appeal.code,accessKey);
+    state.apply.lastResult = { code: appeal.code,accessKey };
     state.apply.files = [];
     renderAttachmentList();
     clearDraft();
@@ -712,6 +710,7 @@ async function submitAppeal() {
     const success = $('#apply-success');
     if (success) {
       $('#success-code').textContent = appeal.code;
+      $('#success-access-key').textContent=accessKey||'—';
       success.hidden = false;
       form.hidden = true;
       $('#apply-stepper').hidden = true;
@@ -823,6 +822,7 @@ function initTrack() {
       const codeInput = $('#track-code');
       if (codeInput) codeInput.value = item.dataset.savedCode;
       state.track.code = item.dataset.savedCode;
+      $('#track-access-key').value='';
       setTrackTab('code');
       runTrackLookup();
     });
@@ -977,7 +977,7 @@ async function runTrackLookup() {
 
   setLoading(btn, true);
   try {
-    const res = await verifyAppealAccess(code);
+    const res = await verifyAppealAccess(code,$('#track-access-key')?.value.trim());
     if (!res.ok) {
       if (errEl) errEl.textContent = res.reason || t('track.failed');
       $('#track-result').hidden = true;
@@ -1060,6 +1060,8 @@ function renderTrackResult() {
   renderProcessDetails(appeal, status);
 
   // Müraciət kodu
+  const sla=document.getElementById('track-sla');
+  if(sla)sla.textContent=appeal.sla_due_at?'Hədəf baxılma müddəti: '+formatDate(appeal.sla_due_at):'';
   const keyCode = $('#track-key-code');
   if (keyCode) keyCode.textContent = appeal.code;
 
@@ -1557,6 +1559,7 @@ function init() {
     navigate('track');
     setTrackTab('code');
     $('#track-code').value=link.dataset.myAppeal;
+    $('#track-access-key').value='';
     runTrackLookup();
   });
   initCopyButtons();

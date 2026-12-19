@@ -200,63 +200,18 @@ grant usage, select on all sequences in schema public to authenticated;
 --      • settings/app.json             — oxumaq, yazmaq
 --    Siyasətlər YALNIZ "bdu-muraciet" bucket-i ilə məhdudlaşır.
 -- ============================================================================
-do $$
-begin
-  -- RLS-in aktiv olduğundan əmin ol (Supabase-də standart olaraq aktivdir)
-  begin
-    alter table storage.objects enable row level security;
-  exception when insufficient_privilege then
-    raise notice 'storage.objects üçün RLS-i aktiv etmək mümkün olmadı (artıq aktivdir).';
-  end;
-
-  if not exists (
-    select 1 from pg_policies
-    where schemaname = 'storage' and tablename = 'objects' and policyname = 'bdu_muraciet_select'
-  ) then
-    execute $pol$
-      create policy bdu_muraciet_select on storage.objects
-        for select to anon, authenticated
-        using (bucket_id = 'bdu-muraciet')
-    $pol$;
-  end if;
-
-  if not exists (
-    select 1 from pg_policies
-    where schemaname = 'storage' and tablename = 'objects' and policyname = 'bdu_muraciet_insert'
-  ) then
-    execute $pol$
-      create policy bdu_muraciet_insert on storage.objects
-        for insert to anon, authenticated
-        with check (bucket_id = 'bdu-muraciet')
-    $pol$;
-  end if;
-
-  if not exists (
-    select 1 from pg_policies
-    where schemaname = 'storage' and tablename = 'objects' and policyname = 'bdu_muraciet_update'
-  ) then
-    execute $pol$
-      create policy bdu_muraciet_update on storage.objects
-        for update to anon, authenticated
-        using (bucket_id = 'bdu-muraciet')
-        with check (bucket_id = 'bdu-muraciet')
-    $pol$;
-  end if;
-
-  if not exists (
-    select 1 from pg_policies
-    where schemaname = 'storage' and tablename = 'objects' and policyname = 'bdu_muraciet_delete'
-  ) then
-    execute $pol$
-      create policy bdu_muraciet_delete on storage.objects
-        for delete to anon, authenticated
-        using (bucket_id = 'bdu-muraciet')
-    $pol$;
-  end if;
-exception when insufficient_privilege then
-  raise notice 'Storage siyasətlərini SQL ilə yaratmaq mümkün olmadı. Supabase Dashboard → Storage → Policies bölməsindən "bdu-muraciet" bucket-i üçün SELECT/INSERT/UPDATE/DELETE siyasətlərini anon və authenticated rollarına əlavə edin.';
-end
-$$;
+-- Access to tickets/files is server-only (apply production-private.sql to existing installations).
+drop policy if exists bdu_muraciet_select on storage.objects;
+drop policy if exists bdu_muraciet_insert on storage.objects;
+drop policy if exists bdu_muraciet_update on storage.objects;
+drop policy if exists bdu_muraciet_delete on storage.objects;
+drop policy if exists bdu_private_bucket on storage.objects;
+create policy bdu_private_bucket on storage.objects as restrictive
+ for all to anon, authenticated using (bucket_id <> 'bdu-muraciet')
+ with check (bucket_id <> 'bdu-muraciet');
+update storage.buckets set public=false where id='bdu-muraciet';
+revoke insert, update on public.user_appeals from authenticated;
+drop policy if exists user_appeals_insert_own on public.user_appeals;
 
 -- ============================================================================
 -- 7) Yoxlama (nəticə cədvəli qaytarır)

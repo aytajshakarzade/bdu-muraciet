@@ -15,7 +15,7 @@ import {
   initAuth, getAuthState, subscribeAuth, signIn, signUp, signOut,
   requestPasswordReset, updatePassword, updateProfile, clearRecovery
 } from './auth.js';
-import { listUserAppeals } from './store.js';
+import { listUserAppeals,clearPrivateSession } from './store.js';
 import { escapeHtml, formatDate, truncate } from './utils.js';
 import { $, showToast, setLoading } from './ui.js';
 import { t, onLangChange } from './i18n/index.js';
@@ -597,6 +597,7 @@ async function handleFormSubmit(id, form) {
 
 async function doLogout() {
   const res = await signOut();
+  if(res.ok)clearPrivateSession();
   if (!res.ok) {
     showToast(res.message, 'error');
     return;

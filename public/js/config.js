@@ -30,7 +30,7 @@ export const CONFIG = {
     name: 'BDU Müraciət Sistemi',
     organization: 'Bakı Dövlət Universiteti',
     shortName: 'BDU Müraciət',
-    version: '3.0.0'
+    version: '4.0.0'
   },
 
   supabase: {
@@ -48,6 +48,8 @@ export const CONFIG = {
     sqlEditorUrl: 'https://supabase.com/dashboard/project/oiarsdlsfcrlanjfuwkh/sql/new'
   },
 
+  api: { baseUrl: String(ENV.API_BASE_URL || 'https://bdu-muraciet-desk.onrender.com') },
+
   auth: {
     /** Sessiya localStorage-da bu açarla saxlanılır (səhifə yenilənəndə qalır) */
     storageKey: 'bdu-auth-token',
@@ -64,7 +66,7 @@ export const CONFIG = {
    * yerli bilik bazasından verir.
    */
   ai: {
-    baseUrl: '',
+    baseUrl: String(ENV.AI_BASE_URL || ''),
     timeoutMs: 25000,
     healthTimeoutMs: 4000
   },

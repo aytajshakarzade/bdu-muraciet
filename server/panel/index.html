@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>BDU · İdarəetmə paneli</title>
 <link rel="icon" href="/img/favicon.png">
-<link rel="stylesheet" href="/css/all.min.css"><link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/portal.css"><link rel="stylesheet" href="/desk.css">
+<link rel="stylesheet" href="/css/all.min.css"><link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/portal.css"><link rel="stylesheet" href="/css/campus-3d.css"><link rel="stylesheet" href="/css/refine.css"><link rel="stylesheet" href="/desk.css">
 <script src="/lib/chart.umd.min.js" defer></script><script type="module" src="/desk.js"></script>
 </head>
 <body>
@@ -16,16 +16,17 @@
 <form id="login" hidden>
 <img width="148" src="/img/buddy.webp" alt="">
 <h1>Admin girişi</h1><p>Gələn müraciətləri idarə etmək üçün daxil ol.</p>
+<label>İstifadəçi adı<input type="text" id="username" required autocomplete="username" maxlength="64" placeholder="admin"></label>
 <label>Admin şifrəsi<input type="password" id="password" required autocomplete="current-password"></label>
 <button class="primary">Daxil ol <i class="fa-solid fa-arrow-right"></i></button>
 </form>
 <div role="status" id="notice">Bağlanır…</div>
 <section id="inbox" hidden>
-<div class="row top"><h1>Müraciətlər</h1><div class="row"><small id="sync"></small><button id="reload" aria-label="Siyahını yenilə"><i class="fa-solid fa-rotate"></i></button></div></div>
-<div class="desk-tabs"><button id="queueTab" aria-pressed="true">Müraciətlər</button><button id="reportTab" aria-pressed="false">✦ Analitika</button></div><section id="report" hidden><div class="desk-tabs"><select id="range" aria-label="Dövr"><option value="7">Son 7 gün</option><option value="30">Son 30 gün</option><option value="0">Bütün dövr</option></select><button id="pdf">PDF</button><button id="excel">Excel</button></div><div id="graphs"></div></section><div id="mail"><div id="alerts" role="status"></div><div id="stats"></div>
+<div class="row top"><h1>Müraciətlər</h1><div class="row"><small id="staff-role"></small><small id="sync"></small><button id="reload" aria-label="Siyahını yenilə"><i class="fa-solid fa-rotate"></i></button></div></div>
+<div class="desk-tabs"><button id="queueTab" aria-pressed="true">Müraciətlər</button><button id="reportTab" aria-pressed="false">Analitika</button><button id="staffTab" type="button" hidden aria-pressed="false">İdarəetmə</button></div><section id="report" hidden><div class="desk-tabs"><select id="range" aria-label="Dövr"><option value="7">Son 7 gün</option><option value="30">Son 30 gün</option><option value="0">Bütün dövr</option></select><button id="pdf">PDF</button><button id="excel">Excel</button></div><div id="graphs"></div></section><section id="staff-panel" hidden><article class="admin-records"><h2>Əməkdaşlar və rollar</h2><p>Fərdi hesablar təhlükəsiz server konfiqurasiyası ilə idarə olunur.</p><div id="staff-list"></div></article><article class="admin-records"><h2>Son əməliyyatlar</h2><div id="audit-list"></div></article></section><div id="mail"><div id="alerts" role="status"></div><div id="stats"></div>
 <div class="columns">
 <section class="queue">
-<div class="tools"><input id="search" type="search" placeholder="Kod, ad və ya mövzu axtar" aria-label="Axtar"><select id="filter" aria-label="Status filtri"></select></div>
+<div class="tools"><input id="search" type="search" placeholder="Kod, ad və ya mövzu axtar" aria-label="Axtar"><select id="filter" aria-label="Status filtri"></select><select id="sla-filter" aria-label="SLA filtri"><option value="">Bütün müddətlər</option><option value="overdue">Gecikmiş</option><option value="due_soon">Yaxınlaşan</option><option value="on_track">Vaxtında</option><option value="closed">Bağlanmış</option></select></div>
 <div id="tickets"></div>
 </section>
 <section class="reader" id="reader">

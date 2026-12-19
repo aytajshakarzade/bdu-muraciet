@@ -17,6 +17,7 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/css/bilik.css">
   <link rel="stylesheet" href="/css/campus-3d.css">
+  <link rel="stylesheet" href="/css/refine.css">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Əsas məzmuna keç</a>
@@ -119,6 +120,11 @@
           <div class="welcome-copy">
             <div class="hello"><span aria-hidden="true">👋</span> <span data-i18n="portal.hello"></span></div>
             <h1 data-i18n-html="portal.head"></h1>
+            <p class="hero-desc" data-i18n="v4.heroDesc">Müraciətini göndər, aidiyyəti struktur bölməyə çatdır və gedişatını izlə.</p>
+            <div class="hero-actions">
+              <a href="/apply" class="primary-link" data-i18n="v4.newAppeal">Yeni müraciət</a>
+              <a href="/track" class="secondary-link" data-i18n="v4.trackAppeal">Statusu izlə</a>
+            </div>
             <form id="ask" autocomplete="off">
               <svg aria-hidden="true"
   class="lucide lucide-sparkles"
@@ -542,7 +548,7 @@
             <div class="consent-row">
               <label class="checkbox-row" for="f-consent">
                 <input type="checkbox" id="f-consent" name="consent">
-                <span><span data-i18n="apply.consent">Məlumatlarımın müraciətə baxılması məqsədilə emal edilməsinə razıyam.</span> <span class="req">*</span></span>
+                <span><span data-i18n="apply.consent">Məlumatlarımın müraciətə baxılması məqsədilə emal edilməsinə razıyam.</span> <a href="/privacy.html" target="_blank" rel="noopener" data-i18n="v4.privacy">Məxfilik</a> <span class="req">*</span></span>
               </label>
               <p class="field-error" id="f-consent-error" role="alert"></p>
             </div>
@@ -579,19 +585,24 @@
         <section class="success-card" id="apply-success" hidden aria-live="polite">
           <div class="success-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
           <h2 data-i18n="apply.successTitle">Müraciətiniz qeydə alındı!</h2>
-          <p class="muted" data-i18n="apply.successDesc">Zəhmət olmasa aşağıdakı kodu təhlükəsiz yerdə saxlayın. O, müraciətin statusunu izləmək üçün lazımdır.</p>
+          <p class="muted" data-i18n="v4.successDesc">Müraciət nömrəsi və məxfi açar ilə statusu izləyə bilərsiniz.</p>
 
-          <div class="credential-grid credential-grid--single">
+          <div class="credential-grid">
             <div class="credential-box">
               <span class="credential-label" data-i18n="apply.codeLabel">Müraciət kodu</span>
               <code id="success-code">—</code>
               <button type="button" class="btn btn-outline btn-sm" data-copy-target="success-code"><i class="fa-regular fa-copy" aria-hidden="true"></i> <span data-i18n="apply.copy">Kopyala</span></button>
             </div>
+            <div class="credential-box">
+              <span class="credential-label" data-i18n="v4.accessKey">Məxfi giriş açarı</span>
+              <code id="success-access-key">—</code>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-target="success-access-key"><i class="fa-regular fa-copy" aria-hidden="true"></i> <span data-i18n="apply.copy">Kopyala</span></button>
+            </div>
           </div>
 
           <div class="notice notice-warning">
             <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-            <p data-i18n="apply.warnOnce">Bu məlumat yalnız bir dəfə göstərilir. Kod itirildikdə müraciəti izləmək mümkün olmayacaq.</p>
+            <p data-i18n="v4.keyWarning">Kodu və məxfi açarı ayrı, təhlükəsiz yerdə saxlayın. Açar yalnız bu ekranda göstərilir.</p>
           </div>
 
           <div class="success-actions">
@@ -640,6 +651,11 @@
               <input type="text" id="track-code" name="code" data-i18n-placeholder="track.codePh" placeholder="BDU-2026-ABC123" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
               <p class="hint" data-i18n="track.codeHint">Kodu müraciət göndərildikdə aldığınız ekranda görə bilərsiniz.</p>
             </div>
+            <div class="field">
+              <label for="track-access-key" data-i18n="v4.accessKey">Məxfi giriş açarı</label>
+              <input type="password" id="track-access-key" autocomplete="off" maxlength="32" spellcheck="false" autocapitalize="characters">
+              <p class="hint" data-i18n="v4.keyHint">Yeni müraciətlərdə kodla birlikdə tələb olunur. Təsdiqlənmiş bağlı hesab üçün vacib deyil.</p>
+            </div>
             <p class="field-error" id="track-error" role="alert"></p>
             <div class="form-actions">
               <button type="submit" class="btn btn-primary" id="track-submit">
@@ -685,7 +701,7 @@
               <span class="badge" id="track-status-badge">—</span>
             </div>
             <div id="tracking-tools"></div>
-            <div class="track-meta" id="track-meta"></div>
+            <p id="track-sla" role="status" class="muted small"></p><div class="track-meta" id="track-meta"></div>
             <div class="progress" id="track-progress" aria-label="Müraciətin gedişatı"></div>
           </div>
 
@@ -760,7 +776,7 @@
         <a href="/apply" data-i18n="nav.apply">Sorğu göndər</a>
         <a href="/track" data-i18n="nav.track">İzləmə</a>
         <a href="/account" data-i18n="nav.account">Hesab</a>
-        <a href="https://bdu-muraciet-desk.onrender.com/" target="_blank" rel="noopener noreferrer">Admin paneli ↗</a>
+        <a href="/privacy.html" data-i18n="v4.privacy">Məxfilik</a>
       </nav>
       <div class="footer-contact">
         <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span data-i18n="footer.address">Akademik Zahid Xəlilov küçəsi 33, Bakı</span></p>

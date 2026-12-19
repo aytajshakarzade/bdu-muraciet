@@ -6,7 +6,8 @@ import confetti from '/vendor/confetti.mjs'
 const $=id=>document.getElementById(id)
 const safety='Dərhal təhlükə varsa, təhlükəsiz yerə keç və 112-yə zəng et. Portal təcili yardım xidməti deyil.'
 let api,pose='',talking=false,face='',blink=false,install,activeMic
-const settings=JSON.parse(localStorage.getItem('bilik-prefs')||'{}')
+let settings={}
+try{settings=JSON.parse(localStorage.getItem('bilik-prefs')||'{}')||{}}catch{}
 const reduced=()=>settings.still||matchMedia('(prefers-reduced-motion: reduce)').matches
 const art=n=>n?'/img/poses/pose-'+n+'.webp':'/img/scholar.webp'
 function paint(){

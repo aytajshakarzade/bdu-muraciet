@@ -1,0 +1,61 @@
+/* BİLİK AI 4.0 — restrained university service design */
+:root{--radius-lg:18px;--radius-sm:10px;--shadow-sm:0 3px 16px #1837500a;--shadow:0 8px 30px #18375012;--action:#175474;--display:Inter,system-ui,sans-serif}
+:root[data-theme=light]{--bg:#f6f8fa;--card:#fff;--panel:#edf5f7;--ink:#163245;--ink-soft:#395465;--muted:#526876;--accent:#155777;--line:#d8e2e8;--line-soft:#e7edf1;--field:#f8fafc;--blue-50:#edf5f7;--blue-100:#dbeaf0;--blue-200:#b6d1de;--header-bg:#fff}
+:root[data-theme=dark]{--bg:#101c27;--card:#172b3a;--field:#11212e;--panel:#1b3445;--ink:#f3f7fa;--ink-soft:#d1e2ed;--muted:#b6c9d5;--accent:#a7d9ee;--line:#385268;--line-soft:#2e4557;--blue-50:#24475c;--blue-100:#2a5066;--header-bg:#172b3a}
+body{background:var(--bg)}
+#site-header{box-shadow:none}
+#site-header #main-nav{background:transparent;border:0;gap:6px}
+#site-header #main-nav a{border-radius:10px;font-weight:650}
+#site-header #main-nav a.active{box-shadow:none;background:var(--action)}
+#site-header .header-tools button,#site-header #lang-select{border-radius:10px}
+.brand-logo{filter:none}
+.desk{padding-block:28px 65px}
+.welcome{background:linear-gradient(115deg,var(--card) 10%,var(--panel) 100%);border:1px solid var(--line);box-shadow:var(--shadow-sm);border-radius:22px;min-height:350px;padding:36px 4.5%;perspective:none}
+:root[data-theme=dark] .welcome{background:linear-gradient(115deg,var(--card),var(--panel));border-color:var(--line)}
+.welcome:before,.scholar:before,.twinkle{display:none}
+.welcome h1{font-size:clamp(34px,3.9vw,53px);letter-spacing:-.04em;line-height:1.09;font-weight:750;margin:9px 0 13px;max-width:650px}
+.welcome h1 span{color:var(--accent)}
+.welcome-copy{width:60%}
+.welcome .hello{font-weight:650;color:var(--muted);font-size:.92rem}
+.hero-desc{font-size:1rem;line-height:1.55;color:var(--ink-soft);max-width:540px;margin:0 0 20px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:23px}
+.hero-actions a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 16px;border:1px solid var(--action);border-radius:10px;font-weight:650;font-size:.9rem}
+.hero-actions .primary-link{background:var(--action);color:#fff}
+.hero-actions .secondary-link{color:var(--accent);border-color:var(--line);background:var(--card)}
+.scholar{width:37%;padding:0;perspective:none;transform:none}
+.scholar img{max-height:300px;object-fit:contain;filter:drop-shadow(0 12px 18px #173c6120);transform:none}
+.scholar:hover img{transform:none}
+#ask{border-radius:12px;box-shadow:none;border:1px solid var(--line);max-width:510px}
+#ask button,#main .btn-primary,#chat-send{background:var(--action);box-shadow:none;border-radius:10px;color:white}
+#ask input{min-width:0}
+.topics button{border:1px solid var(--line);background:var(--card);border-radius:8px}
+.service-title{margin-block:30px 14px}
+.service-title h2,.answers h2{font-size:1.42rem;font-weight:750}
+.service{border-radius:15px;box-shadow:var(--shadow-sm);padding:22px 17px;gap:14px;transform:none;min-height:112px}
+.service:before{opacity:.12}
+.service:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.service img{width:20%;max-width:65px;filter:none}
+.service strong{font-size:1.02rem;font-weight:750}
+.service small{font-size:.83rem}
+.page-head{background:var(--panel);border:1px solid var(--line);box-shadow:none;border-radius:16px;min-height:115px;margin-bottom:22px;padding-block:23px}
+.page-head h1{font-weight:750}
+.page-head .page-art{max-width:92px;filter:none}
+#main .form-card,#main .card,#main .success-card,#home-faq details,.process-card{box-shadow:var(--shadow-sm);border-radius:14px}
+#main .form-card{width:100%}
+#main .field :is(input,textarea,select){border-radius:9px}
+#main .stepper li,.account-tab,.track-tab,.btn{border-radius:10px}
+#track-tabs,.track-form,.track-help{max-width:none}
+#view-account:has(.account-card):not(:has(.account-grid)) #account-content{max-width:590px;margin:0 auto}
+#view-account:has(.account-card):not(:has(.account-grid)) .account-card{max-width:100%}
+#view-account .account-tabs{justify-content:center}
+.credential-box code{overflow-wrap:anywhere;white-space:normal;max-width:100%;font-size:clamp(.8rem,2vw,1rem)}
+#chat-panel{border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+#chat-panel .chat-header,#chat-panel .chat-msg-user .chat-bubble{background:var(--action)}
+:root[data-theme=light] #chat-messages,:root[data-theme=dark] #chat-messages{background:var(--bg)}
+#chat-launcher{box-shadow:0 5px 18px #12385428}
+.site-footer{border-top:1px solid var(--line)}
+.privacy-page{max-width:780px;margin:32px auto;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--ink);line-height:1.7}
+.privacy-page h1{font-size:2rem}.privacy-page h2{font-size:1.25rem;margin-top:25px}
+@media(max-width:760px){.welcome{padding:24px;min-height:0}.welcome-copy{width:100%}.scholar{width:32%;align-self:center}.welcome h1{font-size:32px}.hero-desc{font-size:.93rem}.hero-actions{margin-bottom:16px}.services .service{min-height:90px}.service img{width:52px}.page-head{min-height:100px}}
+@media(max-width:550px){.welcome{display:block;padding:22px 18px}.welcome-copy{width:100%}.scholar{display:none}.hero-actions a{flex:1;justify-content:center;font-size:.8rem;padding:12px 9px}.welcome h1{font-size:31px}.desk{padding-top:16px}.service{padding:15px}.privacy-page{margin:16px;padding:18px}.page-head .page-art{max-width:64px}.credential-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

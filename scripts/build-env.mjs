@@ -29,9 +29,13 @@ function clean(value) {
 }
 
 const url = clean(process.env.SUPABASE_URL) || FALLBACK_URL;
+const api = clean(process.env.API_BASE_URL) || 'https://bdu-muraciet-desk.onrender.com';
+if(!/^https:\/\//.test(api)&&!(process.env.NODE_ENV==='test'&&/^http:\/\/127\.0\.0\.1:/.test(api)))throw Error('Invalid API_BASE_URL');
+const ai = clean(process.env.AI_BASE_URL);
+if(ai&&!/^https:\/\//.test(ai))throw Error('Invalid AI_BASE_URL');
 const key = clean(process.env.SUPABASE_PUBLISHABLE_KEY) || clean(process.env.SUPABASE_ANON_KEY) || FALLBACK_KEY;
 
-if (/sb_secret_/i.test(key)) {
+if (/sb_secret_/i.test(key) || (()=>{try{return JSON.parse(Buffer.from(key.split('.')[1],'base64url')).role==='service_role'}catch{return false}})()) {
   console.error('[build-env] XƏTA: SUPABASE_PUBLISHABLE_KEY kimi secret/service_role açarı verilib. Frontend-də yalnız publishable/anon açarı istifadə olunmalıdır.');
   process.exit(1);
 }
@@ -58,6 +62,8 @@ const content = `/**
  */
 (function () {
   var env = {
+    API_BASE_URL: ${JSON.stringify(api)},
+    AI_BASE_URL: ${JSON.stringify(ai)},
     SUPABASE_URL: ${JSON.stringify(url)},
     SUPABASE_PUBLISHABLE_KEY: ${JSON.stringify(key)}
   };

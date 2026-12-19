@@ -13,6 +13,8 @@ Endpoint-lər:
 from __future__ import annotations
 
 import html
+import hmac
+import hashlib
 import json
 import os
 import re
@@ -23,9 +25,9 @@ from email.utils import formataddr
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Header
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -92,6 +94,12 @@ else:
     kb_matrix = None
 
 TICKETS: List[Dict] = []
+TICKET_SEQUENCE = 0
+FEATURE_SALT = os.urandom(32)
+
+def fingerprint(text: str) -> str:
+    words = re.findall(r"[^\W_]+", text.casefold(), flags=re.UNICODE)
+    return " ".join(hmac.new(FEATURE_SALT, w.encode(), hashlib.sha256).hexdigest()[:16] for w in words[:500])
 
 
 # ---------------------------------------------------------------------------
@@ -133,7 +141,7 @@ def _reply_email_body(code: str, subject: str, text: str, from_label: str) -> tu
         f"«{code}» kodlu müraciətiniz üzrə cavab:\n\n"
         f"{text}\n\n"
         f"Müraciətin mövzusu: {subject or '—'}\n"
-        f"Statusu izləmək üçün saytda kodu və PIN-i daxil edin.\n\n"
+        f"Statusu izləmək üçün portalda müraciət kodu və məxfi açarından istifadə edin.\n\n"
         f"{from_label or 'BDU Müraciət Sistemi'}\n"
     )
 
@@ -152,7 +160,7 @@ def _reply_email_body(code: str, subject: str, text: str, from_label: str) -> tu
         {safe_text}
       </div>
       <p style="margin:16px 0 0;font-size:12px;color:#66768a;">Müraciətin mövzusu: {safe_subject or '—'}</p>
-      <p style="margin:6px 0 0;font-size:12px;color:#66768a;">Statusu izləmək üçün saytda kodu və PIN-i daxil edin.</p>
+      <p style="margin:6px 0 0;font-size:12px;color:#66768a;">Statusu izləmək üçün portalda müraciət kodu və məxfi açarından istifadə edin.</p>
     </div>
     <p style="text-align:center;font-size:11px;color:#8ea3b8;margin-top:14px;">Bu məktub avtomatik göndərilib, cavab yazmağa ehtiyac yoxdur.</p>
   </div>
@@ -180,10 +188,9 @@ def send_email(to_addr: str, subject_line: str, plain: str, body_html: str) -> N
 
     with smtplib.SMTP(cfg["host"], port, timeout=20) as smtp:
         if cfg["starttls"]:
-            try:
-                smtp.starttls(context=ssl.create_default_context())
-            except smtplib.SMTPException:
-                pass
+            smtp.starttls(context=ssl.create_default_context())
+        else:
+            raise RuntimeError("SMTP must use TLS")
         if cfg["user"]:
             smtp.login(cfg["user"], cfg["password"])
         smtp.send_message(msg)
@@ -193,15 +200,15 @@ app = FastAPI(title="BDU AI Köməkçi API", version="2.1.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[os.environ.get("PORTAL_ORIGIN", "https://bdu-muraciet-fsjm.onrender.com")],
     allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["content-type", "authorization"],
 )
 
 
 class TicketRequest(BaseModel):
-    text: str
+    text: str = Field(min_length=1, max_length=5000)
 
 
 def _is_blocked(text: str) -> bool:
@@ -322,11 +329,14 @@ def check_ticket(req: TicketRequest) -> Dict:
         }
 
     kb_response = _find_answer(user_text)
-    dup = _check_duplicate(user_text)
+    features = fingerprint(user_text)
+    dup = _check_duplicate(features) if features else {"is_duplicate": False, "similarity_score": 0.0, "matched_ticket_id": None, "group_id": None}
+    global TICKET_SEQUENCE
+    TICKET_SEQUENCE += 1
 
     ticket = {
-        "id": len(TICKETS) + 1,
-        "text": user_text,
+        "id": TICKET_SEQUENCE,
+        "text": features,
         "group_id": dup["group_id"],
     }
     TICKETS.append(ticket)
@@ -370,8 +380,11 @@ def email_status() -> Dict:
 
 
 @app.post("/send-reply")
-def send_reply(req: ReplyEmailRequest) -> Dict:
+def send_reply(req: ReplyEmailRequest, authorization: Optional[str] = Header(default=None)) -> Dict:
     """Admin paneldən müraciətçinin e-poçt ünvanına rəsmi cavab göndərir."""
+    secret = os.environ.get("EMAIL_API_TOKEN", "")
+    if len(secret) < 32 or not hmac.compare_digest(authorization or "", "Bearer " + secret):
+        raise HTTPException(status_code=403, detail="Forbidden")
     to_addr = (req.to or "").strip()
     text = (req.text or "").strip()
     if not _EMAIL_RE.match(to_addr):
@@ -395,5 +408,5 @@ def send_reply(req: ReplyEmailRequest) -> Dict:
     try:
         send_email(to_addr, subject_line, plain, body_html)
     except Exception as exc:  # noqa: BLE001 — istifadəçiyə aydın mesaj qaytarılır
-        return {"ok": False, "error": f"SMTP xətası: {exc}"}
+        return {"ok": False, "error": "SMTP çatdırılması alınmadı."}
     return {"ok": True, "to": to_addr, "code": (req.code or "").strip()}

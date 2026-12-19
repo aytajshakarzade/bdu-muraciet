@@ -89,3 +89,21 @@ header,.top,#mail,.desk-tabs,#notice,.private,#places,#graphs article:last-child
 #graphs{display:block}#graphs article{break-inside:avoid;margin-bottom:12px;background:white!important}
 body,#graphs *{color:black!important;box-shadow:none!important}body{background:white}
 }
+
+/* Institutional desk refresh */
+.shell{max-width:1400px}
+header{padding:12px 0}
+#login,.queue,.reader,#stats button{border-radius:14px;box-shadow:0 3px 18px #1837500d}
+#login{background:var(--card)}
+#login img{width:80px;filter:none}
+button,.primary{border-radius:9px;box-shadow:none}
+#stats img{width:38px}
+#stats strong{font-size:26px;font-weight:750}
+#stats button{padding:16px}
+.columns{grid-template-columns:minmax(270px,32%) minmax(0,1fr);gap:16px}
+.tag.overdue,#overdue{background:#fde8e7;color:#913024}
+.sla-caption{background:var(--blue-50);padding:10px 12px;border-radius:8px}
+#staff-role{font-weight:650;color:var(--ink)}
+.admin-records{background:var(--card);padding:22px;border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
+.staff-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(100px,1fr) minmax(100px,2fr);gap:12px;border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+@media(max-width:850px){.columns{grid-template-columns:minmax(0,1fr)}.staff-row{grid-template-columns:1fr}.top{flex-wrap:wrap}}
