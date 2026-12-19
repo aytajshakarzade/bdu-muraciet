@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="az" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>BDU · İdarəetmə paneli</title>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/css/all.min.css"><link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/portal.css"><link rel="stylesheet" href="/desk.css">
+<script src="/desk.js" defer></script>
+</head>
+<body>
+<header><div class="shell row">
+<a href="https://bdu-muraciet-fsjm.onrender.com" class="brand"><img src="/img/logo.png" width="46" alt=""><span class="brand-text"><strong>BDU Müraciət</strong><small>İdarəetmə paneli</small></span></a>
+<div class="row"><button id="theme" aria-label="Rəng rejimini dəyiş"><i class="fa-solid fa-moon"></i></button><button id="logout" hidden>Çıxış <i class="fa-solid fa-arrow-right-from-bracket"></i></button></div>
+</div></header>
+<main class="shell">
+<form id="login" hidden>
+<img width="148" src="/img/buddy.webp" alt="">
+<h1>Admin girişi</h1><p>Gələn müraciətləri idarə etmək üçün daxil ol.</p>
+<label>Admin şifrəsi<input type="password" id="password" required autocomplete="current-password"></label>
+<button class="primary">Daxil ol <i class="fa-solid fa-arrow-right"></i></button>
+</form>
+<div role="status" id="notice">Bağlanır…</div>
+<section id="inbox" hidden>
+<div class="row top"><h1>Müraciətlər</h1><div class="row"><small id="sync"></small><button id="reload" aria-label="Siyahını yenilə"><i class="fa-solid fa-rotate"></i></button></div></div>
+<div id="stats"></div>
+<div class="columns">
+<section class="queue">
+<div class="tools"><input id="search" type="search" placeholder="Kod, ad və ya mövzu axtar" aria-label="Axtar"><select id="filter" aria-label="Status filtri"></select></div>
+<div id="tickets"></div>
+</section>
+<section class="reader" id="reader">
+<div id="empty"><img src="/img/lens.webp" alt="" width="92"><h2>Müraciət seç</h2><p>Yazışma və cavab sahəsi burada görünəcək.</p></div>
+<div id="detail" hidden>
+<button id="back"><i class="fa-solid fa-arrow-left"></i> Siyahıya qayıt</button>
+<div id="thread"></div>
+<form id="response">
+<label>Status<select id="status"></select></label>
+<label>Cavab<textarea id="reply" rows="4" maxlength="5000" placeholder="Tələbəyə cavab yaz…"></textarea></label>
+<div class="row"><small>Baş verən dəyişikliklər izləmə səhifəsində görünür.</small><button class="primary" id="save">Yadda saxla</button></div>
+</form></div></section>
+</div></section></main></body></html>
