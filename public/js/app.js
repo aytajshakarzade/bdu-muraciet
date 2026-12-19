@@ -20,8 +20,8 @@ import {
   getCategory, truncate, isValidEmail
 } from './utils.js';
 import {
-  createAppeal, saveAppeal, uploadAttachment, verifyAppealAccess, appendToAppeal,
-  listAttachments, getAttachmentUrl, getSettings, resolveAiBaseUrl, pingAi,
+  createAppeal, verifyAppealAccess, appendToAppeal,
+  downloadAttachment, pingAi,
   listSavedAppeals, saveLocalAppeal, removeLocalAppeal, linkAppealToUser,
   searchAppealsByEmail
 } from './store.js';
@@ -686,31 +686,16 @@ async function submitAppeal() {
       full_name: data.full_name,
       email: data.email,
       phone: data.phone,
-      attachments: [],
-      user_agent: navigator.userAgent.slice(0, 200)
+      attachments: []
     };
 
-    const { appeal } = await createAppeal(payload);
-
-    const uploaded = [];
-    for (const file of state.apply.files) {
-      try {
-        const meta = await uploadAttachment(appeal.code, file);
-        uploaded.push(meta);
-      } catch (err) {
-        console.warn('Fayl yüklənmədi:', err);
-      }
-    }
-    if (uploaded.length) {
-      appeal.attachments = uploaded;
-      await saveAppeal(appeal);
-    }
+    const { appeal } = await createAppeal({...payload,consent:data.consent}, state.apply.files);
 
     saveLocalAppeal({ code: appeal.code, subject: appeal.subject, created_at: appeal.created_at });
     // Giriş edilmiş istifadəçi üçün müraciəti hesaba bağlayırıq (RLS: yalnız öz id-si)
     try {
       const auth = getAuthState();
-      if (auth?.user && auth.user.id) await linkAppealToUser(auth.user.id, appeal.code);
+      if (!data.anonymous && auth?.user && auth.user.id) await linkAppealToUser(auth.user.id, appeal.code);
     } catch { /* əlaqə yaradılmadısa əsas axın davam edir */ }
 
     state.apply.lastResult = { code: appeal.code };
@@ -959,11 +944,7 @@ async function openTrackedAppeal(appeal, { save = false } = {}) {
       created_at: appeal.created_at
     });
   }
-  try {
-    state.track.attachments = await listAttachments(appeal.code);
-  } catch {
-    state.track.attachments = [];
-  }
+  state.track.attachments = appeal.attachments || [];
   renderSavedAppeals();
   renderTrackResult();
   $('#track-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -981,7 +962,7 @@ async function runTrackLookup() {
     codeInput?.focus();
     return;
   }
-  if (!/^BDU-\d{4}-[A-Z0-9]{6}$/.test(code)) {
+  if (!/^BDU-\d{4}-[A-F0-9]{20}$/.test(code)) {
     if (errEl) errEl.textContent = t('track.errors.codeFormat');
     codeInput?.focus();
     return;
@@ -1194,8 +1175,7 @@ function initAttachmentLinks() {
     const path = btn.dataset.attachment;
     if (!path) return;
     try {
-      const url = await getAttachmentUrl(path, 120);
-      window.open(url, '_blank', 'noopener,noreferrer');
+      await downloadAttachment(path, btn.textContent.trim());
     } catch (err) {
       showToast(err?.message || t('track.failed'), 'error');
     }
@@ -1207,12 +1187,7 @@ function initAttachmentLinks() {
 /* ------------------------------------------------------------------ */
 
 async function loadAiConfig() {
-  try {
-    const settings = await getSettings();
-    state.chat.aiUrl = resolveAiBaseUrl(settings);
-  } catch {
-    state.chat.aiUrl = resolveAiBaseUrl(null);
-  }
+  state.chat.aiUrl = CONFIG.ai.baseUrl;
   updateChatModeBadge(state.chat.aiOnline);
 }
 

@@ -1,5 +1,18 @@
 # BDU Müraciət Sistemi
 
+## Cari versiya
+
+- [Tələbə portalı](https://bdu-muraciet-fsjm.onrender.com) və [admin paneli](https://bdu-muraciet-desk.onrender.com)
+- İdarəetmə paneli və API `server/` qovluğundan işləyir. Render-də build əmri `npm ci --prefix server --omit=dev`, start əmri `node server/index.mjs`.
+- Admin girişində yalnız `ADMIN_PASSWORD` istifadə olunur. Onu Render web xidmətinin Environment səhifəsində dəyişmək olar. Sessiya 8 saatdan sonra və ya server yenidən başladıqda bitir.
+- `VAULT_KEY` 32 təsadüfi baytın hex yazılışıdır. Onu təhlükəsiz yerdə ehtiyatla saxlayın. Açarı itirsəniz və ya dəyişsəniz əvvəlki qeydləri oxuya bilməyəcəksiniz.
+- Yeni qeydlər və fayllar mövcud Supabase Storage daxilində `desk-v1/` qovluğunda şifrələnir. İlkin sxemdə anonim silmə və yazma hüquqları genişdir. Real məlumatları qəbul etməzdən əvvəl `supabase/desk-private.sql` faylının başlığındakı addımları icra edin. Saxlama üçün ehtiyat nüsxə təşkil edin.
+- Cavablar portalda görünür. Kod məxfidir. E-poçtla axtarış təsdiqlənmiş hesaba bağlı müraciətlərlə məhdudlaşır. Köhnə qısa kodlu məlumatlar ayrıca saxlanılır və köçürülməyib.
+- Hazırkı iki xidmət birbaşa Render-də qurulub. Aşağıdakı arxivdəki admin, e-poçt, server və Blueprint təlimatları köhnə versiyaya aiddir.
+
+## Arxiv
+
+
 > **v3.2.0** — Təmiz URL-lər (History API, `#` yoxdur: `/apply`, `/track`, `/account`), PIN izləməsi çıxarıldı (yalnız kod + e-poçt), admin paneldən «Ayarlar» bölməsi silindi, admin üçün 2 ilə qədər tarix/dövr filtri, anonim siyasəti (bəzi kateqoriyalarda yalnız adlı müraciət), cüt-siçrayışlı seqmentli dil seçicisi, düzəldilmiş addım göstəricisi (stepper), admin-də sürətli keş yüklənməsi və mailto ilə e-poçt göndərmə, `t is not a function` xətası düzəldildi.
 
 Bakı Dövlət Universiteti üzrə **tələbə müraciətlərinin onlayn göndərilməsi, yönləndirilməsi və izlənməsi** platforması.

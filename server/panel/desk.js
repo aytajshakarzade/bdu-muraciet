@@ -4,7 +4,7 @@ const names={new:'Yeni',in_review:'Baxılır',forwarded:'Yönləndirildi',resolv
 const options=Object.entries(names).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')
 $('status').innerHTML=options
 $('filter').innerHTML='<option value="">Bütün statuslar</option>'+options
-const date=t=>new Date(t).toLocaleString('az-AZ',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})
+const date=t=>new Date(t).toLocaleString('az-AZ',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})
 const tag=a=>'<span class="tag '+esc(a.status)+'">'+esc(names[a.status])+'</span>'
 const fold=s=>s.toLocaleLowerCase('az').replace(/[əıöüğşç]/g,c=>'eiougsc'['əıöüğşç'.indexOf(c)])
 let items=[],current=null,busy=false,epoch=0,timer
@@ -118,6 +118,7 @@ $('thread').onclick=async e=>{
 $('response').onsubmit=async e=>{
   e.preventDefault()
   const a=current
+  $('reply').readOnly=true
   $('save').disabled=true
   try{
     const next=await api('/desk/update',{code:a.code,version:a.updated_at,status:$('status').value,text:$('reply').value})
@@ -128,7 +129,7 @@ $('response').onsubmit=async e=>{
     else render()
     notice('Yadda saxlanıldı. Dəyişiklik izləmə səhifəsində görünür.')
   }catch(e){notice(e.message,true)}
-  finally{$('save').disabled=false}
+  finally{$('save').disabled=false;$('reply').readOnly=false}
 }
 $('theme').onclick=()=>{const d=document.documentElement.dataset;d.theme=d.theme==='dark'?'light':'dark'}
 refresh(true)

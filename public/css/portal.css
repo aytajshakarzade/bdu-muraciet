@@ -230,3 +230,6 @@ button{cursor:pointer}
  .service-title h2{flex-shrink:0}
  html:lang(ru) #steps-toggle{font-size:.7rem}
 }
+.credential-box code,.code-tag,.my-appeal small,.saved-item small{overflow-wrap:anywhere;min-width:0;white-space:normal}
+.credential-box,.track-keys,.track-result,.saved-item{min-width:0;overflow-wrap:anywhere}
+@media(max-width:610px){.credential-box{flex-wrap:wrap}.credential-box code{font-size:1rem;letter-spacing:0}}

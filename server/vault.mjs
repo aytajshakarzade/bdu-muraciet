@@ -5,12 +5,14 @@ const secret=Buffer.from(process.env.VAULT_KEY || '', 'hex')
 if(secret.length!==32) throw Error('Missing VAULT_KEY')
 const {url,bucket,publishableKey:apikey}=CONFIG.supabase
 const base=url+'/storage/v1/object/'
+// Optional server-only access after applying supabase/desk-private.sql.
+const storageKey=process.env.SUPABASE_SECRET_KEY||apikey
 const folder='desk-v1'
 const id=value=>createHmac('sha256',secret).update(value).digest('hex')
 export const keyOf=code=>id('ticket:'+code)+'.json'
 const fileName=(code,index)=>id('file:'+code+':'+index)+'.bin.json'
 async function storage(path,options={}){
-  const r=await fetch(base+path,{...options,headers:{apikey,'Content-Type':'application/json',...options.headers},signal:AbortSignal.timeout(22000)})
+  const r=await fetch(base+path,{...options,headers:{apikey:storageKey,'Content-Type':'application/json',...options.headers},signal:AbortSignal.timeout(22000)})
   if(!r.ok){
     const err=await r.json().catch(()=>({}))
     if(r.status===404 || err.error==='not_found'||err.code==='NoSuchKey'||Number(err.statusCode)===404) return null
