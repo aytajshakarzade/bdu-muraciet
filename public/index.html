@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Bakı Dövlət Universiteti üzrə müraciətlərin onlayn göndərilməsi, yönləndirilməsi və statusunun izlənməsi sistemi.">
+  <meta name="theme-color" content="#1A4E73">
+  <title data-i18n="app.name">BDU Müraciət Sistemi</title>
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/logo-192.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/env.js"></script>
+  <script src="/vendor/supabase.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Əsas məzmuna keç</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" data-i18n-aria-label="a11y.home" aria-label="BDU Müraciət Sistemi — Ana səhifə">
+        <img class="brand-logo" src="/img/logo.png" data-i18n-alt="a11y.logo" alt="Bakı Dövlət Universitetinin emblemi" width="44" height="44">
+        <span class="brand-text">
+          <strong data-i18n="app.short">BDU Müraciət</strong>
+          <small data-i18n="app.org">Bakı Dövlət Universiteti</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" data-i18n-aria-label="a11y.menu" aria-label="Əsas menyu">
+        <a href="/" data-nav="home"><i class="fa-solid fa-house" aria-hidden="true"></i> <span data-i18n="nav.home">Ana səhifə</span></a>
+        <a href="/apply" data-nav="apply"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-i18n="nav.apply">Sorğu göndər</span></a>
+        <a href="/track" data-nav="track"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span data-i18n="nav.track">İzləmə</span></a>
+        <a href="/account" data-nav="account" id="account-nav-link" data-i18n-title="nav.accountTitle" title="Hesabınıza daxil olun"><i class="fa-solid fa-circle-user" aria-hidden="true"></i> <span class="account-nav-label" data-i18n="nav.account">Hesab</span></a>
+      </nav>
+
+      <div class="header-tools" id="header-tools">
+        <div class="lang-switch" id="lang-select" data-lang-select></div>
+        <button type="button" class="theme-toggle" id="theme-toggle" data-theme-toggle data-i18n-aria-label="a11y.themeToggle" aria-label="Gecə və gündüz rejimini dəyiş" title="Tema">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" type="button" data-i18n-aria-label="nav.menuOpen" aria-label="Menyunu aç" aria-expanded="false" aria-controls="main-nav">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="view" id="view-home" data-view="home">
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="eyebrow"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> <span data-i18n="home.eyebrow">Bakı Dövlət Universiteti</span></span>
+            <h1 data-i18n-html="home.h1">Müraciətinizi göndərin, <span>gedişatı izləyin</span></h1>
+            <p class="lead" data-i18n="home.lead">
+              Məsələnizi onlayn göndərin — anonim və ya adınızla. Müraciət kateqoriyaya uyğun məsul bölməyə
+              yönləndirilir, statusu isə unikal kod ilə istənilən vaxt izlənir.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="/apply"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-i18n="home.apply">Sorğu göndər</span></a>
+              <a class="btn btn-ghost btn-lg" href="/track"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span data-i18n="home.track">Statusu yoxla</span></a>
+            </div>
+            <ul class="hero-points">
+              <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="home.point.secret">Məxfi və təhlükəsiz</span></li>
+              <li><i class="fa-solid fa-user-secret" aria-hidden="true"></i> <span data-i18n="home.point.anon">Anonim göndərmək mümkündür</span></li>
+              <li><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> <span data-i18n="home.point.mobile">Telefondan rahat istifadə</span></li>
+            </ul>
+          </div>
+
+          <aside class="hero-card" data-i18n-aria-label="home.quickLabel" aria-label="Sürətli keçidlər">
+            <h2 data-i18n="home.quick.title">Nə etmək istəyirsiniz?</h2>
+            <a class="quick-card" href="/apply">
+              <span class="quick-icon"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span>
+              <span><strong data-i18n="home.quick.apply">Yeni müraciət göndər</strong><small data-i18n="home.quick.applySub">3 addımlıq sadə forma</small></span>
+              <i class="fa-solid fa-chevron-right quick-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="quick-card" href="/track">
+              <span class="quick-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+              <span><strong data-i18n="home.quick.track">Müraciətin statusunu yoxla</strong><small data-i18n="home.quick.trackSub">Kod və ya e-poçt ilə izləmə</small></span>
+              <i class="fa-solid fa-chevron-right quick-arrow" aria-hidden="true"></i>
+            </a>
+            <button class="quick-card" type="button" id="home-chat-btn">
+              <span class="quick-icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+              <span><strong data-i18n="home.quick.ai">AI köməkçidən soruş</strong><small data-i18n="home.quick.aiSub">Mənbəli cavablar</small></span>
+              <i class="fa-solid fa-chevron-right quick-arrow" aria-hidden="true"></i>
+            </button>
+          </aside>
+        </div>
+      </div>
+
+      <div class="container">
+        <section class="section" aria-labelledby="how-title">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="how-title" data-i18n="home.how.title">Müraciət necə işləyir?</h2>
+              <p class="muted" data-i18n="home.how.sub">Dörd sadə mərhələ — qeydiyyatdan nəticəyə qədər hər addım şəffaf görünür.</p>
+            </div>
+          </div>
+
+          <div class="flow" id="how-flow">
+            <div class="flow-track" aria-hidden="true"><span class="flow-pulse"></span></div>
+
+            <article class="flow-step" style="--i:0">
+              <span class="flow-node"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></span>
+              <span class="flow-num">01</span>
+              <h3 data-i18n="home.how.s1.title">Formu doldur</h3>
+              <p data-i18n="home.how.s1.desc">Kateqoriyanı seç, mövzunu və məsələni yaz. İstəsən anonim göndər.</p>
+            </article>
+
+            <article class="flow-step" style="--i:1">
+              <span class="flow-node"><i class="fa-solid fa-key" aria-hidden="true"></i></span>
+              <span class="flow-num">02</span>
+              <h3 data-i18n="home.how.s2.title">Kod al</h3>
+              <p data-i18n="home.how.s2.desc">Göndəriləndə unikal müraciət kodu göstərilir — prosesi onunla izləyirsiniz.</p>
+            </article>
+
+            <article class="flow-step" style="--i:2">
+              <span class="flow-node"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
+              <span class="flow-num">03</span>
+              <h3 data-i18n="home.how.s3.title">Bölməyə yönləndirmə</h3>
+              <p data-i18n="home.how.s3.desc">Müraciət kateqoriyasına uyğun məsul struktur bölməyə yönləndirilir.</p>
+            </article>
+
+            <article class="flow-step" style="--i:3">
+              <span class="flow-node"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+              <span class="flow-num">04</span>
+              <h3 data-i18n="home.how.s4.title">İzlə və cavab al</h3>
+              <p data-i18n="home.how.s4.desc">Kod ilə prosesi, tarixçəni və bölmənin cavabını görürsən.</p>
+            </article>
+          </div>
+
+          <div class="ai-note" id="how-ai-note">
+            <span class="ai-note-icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+            <p data-i18n="home.aiNote">
+              Çətinlik çəkirsinizsə, süni intellekt (AI) çatbotumuzdan dəstək alın.
+            </p>
+            <button type="button" class="ai-note-link" id="how-chat-btn">
+              <span data-i18n="home.aiNoteBtn">AI çatbotu aç</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="faq-title">
+          <h2 class="section-title" id="faq-title" data-i18n="home.faq.title">Tez-tez verilən suallar</h2>
+          <div class="faq-list" id="home-faq">
+            <details>
+              <summary data-i18n="home.faq.q1">Müraciət anonim göndərilə bilərmi?</summary>
+              <p data-i18n="home.faq.a1">Bəli — uyğun kateqoriyalarda. «Anonim» seçimini etsəniz, ad, soyad və əlaqə məlumatları tələb olunmur. Anonim müraciətə də unikal kod verilir, ona görə də statusu izləmək mümkündür.</p>
+            </details>
+            <details>
+              <summary data-i18n="home.faq.q2">Müraciət kodunu itirsəm nə etməliyəm?</summary>
+              <p data-i18n="home.faq.a2">Kod müraciətin əsas açarıdır. Onu itirdikdə müraciəti izləmək mümkün olmur. Ona görə göndərmədən sonra kodu təhlükəsiz yerdə saxlayın.</p>
+            </details>
+            <details>
+              <summary data-i18n="home.faq.q3">Müraciətim hara yönləndirilir?</summary>
+              <p data-i18n="home.faq.a3">Kateqoriyaya uyğun olaraq məsul struktur bölməyə: məsələn, tədris məsələləri Tədrisin təşkili və idarə olunması Mərkəzinə, kitabxana məsələləri Elmi Kitabxanaya, texniki problemlər İnformasiya Texnologiyaları Mərkəzinə.</p>
+            </details>
+            <details>
+              <summary data-i18n="home.faq.q4">AI köməkçi cavabı hansı mənbələrə əsaslanır?</summary>
+              <p data-i18n="home.faq.a4">Köməkçi BDU-nun rəsmi mənbələrindən (bsu.edu.az, elibrary.bsu.edu.az, president.az) götürülmüş bilik bazası əsasında cavab verir və istifadə etdiyi mənbəni göstərir.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="cta-band">
+            <div>
+              <h2 data-i18n="home.cta.title">Sualınız var? Köməkçidən soruşun</h2>
+              <p data-i18n="home.cta.text">Universitet haqqında məlumatı AI köməkçidən alın və ya birbaşa sorğu göndərin.</p>
+            </div>
+            <div class="cta-actions">
+              <button class="btn btn-primary btn-lg" type="button" id="home-chat-btn-2"><i class="fa-solid fa-robot" aria-hidden="true"></i> <span data-i18n="home.cta.ask">Köməkçidən soruş</span></button>
+              <a class="btn btn-outline-light btn-lg" href="/apply"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-i18n="home.cta.apply">Sorğu göndər</span></a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="view-apply" data-view="apply" hidden>
+      <div class="container page-container">
+        <header class="page-head">
+          <p class="eyebrow eyebrow-dark"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-i18n="apply.eyebrow">Yeni sorğu</span></p>
+          <h1 data-i18n="apply.title">Sorğu göndər</h1>
+          <p class="muted" data-i18n="apply.sub">Form 3 sadə addımdan ibarətdir. Məlumatlarınız yalnız müraciətə baxılması üçün istifadə olunur.</p>
+        </header>
+
+        <ol class="stepper" id="apply-stepper" data-i18n-aria-label="apply.stepperLabel" aria-label="Form addımları">
+          <li data-step="1" class="active"><span class="step-num" aria-hidden="true">1</span> <span class="step-label" data-i18n="apply.step1">Məsələ</span></li>
+          <li data-step="2"><span class="step-num" aria-hidden="true">2</span> <span class="step-label" data-i18n="apply.step2">Əlaqə</span></li>
+          <li data-step="3"><span class="step-num" aria-hidden="true">3</span> <span class="step-label" data-i18n="apply.step3">Yoxlama</span></li>
+        </ol>
+
+        <form id="apply-form" class="form-card" novalidate>
+          <fieldset class="form-step" data-step="1">
+            <legend class="sr-only">Məsələ</legend>
+            <div class="field">
+              <label for="f-category"><span data-i18n="apply.category">Kateqoriya</span> <span class="req">*</span></label>
+              <select id="f-category" name="category" required aria-describedby="category-hint"></select>
+              <p class="hint" id="category-hint" data-i18n="apply.categoryHint">Müraciətinizə ən uyğun kateqoriyanı seçin.</p>
+              <p class="route-preview" id="route-preview" hidden></p>
+              <p class="field-error" id="f-category-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-subject"><span data-i18n="apply.subject">Mövzu</span> <span class="req">*</span></label>
+              <input type="text" id="f-subject" name="subject" maxlength="120" autocomplete="off" data-i18n-placeholder="apply.subjectPh" placeholder="Məsələn: Dərs cədvəlində uyğunsuzluq" required aria-describedby="subject-counter f-subject-error">
+              <div class="field-meta"><span class="hint" data-i18n="apply.subjectHint">Qısa və aydın başlıq yazın.</span><span class="counter" id="subject-counter">0 / 120</span></div>
+              <p class="field-error" id="f-subject-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-description"><span data-i18n="apply.desc">Məsələnin izahı</span> <span class="req">*</span></label>
+              <textarea id="f-description" name="description" rows="5" maxlength="5000" data-i18n-placeholder="apply.descPh" placeholder="Nə baş verib? Nə vaxt, harada? Hansı nəticəni gözləyirsiniz?" required aria-describedby="description-counter f-description-error"></textarea>
+              <div class="field-meta"><span class="hint" data-i18n="apply.descHint">Ən azı 20 simvol.</span><span class="counter" id="description-counter">0 / 5000</span></div>
+              <p class="field-error" id="f-description-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-attachments"><span data-i18n="apply.attach">Fayl əlavə et</span> <span class="optional" data-i18n="apply.optional">(istəyə bağlı)</span></label>
+              <input type="file" id="f-attachments" name="attachments" multiple accept=".pdf,.png,.jpg,.jpeg,.docx,.txt">
+              <p class="hint" data-i18n="apply.attachHint">PDF, PNG, JPG, DOCX, TXT. Hər fayl maksimum 5 MB, cəmi 3 fayl.</p>
+              <ul class="attachment-list" id="attachment-list" aria-live="polite"></ul>
+              <p class="field-error" id="f-attachments-error" role="alert"></p>
+            </div>
+
+            <details class="details-box">
+              <summary><i class="fa-solid fa-sliders" aria-hidden="true"></i> <span data-i18n="apply.more">Əlavə məlumat (istəyə bağlı)</span></summary>
+              <div class="details-body">
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-faculty" data-i18n="apply.faculty">Fakültə / struktur bölmə</label>
+                    <select id="f-faculty" name="faculty"></select>
+                    <p class="field-error" id="f-faculty-error" role="alert"></p>
+                  </div>
+                  <div class="field">
+                    <label for="f-level" data-i18n="apply.level">Təhsil səviyyəsi</label>
+                    <select id="f-level" name="study_level"></select>
+                    <p class="field-error" id="f-level-error" role="alert"></p>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-priority" data-i18n="apply.priority">Prioritet</label>
+                    <select id="f-priority" name="priority">
+                      <option value="normal">Adi — ümumi qaydada baxılır</option>
+                      <option value="high">Vacib — qısa müddətdə diqqət tələb edir</option>
+                      <option value="critical">Təcili — dərhal müdaxilə tələb edir</option>
+                    </select>
+                    <p class="field-error" id="f-priority-error" role="alert"></p>
+                  </div>
+                  <div class="field">
+                    <label for="f-due-date" data-i18n="apply.dueDate">Cavabın son tarixi</label>
+                    <input type="date" id="f-due-date" name="due_date">
+                    <p class="hint" data-i18n="apply.dueHint">İstəsəniz, cavabı hansı tarixə qədər gözlədiyinizi qeyd edin.</p>
+                    <p class="field-error" id="f-due-date-error" role="alert"></p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <div class="form-actions">
+              <a class="btn btn-outline" href="/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span data-i18n="apply.cancel">Ləğv et</span></a>
+              <button type="button" class="btn btn-primary" data-next="2"><span data-i18n="apply.next">Növbəti addım</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step" data-step="2" hidden>
+            <legend class="sr-only">Əlaqə</legend>
+
+            <div class="type-choice" role="radiogroup" id="type-choice" aria-labelledby="type-choice-label">
+              <span class="sr-only" id="type-choice-label" data-i18n="apply.typeLegend">Müraciət növü</span>
+
+              <label class="type-option is-active" for="f-type-named" id="type-option-named">
+                <input type="radio" name="appeal_type" id="f-type-named" value="named" checked>
+                <span class="type-radio" aria-hidden="true"></span>
+                <span class="type-option-text">
+                  <strong><i class="fa-solid fa-user" aria-hidden="true"></i> <span data-i18n="apply.typeNamed">Adlı müraciət</span></strong>
+                  <small data-i18n="apply.typeNamedDesc">Adınızı, e-poçt və ya telefonunuzu göstərin — cavabı sizə çatdıra bilək.</small>
+                </span>
+              </label>
+
+              <label class="type-option" for="f-type-anon" id="type-option-anon">
+                <input type="radio" name="appeal_type" id="f-type-anon" value="anonymous">
+                <span class="type-radio" aria-hidden="true"></span>
+                <span class="type-option-text">
+                  <strong><i class="fa-solid fa-user-secret" aria-hidden="true"></i> <span data-i18n="apply.typeAnon">Anonim müraciət</span></strong>
+                  <small data-i18n="apply.typeAnonDesc">Ad, soyad və əlaqə məlumatları tələb olunmur. Müraciətə yenə unikal kod verilir.</small>
+                </span>
+              </label>
+            </div>
+
+            <p class="field-error" id="f-type-error" role="alert"></p>
+
+            <div class="notice notice-warning" id="anon-blocked" hidden>
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              <p data-i18n="apply.anonNotAllowed">Bu kateqoriyada anonim müraciət qəbul olunmur — zəhmət olmasa ad və əlaqə məlumatlarını göstərin.</p>
+            </div>
+
+            <div class="notice notice-info" id="anon-recommend" hidden>
+              <i class="fa-solid fa-user-secret" aria-hidden="true"></i>
+              <p data-i18n="apply.anonRecommend">Bu kateqoriya üçün anonim müraciət tövsiyə olunur — şəxsi məlumatlarınız göstərilməyəcək.</p>
+              <button type="button" class="btn btn-outline btn-sm" id="anon-use-btn" data-i18n="apply.anonUseBtn">Anonim seç</button>
+            </div>
+
+            <div class="notice notice-warning" id="anon-note" hidden>
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              <p data-i18n="apply.anonNote">Anonim müraciətdə e-poçt saxlanılmır, ona görə də cavabı yalnız kod ilə izləmək olar.</p>
+            </div>
+
+            <div id="named-fields">
+              <div class="field">
+                <label for="f-name"><span data-i18n="apply.name">Ad və soyad</span> <span class="req">*</span></label>
+                <input type="text" id="f-name" name="full_name" maxlength="100" autocomplete="name" data-i18n-placeholder="apply.namePh" placeholder="Məsələn: Ayan Məmmədova">
+                <p class="field-error" id="f-name-error" role="alert"></p>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-email" data-i18n="apply.email">E-poçt</label>
+                  <input type="email" id="f-email" name="email" maxlength="120" autocomplete="email" inputmode="email" data-i18n-placeholder="apply.emailPh" placeholder="ad@example.com">
+                  <p class="field-error" id="f-email-error" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="f-phone" data-i18n="apply.phone">Telefon</label>
+                  <input type="tel" id="f-phone" name="phone" maxlength="30" autocomplete="tel" inputmode="tel" data-i18n-placeholder="apply.phonePh" placeholder="+994 50 000 00 00">
+                  <p class="field-error" id="f-phone-error" role="alert"></p>
+                </div>
+              </div>
+              <p class="field-error" id="f-contact-error" role="alert"></p>
+              <p class="hint" data-i18n="apply.contactHint">Cavabın sizə çatdırılması üçün e-poçt və ya telefondan ən azı birini göstərin.</p>
+            </div>
+
+            <div class="consent-row">
+              <label class="checkbox-row" for="f-consent">
+                <input type="checkbox" id="f-consent" name="consent">
+                <span><span data-i18n="apply.consent">Məlumatlarımın müraciətə baxılması məqsədilə emal edilməsinə razıyam.</span> <span class="req">*</span></span>
+              </label>
+              <p class="field-error" id="f-consent-error" role="alert"></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" data-prev="1"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span data-i18n="apply.prev">Geri</span></button>
+              <button type="button" class="btn btn-primary" data-next="3"><span data-i18n="apply.toReview">Yoxlamaya keç</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step" data-step="3" hidden>
+            <legend class="sr-only">Yoxlama və göndərmə</legend>
+            <h2 class="step-title" data-i18n="apply.reviewTitle">Müraciətinizi yoxlayın</h2>
+            <p class="muted" data-i18n="apply.reviewSub">Məlumatlar düzgündürsə, «Müraciəti göndər» düyməsini basın.</p>
+            <dl class="review-list" id="review-box"></dl>
+
+            <div class="notice notice-info">
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              <p data-i18n-html="apply.noticeReview">Göndərdikdən sonra sizə <strong>müraciət kodu</strong> göstəriləcək. Kodu saxlayın — statusu onunla izləyəcəksiniz.</p>
+            </div>
+
+            <div class="notice notice-error" id="submit-error" hidden role="alert"></div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" data-prev="2"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span data-i18n="apply.prev">Geri</span></button>
+              <button type="submit" class="btn btn-primary btn-lg" id="submit-appeal">
+                <span class="btn-label"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-i18n="apply.submit">Müraciəti göndər</span></span>
+                <span class="btn-spinner" hidden><i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> <span data-i18n="apply.submitting">Göndərilir…</span></span>
+              </button>
+            </div>
+          </fieldset>
+        </form>
+
+        <section class="success-card" id="apply-success" hidden aria-live="polite">
+          <div class="success-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
+          <h2 data-i18n="apply.successTitle">Müraciətiniz qeydə alındı!</h2>
+          <p class="muted" data-i18n="apply.successDesc">Zəhmət olmasa aşağıdakı kodu təhlükəsiz yerdə saxlayın. O, müraciətin statusunu izləmək üçün lazımdır.</p>
+
+          <div class="credential-grid credential-grid--single">
+            <div class="credential-box">
+              <span class="credential-label" data-i18n="apply.codeLabel">Müraciət kodu</span>
+              <code id="success-code">—</code>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-target="success-code"><i class="fa-regular fa-copy" aria-hidden="true"></i> <span data-i18n="apply.copy">Kopyala</span></button>
+            </div>
+          </div>
+
+          <div class="notice notice-warning">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+            <p data-i18n="apply.warnOnce">Bu məlumat yalnız bir dəfə göstərilir. Kod itirildikdə müraciəti izləmək mümkün olmayacaq.</p>
+          </div>
+
+          <div class="success-actions">
+            <button type="button" class="btn btn-primary" id="success-track-btn"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span data-i18n="apply.successTrack">Statusu izlə</span></button>
+            <button type="button" class="btn btn-outline" id="success-new-btn"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="apply.successNew">Yeni sorğu</span></button>
+            <a class="btn btn-outline" href="/"><i class="fa-solid fa-house" aria-hidden="true"></i> <span data-i18n="apply.successHome">Ana səhifə</span></a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="view-account" data-view="account" hidden>
+      <div class="container page-container">
+        <header class="page-head">
+          <p class="eyebrow eyebrow-dark"><i class="fa-solid fa-circle-user" aria-hidden="true"></i> <span data-i18n="account.eyebrow">Şəxsi hesab</span></p>
+          <h1 data-i18n="account.title">Hesabınız</h1>
+          <p class="muted" data-i18n="account.sub">Qeydiyyatdan keçin, hesabınıza daxil olun və şəxsi məlumatlarınızı idarə edin. Sessiya bu cihazda saxlanılır — səhifəni yenilədikdə yenidən giriş tələb olunmur.</p>
+        </header>
+
+        <div class="account-status" id="account-status"></div>
+        <div id="account-content">
+          <p class="muted" data-i18n="common.loading">Yüklənir…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-track" data-view="track" hidden>
+      <div class="container page-container">
+        <header class="page-head">
+          <p class="eyebrow eyebrow-dark"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span data-i18n="track.eyebrow">İzləmə</span></p>
+          <h1 data-i18n="track.title">Müraciətin gedişatı</h1>
+          <p class="muted" data-i18n="track.sub">Müraciətin statusunu görmək üçün müraciət kodunu, ya da e-poçtunuzu daxil edin — prosesin bütün mərhələlərini, tarixçəni və cavabları görəcəksiniz.</p>
+        </header>
+
+        <div class="track-tabs" role="tablist" id="track-tabs" data-i18n-aria-label="track.tabsLabel" aria-label="İzləmə üsulu">
+          <button type="button" class="track-tab active" role="tab" aria-selected="true" aria-controls="track-panel-code" id="track-tab-code" data-track-tab="code">
+            <i class="fa-solid fa-key" aria-hidden="true"></i> <span data-i18n="track.tab.code">Kod ilə</span>
+          </button>
+          <button type="button" class="track-tab" role="tab" aria-selected="false" aria-controls="track-panel-email" id="track-tab-email" data-track-tab="email">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i> <span data-i18n="track.tab.email">E-poçt ilə</span>
+          </button>
+        </div>
+
+        <div class="track-tab-panel" id="track-panel-code" role="tabpanel" aria-labelledby="track-tab-code">
+          <form id="track-form" class="form-card track-form" novalidate>
+            <div class="field">
+              <label for="track-code" data-i18n="track.code">Müraciət kodu</label>
+              <input type="text" id="track-code" name="code" data-i18n-placeholder="track.codePh" placeholder="BDU-2026-ABC123" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+              <p class="hint" data-i18n="track.codeHint">Kodu müraciət göndərildikdə aldığınız ekranda görə bilərsiniz.</p>
+            </div>
+            <p class="field-error" id="track-error" role="alert"></p>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="track-submit">
+                <span class="btn-label"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span data-i18n="track.check">Yoxla</span></span>
+                <span class="btn-spinner" hidden><i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> <span data-i18n="track.checking">Yüklənir…</span></span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="track-tab-panel" id="track-panel-email" role="tabpanel" aria-labelledby="track-tab-email" hidden>
+          <form id="track-email-form" class="form-card track-form" novalidate>
+            <div class="field">
+              <label for="track-email" data-i18n="track.email.label">E-poçt ünvanınız</label>
+              <input type="email" id="track-email" name="email" data-i18n-placeholder="track.email.ph" placeholder="ad@example.com" autocomplete="email" inputmode="email" required>
+              <p class="hint" data-i18n="track.email.hint">Müraciəti adlı göndərərkən göstərdiyiniz e-poçtu yazın — həmin e-poçtla göndərilmiş müraciətlər siyahıda görünəcək. Bu üsul kodu yadda saxlamağı tələb etmir.</p>
+            </div>
+            <p class="field-error" id="track-email-error" role="alert"></p>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="track-email-submit">
+                <span class="btn-label"><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i> <span data-i18n="track.email.btn">Müraciətləri tap</span></span>
+                <span class="btn-spinner" hidden><i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> <span data-i18n="track.email.loading">Axtarılır…</span></span>
+              </button>
+            </div>
+          </form>
+          <div class="email-results" id="track-email-results" aria-live="polite"></div>
+        </div>
+
+        <section class="saved-appeals" id="saved-appeals" hidden aria-label="Bu cihazda saxlanan müraciətlər">
+          <h2><i class="fa-solid fa-bookmark" aria-hidden="true"></i> <span data-i18n="track.saved.title">Bu cihazda saxlanan müraciətlər</span></h2>
+          <p class="muted small" data-i18n="track.saved.sub">Müraciət kodları bu brauzerdə saxlanılır. Yoxlamaq üçün üzərinə klikləyin.</p>
+          <div class="saved-list" id="saved-list"></div>
+        </section>
+
+        <section id="track-result" class="track-result" hidden aria-live="polite">
+          <div class="track-head card">
+            <div class="track-head-top">
+              <div>
+                <span class="muted small" data-i18n="apply.codeLabel">Müraciət kodu</span>
+                <h2 id="track-subject">—</h2>
+                <code class="code-tag" id="track-code-display">—</code>
+              </div>
+              <span class="badge" id="track-status-badge">—</span>
+            </div>
+            <div class="track-meta" id="track-meta"></div>
+            <div class="progress" id="track-progress" aria-label="Müraciətin gedişatı"></div>
+          </div>
+
+          <section class="card process-card">
+            <h3><i class="fa-solid fa-list-ol" aria-hidden="true"></i> <span data-i18n="track.process.title">Prosesin təfərrüatı</span></h3>
+            <p class="muted small" id="process-summary">—</p>
+            <ol class="process-list" id="track-process"></ol>
+          </section>
+
+          <div class="grid-2">
+            <section class="card">
+              <h3><i class="fa-solid fa-file-lines" aria-hidden="true"></i> <span data-i18n="track.content.title">Müraciətin məzmunu</span></h3>
+              <div id="track-details" class="detail-list"></div>
+            </section>
+
+            <section class="card">
+              <h3><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> <span data-i18n="track.history.title">Tarixçə</span></h3>
+              <ol class="timeline" id="track-timeline"></ol>
+            </section>
+          </div>
+
+          <section class="card">
+            <h3><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> <span data-i18n="track.msg.title">Əlavə məlumat göndər</span></h3>
+            <form id="track-message-form">
+              <div class="field">
+                <label for="track-message" class="sr-only">Əlavə məlumat</label>
+                <textarea id="track-message" rows="3" maxlength="2000" data-i18n-placeholder="track.msg.ph" placeholder="Müraciətinizlə bağlı əlavə məlumat yazın…" required></textarea>
+                <p class="field-error" id="track-message-error" role="alert"></p>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-outline" id="track-exit-btn"><i class="fa-solid fa-xmark" aria-hidden="true"></i> <span data-i18n="track.close">Bağla</span></button>
+                <button type="submit" class="btn btn-primary" id="track-message-submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-i18n="track.send">Göndər</span></button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card track-keys" id="track-keys" aria-label="Müraciətin kodu">
+            <h3><i class="fa-solid fa-key" aria-hidden="true"></i> <span data-i18n="track.keys.title">Müraciətin kodu</span></h3>
+            <p class="muted small" data-i18n="track.keys.desc">Bu kodla istənilən vaxt izləməyə qayıda bilərsiniz. Onu kənar şəxslərlə paylaşmayın.</p>
+            <div class="credential-grid credential-grid--single">
+              <div class="credential-box">
+                <span class="credential-label" data-i18n="apply.codeLabel">Müraciət kodu</span>
+                <code id="track-key-code">—</code>
+                <button type="button" class="btn btn-outline btn-sm" data-copy-target="track-key-code"><i class="fa-regular fa-copy" aria-hidden="true"></i> <span data-i18n="apply.copy">Kopyala</span></button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="card track-help" id="track-help">
+          <h3><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span data-i18n="track.help.title">İzləmə necə işləyir?</span></h3>
+          <p class="muted" data-i18n="track.help.text">Müraciəti üç yolla izləmək olar: kod ilə, e-poçtla (adlı müraciətlərdə) və ya bu cihazda saxlanan müraciətlər siyahısından. Nəticədə aşağıdakılar görünür:</p>
+          <ul class="check-list">
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span data-i18n="track.help.1">Cari status və yönləndirildiyi struktur bölmə</span></li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span data-i18n="track.help.2">Dörd mərhələnin hansının tamamlandığı</span></li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span data-i18n="track.help.3">Bölmənin rəsmi cavabları və tarixçə</span></li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span data-i18n="track.help.4">Müraciətə əlavə məlumat yazmaq imkanı</span></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong data-i18n="footer.brand">BDU Müraciət Sistemi</strong>
+        <p data-i18n="footer.desc">Tələbə müraciətlərinin yönləndirilməsi, izlənməsi və məsul bölmələrlə əlaqə platforması.</p>
+      </div>
+      <nav class="footer-links" data-i18n-aria-label="a11y.footerNav" aria-label="Footer menyusu">
+        <a href="/" data-i18n="nav.home">Ana səhifə</a>
+        <a href="/apply" data-i18n="nav.apply">Sorğu göndər</a>
+        <a href="/track" data-i18n="nav.track">İzləmə</a>
+        <a href="/account" data-i18n="nav.account">Hesab</a>
+      </nav>
+      <div class="footer-contact">
+        <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span data-i18n="footer.address">Akademik Zahid Xəlilov küçəsi 33, Bakı</span></p>
+        <p><i class="fa-solid fa-phone" aria-hidden="true"></i> (+994 12) 537 04 81</p>
+        <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@bsu.edu.az</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span id="footer-copy">© <span id="copyright-year">2026</span> Bakı Dövlət Universiteti — Müraciət Sistemi</span>
+        <a href="https://bsu.edu.az" target="_blank" rel="noopener noreferrer">bsu.edu.az</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="chatbot" id="chatbot">
+    <button class="chat-launcher" id="chat-launcher" type="button" data-i18n-aria-label="chat.launcher" aria-label="AI köməkçini aç" aria-expanded="false" aria-controls="chat-panel">
+      <i class="fa-solid fa-robot" aria-hidden="true"></i>
+      <span class="chat-launcher-badge" id="chat-launcher-badge" hidden></span>
+    </button>
+
+    <section class="chat-panel" id="chat-panel" hidden data-i18n-aria-label="chat.panelLabel" aria-label="BDU AI köməkçi">
+      <header class="chat-header">
+        <button type="button" class="chat-drag-handle" id="chat-drag-handle" data-i18n-title="chat.drag" title="Köməkçini sürükləyərək yerini dəyişin" data-i18n-aria-label="chat.drag" aria-label="Köməkçini sürükləyərək yerini dəyişin">
+          <i class="fa-solid fa-grip-vertical" aria-hidden="true"></i>
+        </button>
+        <div class="chat-title">
+          <span class="chat-avatar"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+          <div>
+            <strong data-i18n="chat.title">BDU AI köməkçi</strong>
+            <small id="chat-mode-badge" class="chat-mode" data-i18n="chat.badge.connecting">Bağlanır…</small>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button type="button" class="icon-btn" id="chat-fullscreen" data-i18n-title="chat.fullscreen" title="Tam ekran" data-i18n-aria-label="chat.fullscreen" aria-label="Tam ekran">
+            <i class="fa-solid fa-expand" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="icon-btn" id="chat-close" data-i18n-title="common.close" title="Bağla" data-i18n-aria-label="common.close" aria-label="Bağla"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+      </header>
+
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"></div>
+
+      <div class="chat-suggestions" id="chat-suggestions" data-i18n-aria-label="chat.suggestionsLabel" aria-label="Təklif olunan suallar"></div>
+
+      <form class="chat-form" id="chat-form" autocomplete="off">
+        <label for="chat-input" class="sr-only" data-i18n="chat.inputLabel">Sualınızı yazın</label>
+        <input type="text" id="chat-input" data-i18n-placeholder="chat.placeholder" placeholder="Sualınızı buraya yazın…" maxlength="500" required>
+        <button type="submit" class="btn btn-primary chat-send" id="chat-send" data-i18n-aria-label="chat.send" aria-label="Göndər"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+      </form>
+
+      <span class="chat-resize-handle" id="chat-resize-handle" role="separator" aria-hidden="true" data-i18n-title="chat.resize" title="Ölçünü dəyişmək üçün sürükləyin">
+        <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i>
+      </span>
+    </section>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script src="/js/ai_engine.js"></script>
+</body>
+</html>

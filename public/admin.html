@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1A4E73">
+  <title data-i18n="admin.title">İdarəetmə paneli — BDU Müraciət Sistemi</title>
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/env.js"></script>
+  <script src="/vendor/supabase.js"></script>
+  <script type="module" src="/js/admin.js"></script>
+</head>
+<body class="admin-body">
+
+  <!-- ============================ GİRİŞ EKRANI ============================ -->
+  <div class="login-screen" id="login-screen" hidden>
+    <div class="login-card">
+      <div class="login-lock"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
+      <h1 data-i18n="admin.login.title">İdarəetmə paneli</h1>
+      <p data-i18n="admin.login.sub">Davam etmək üçün giriş məlumatlarını daxil edin.</p>
+
+      <form id="admin-login-form" novalidate autocomplete="on">
+        <div class="field">
+          <label for="login-user" data-i18n="admin.login.user">İstifadəçi adı</label>
+          <input type="text" id="login-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="field">
+          <label for="login-pass" data-i18n="admin.login.pass">Şifrə</label>
+          <div class="password-field">
+            <input type="password" id="login-pass" name="password" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" id="login-pass-toggle" aria-label="Şifrəni göstər" aria-pressed="false" tabindex="-1">
+              <i class="fa-regular fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <p class="login-error" id="login-error" role="alert"></p>
+        <div class="login-submit-row">
+          <button type="submit" class="btn btn-primary btn-lg" id="login-submit">
+            <span class="btn-label"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> <span data-i18n="admin.login.btn">Daxil ol</span></span>
+            <span class="btn-spinner" hidden><i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> <span data-i18n="admin.login.checking">Yoxlanılır…</span></span>
+          </button>
+        </div>
+      </form>
+
+      <div class="login-foot">
+        <a href="/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span data-i18n="admin.login.back">Sayta qayıt</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-shell" id="admin-app" hidden>
+    <aside class="admin-side" data-i18n-aria-label="admin.nav.label" aria-label="İdarəetmə menyusu">
+      <a class="brand" href="/admin.html" aria-label="İdarəetmə paneli — idarə lövhəsi">
+        <img class="brand-logo" src="/img/logo.png" data-i18n-alt="a11y.logo" alt="BDU emblemi" width="40" height="40">
+        <span class="brand-text">
+          <strong data-i18n="admin.nav.dashboard">İdarəetmə</strong>
+          <small data-i18n="app.short">BDU Müraciət</small>
+        </span>
+      </a>
+
+      <nav class="admin-nav" aria-label="Bölmələr">
+        <button type="button" data-admin-nav="dashboard" class="active" aria-current="page" data-i18n-title="admin.nav.dashboard" title="İdarə lövhəsi">
+          <i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span class="label" data-i18n="admin.nav.dashboard">İdarə lövhəsi</span>
+        </button>
+        <button type="button" data-admin-nav="appeals" data-i18n-title="admin.nav.appeals" title="Müraciətlər">
+          <i class="fa-solid fa-inbox" aria-hidden="true"></i><span class="label" data-i18n="admin.nav.appeals">Müraciətlər</span>
+        </button>
+      </nav>
+
+      <div class="lang-switch lang-switch--side" id="admin-lang-select" data-lang-select></div>
+
+      <div class="admin-side-foot">
+        <a href="/" target="_blank" rel="noopener noreferrer" data-i18n-title="admin.nav.site" title="Sayta keç"><i class="fa-solid fa-globe" aria-hidden="true"></i> <span data-i18n="admin.nav.site">Sayta keç</span></a>
+        <a href="/account" target="_blank" rel="noopener noreferrer" data-i18n-title="admin.nav.account" title="İstifadəçi hesabı"><i class="fa-solid fa-circle-user" aria-hidden="true"></i> <span data-i18n="admin.nav.account">Hesab</span></a>
+        <button type="button" id="admin-logout" data-i18n-title="admin.logout" title="Çıxış"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> <span data-i18n="admin.logout">Çıxış</span></button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-top">
+        <h1 id="admin-view-title" data-i18n="admin.dashboard.title">İdarə lövhəsi</h1>
+        <div class="admin-top-actions">
+          <div class="lang-switch" id="admin-lang-select-top" data-lang-select></div>
+          <button type="button" class="theme-toggle" id="theme-toggle" data-theme-toggle data-i18n-aria-label="a11y.themeToggle" aria-label="Gecə və gündüz rejimini dəyiş" title="Tema">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          </button>
+          <span class="admin-user" id="admin-user-label"></span>
+          <button type="button" class="btn btn-outline btn-sm" id="refresh-btn"><i class="fa-solid fa-rotate" aria-hidden="true"></i> <span data-i18n="admin.refresh">Yenilə</span></button>
+        </div>
+      </header>
+
+      <div class="admin-content" id="admin-content">
+        <div id="admin-setup-banner" hidden></div>
+
+        <section data-admin-view="dashboard" aria-label="İdarə lövhəsi">
+          <div class="kpi-grid" id="kpi-grid"></div>
+
+          <div class="admin-grid" style="margin-top:16px">
+            <section class="card">
+              <h3><i class="fa-solid fa-chart-column" aria-hidden="true"></i> <span data-i18n="admin.chart.daily">Son 14 gün üzrə müraciətlər</span></h3>
+              <div class="chart-bars" id="chart-daily"></div>
+            </section>
+
+            <section class="card">
+              <h3><i class="fa-solid fa-list-check" aria-hidden="true"></i> <span data-i18n="admin.chart.status">Statuslar üzrə bölgü</span></h3>
+              <div class="hbar-list" id="chart-status"></div>
+            </section>
+          </div>
+
+          <div class="admin-grid" style="margin-top:16px">
+            <section class="card">
+              <h3><i class="fa-solid fa-folder-tree" aria-hidden="true"></i> <span data-i18n="admin.chart.category">Kateqoriyalar üzrə bölgü</span></h3>
+              <div class="hbar-list" id="chart-category"></div>
+            </section>
+
+            <section class="card">
+              <h3><i class="fa-solid fa-bolt" aria-hidden="true"></i> <span data-i18n="admin.chart.priority">Prioritet üzrə</span></h3>
+              <div class="hbar-list" id="chart-priority"></div>
+              <h3 style="margin-top:18px"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> <span data-i18n="admin.chart.recent">Son müraciətlər</span></h3>
+              <div class="hbar-list" id="recent-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section data-admin-view="appeals" aria-label="Müraciətlər" hidden>
+          <div class="toolbar" id="appeals-toolbar">
+            <div class="field search">
+              <label for="a-search" data-i18n="admin.filter.search">Axtarış</label>
+              <input type="search" id="a-search" data-i18n-placeholder="admin.filter.searchPh" placeholder="Kod, mövzu, ad, e-poçt, mətn…">
+            </div>
+            <div class="field">
+              <label for="a-status" data-i18n="admin.filter.status">Status</label>
+              <select id="a-status"><option value="all" data-i18n="common.all">Hamısı</option></select>
+            </div>
+            <div class="field">
+              <label for="a-category" data-i18n="admin.filter.category">Kateqoriya</label>
+              <select id="a-category"><option value="all" data-i18n="common.all">Hamısı</option></select>
+            </div>
+            <div class="field">
+              <label for="a-priority" data-i18n="admin.filter.priority">Prioritet</label>
+              <select id="a-priority">
+                <option value="all" data-i18n="common.all">Hamısı</option>
+                <option value="critical" data-i18n="priority.critical">Təcili</option>
+                <option value="high" data-i18n="priority.high">Vacib</option>
+                <option value="normal" data-i18n="priority.normal">Adi</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="a-anon" data-i18n="admin.filter.type">Müraciət növü</label>
+              <select id="a-anon">
+                <option value="all" data-i18n="admin.filter.typeAll">Hamısı</option>
+                <option value="yes" data-i18n="admin.filter.typeAnon">Anonim</option>
+                <option value="no" data-i18n="admin.filter.typeNamed">Adlı</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="a-period" data-i18n="admin.filter.period">Dövr</label>
+              <select id="a-period">
+                <option value="all" data-i18n="admin.period.all">Bütün dövrlər</option>
+                <option value="7d" data-i18n="admin.period.7d">Son 7 gün</option>
+                <option value="30d" data-i18n="admin.period.30d">Son 30 gün</option>
+                <option value="3m" data-i18n="admin.period.3m">Son 3 ay</option>
+                <option value="6m" data-i18n="admin.period.6m">Son 6 ay</option>
+                <option value="1y" data-i18n="admin.period.1y">Son 1 il</option>
+                <option value="2y" data-i18n="admin.period.2y">Son 2 il</option>
+                <option value="custom" data-i18n="admin.period.custom">Fərdi aralıq</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="a-from" data-i18n="admin.filter.from">Tarixdən</label>
+              <input type="date" id="a-from">
+            </div>
+            <div class="field">
+              <label for="a-to" data-i18n="admin.filter.to">Tarixə qədər</label>
+              <input type="date" id="a-to">
+            </div>
+            <div class="field">
+              <label for="a-due" data-i18n="admin.filter.due">Son tarix</label>
+              <select id="a-due">
+                <option value="all" data-i18n="admin.filter.dueAll">Hamısı</option>
+                <option value="overdue" data-i18n="admin.filter.dueOverdue">Vaxtı keçmiş</option>
+                <option value="today" data-i18n="admin.filter.dueToday">Bu gün</option>
+                <option value="week" data-i18n="admin.filter.dueWeek">Növbəti 7 gün</option>
+                <option value="has" data-i18n="admin.filter.dueHas">Tarixi olanlar</option>
+                <option value="none" data-i18n="admin.filter.dueNone">Tarixi olmayanlar</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="a-sort" data-i18n="admin.filter.sort">Sıralama</label>
+              <select id="a-sort">
+                <option value="newest" data-i18n="admin.sort.newest">Ən yeni</option>
+                <option value="oldest" data-i18n="admin.sort.oldest">Ən köhnə</option>
+                <option value="priority" data-i18n="admin.sort.priority">Prioritet</option>
+                <option value="dueAsc" data-i18n="admin.sort.dueAsc">Son tarix (ən yaxın)</option>
+                <option value="dueDesc" data-i18n="admin.sort.dueDesc">Son tarix (ən uzaq)</option>
+                <option value="status" data-i18n="admin.sort.status">Status</option>
+                <option value="updated" data-i18n="admin.sort.updated">Son yenilənən</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="a-reset"><i class="fa-solid fa-eraser" aria-hidden="true"></i> <span data-i18n="common.reset">Filtrləri sıfırla</span></button>
+          </div>
+
+          <p class="field-error" id="a-date-error" role="alert"></p>
+
+          <div class="flex" style="justify-content:space-between;margin:14px 0 8px">
+            <span class="muted small" id="appeals-count">—</span>
+            <div class="flex">
+              <select id="a-perpage" aria-label="Səhifədə say" style="width:auto;padding:6px 28px 6px 10px;font-size:.84rem">
+                <option value="10">10 / səhifə</option>
+                <option value="25" selected>25 / səhifə</option>
+                <option value="50">50 / səhifə</option>
+                <option value="100">100 / səhifə</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" id="a-export-csv"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> <span data-i18n="admin.exportCsv">CSV ixrac</span></button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data" id="appeals-table">
+              <thead>
+                <tr>
+                  <th data-i18n="admin.table.code">Kod</th>
+                  <th data-i18n="admin.table.subject">Mövzu</th>
+                  <th data-i18n="admin.table.status">Status</th>
+                  <th data-i18n="admin.table.priority">Prioritet</th>
+                  <th data-i18n="admin.table.category">Kateqoriya</th>
+                  <th data-i18n="admin.table.date">Tarix</th>
+                  <th data-i18n="admin.table.due">Son tarix</th>
+                </tr>
+              </thead>
+              <tbody id="appeals-tbody"></tbody>
+            </table>
+            <div class="admin-empty" id="appeals-empty" hidden>
+              <i class="fa-solid fa-inbox" aria-hidden="true"></i>
+              <span data-i18n="admin.table.empty">Müraciət tapılmadı.</span>
+            </div>
+          </div>
+          <div class="pagination" id="appeals-pagination"></div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-backdrop" data-close-detail></div>
+    <div class="modal-card" style="max-width:880px">
+      <header class="modal-head">
+        <div>
+          <h2 id="detail-title" data-i18n="admin.detail.title">Müraciət</h2>
+          <span class="muted small" id="detail-code"></span>
+        </div>
+        <div class="flex">
+          <span class="badge" id="detail-status-badge">—</span>
+          <button type="button" class="icon-btn" data-close-detail data-i18n-aria-label="common.close" aria-label="Bağla"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+      </header>
+
+      <div class="modal-body" id="detail-body">
+        <div class="notice notice-info" id="detail-loading">
+          <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
+          <p data-i18n="admin.detail.loading">Yüklənir…</p>
+        </div>
+
+        <div id="detail-content" hidden>
+          <div class="admin-detail-grid">
+            <div>
+              <div class="detail-list" id="detail-fields"></div>
+
+              <h3 style="margin-top:18px"><i class="fa-solid fa-paperclip" aria-hidden="true"></i> <span data-i18n="admin.detail.files">Əlavə fayllar</span></h3>
+              <div id="detail-attachments" class="muted small">Yoxdur.</div>
+
+              <h3 style="margin-top:18px"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> <span data-i18n="admin.detail.history">Tarixçə</span></h3>
+              <ol class="timeline" id="detail-timeline"></ol>
+            </div>
+
+            <div>
+              <section class="card" style="box-shadow:none">
+                <h3><i class="fa-solid fa-shuffle" aria-hidden="true"></i> <span data-i18n="admin.detail.statusTitle">Status və yönləndirmə</span></h3>
+                <div class="field">
+                  <label for="d-status" data-i18n="admin.detail.status">Status</label>
+                  <select id="d-status"></select>
+                </div>
+                <div class="field">
+                  <label for="d-direction" data-i18n="admin.detail.direction">Yönləndirilən bölmə</label>
+                  <select id="d-direction"></select>
+                </div>
+                <div class="field">
+                  <label for="d-status-note" data-i18n="admin.detail.note">Qeyd (istəyə bağlı)</label>
+                  <input type="text" id="d-status-note" maxlength="300" data-i18n-placeholder="admin.detail.notePh" placeholder="Status dəyişikliyi ilə bağlı qeyd">
+                </div>
+                <button type="button" class="btn btn-primary" id="d-status-save"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> <span data-i18n="admin.detail.apply">Tətbiq et</span></button>
+              </section>
+
+              <section class="card" style="box-shadow:none;margin-top:14px">
+                <h3><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> <span data-i18n="admin.detail.deadlineTitle">Son tarix</span></h3>
+                <div class="detail-deadline-row">
+                  <div class="field">
+                    <label for="d-due" data-i18n="admin.detail.deadlineLabel">Cavabın son tarixi</label>
+                    <input type="date" id="d-due">
+                  </div>
+                  <button type="button" class="btn btn-outline" id="d-due-save"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> <span data-i18n="admin.detail.deadlineSave">Son tarixi yadda saxla</span></button>
+                </div>
+                <p class="hint" data-i18n="admin.detail.deadlineHint">Boş buraxılsa, son tarix silinir.</p>
+              </section>
+
+              <section class="card" style="box-shadow:none;margin-top:14px">
+                <h3><i class="fa-solid fa-reply" aria-hidden="true"></i> <span data-i18n="admin.detail.replyTitle">Cavab / qeyd yaz</span></h3>
+                <form id="d-reply-form" class="reply-form">
+                  <div class="field">
+                    <label for="d-reply-type" class="sr-only">Növ</label>
+                    <select id="d-reply-type">
+                      <option value="reply" data-i18n="admin.detail.replyOfficial">Rəsmi cavab (istifadəçi görür)</option>
+                      <option value="note" data-i18n="admin.detail.replyNote">Daxili qeyd (istifadəçi görmür)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="d-reply-text" class="sr-only">Mətn</label>
+                    <textarea id="d-reply-text" rows="4" maxlength="4000" data-i18n-placeholder="admin.detail.replyPh" placeholder="Cavab və ya qeyd mətnini yazın…" required></textarea>
+                  </div>
+                  <div class="flex">
+                    <label class="checkbox-row" style="font-size:.84rem">
+                      <input type="checkbox" id="d-reply-resolve">
+                      <span data-i18n="admin.detail.resolve">Cavabdan sonra statusu «Həll olundu» et</span>
+                    </label>
+                  </div>
+                  <div class="reply-email-row" id="d-reply-email-row">
+                    <label class="checkbox-row">
+                      <input type="checkbox" id="d-reply-email">
+                      <span data-i18n="admin.detail.emailOpenMail">Cavabı müraciətçinin e-poçtuna göndər (mail proqramı açılır)</span>
+                    </label>
+                    <p class="hint" id="d-reply-email-hint"></p>
+                  </div>
+                  <div class="flex" style="margin-top:10px">
+                    <button type="submit" class="btn btn-primary" id="d-reply-submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-i18n="admin.detail.send">Göndər</span></button>
+                    <button type="button" class="btn btn-danger" id="d-delete"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> <span data-i18n="admin.detail.delete">Sil</span></button>
+                  </div>
+                </form>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+</body>
+</html>

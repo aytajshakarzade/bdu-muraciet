@@ -1,0 +1,46 @@
+services:
+  # Statik sayt (ictimai hissə + admin panel)
+  - type: web
+    name: bdu-muraciet
+    runtime: static
+    staticPublishPath: ./public
+    buildCommand: node scripts/build-env.mjs
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+    routes:
+      # Təmiz URL-lər (/apply, /track, /account) — hamısı index.html-ə yönləndirilir
+      - type: rewrite
+        source: /apply
+        destination: /index.html
+      - type: rewrite
+        source: /track
+        destination: /index.html
+      - type: rewrite
+        source: /account
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+
+  # AI köməkçi servisi (FastAPI): POST /check-ticket
+  - type: web
+    name: bdu-ai-backend
+    runtime: python
+    rootDir: ai_backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
