@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 780 500">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bddaff"/><stop offset="1" stop-color="#f4faff"/></linearGradient>
+<linearGradient id="leaf" x2=".9" y2="1"><stop stop-color="#75baff"/><stop offset="1" stop-color="#2555cf"/></linearGradient>
+<linearGradient id="pillar"><stop stop-color="#fff"/><stop offset=".55" stop-color="#f7fbff"/><stop offset=".6" stop-color="#cadfff"/><stop offset="1" stop-color="#92b3f3"/></linearGradient>
+<pattern id="glass" width="38" height="55" patternUnits="userSpaceOnUse"><path fill="#edf5ff" d="M0 0h38v55H0z"/><path fill="#527bd3" d="M9 7h20v38H9z"/><path fill="#84b1ff" d="M11 13h18v8L11 39z"/><path stroke="#fff" d="M19 7v38M8 18h22"/><path stroke="#aac6f6" stroke-width="4" d="M5 46h28M0 54h38"/></pattern>
+<g id="wing"><path fill="url(#glass)" d="M0 0h228v165H0z"/><path fill="#6b96ea" d="M-4 -8h236v9H-4zM0 165h228v16H0z"/><path stroke="white" stroke-width="7" d="M-8 -10h242"/><path fill="#aac9fd" d="M0 -23h228v10H0z"/></g>
+<g id="col" fill="url(#pillar)"><path d="M0 0h21l2 147H-2z"/><path d="M-6 -5h33v9H-6zM-3 6h27v6H-3zM-5 143h31v8H-5zM-8 152h37v8H-8z"/></g>
+<g id="tree"><path fill="url(#leaf)" d="M0 0C-78 0-28-151 2-151S72 0 0 0"/><path fill="#2553b8" opacity=".5" d="M0 0Q25-50 0-151C33-151 75 0 0 0"/><path stroke="#234daa" stroke-width="4" fill="none" d="M0 46v-148M0-27l24-29M0-55l-17-21"/></g>
+<g id="cloud" fill="white"><path d="M0 0q10-22 38-19c15-56 87-40 88 0q42-6 52 19z"/></g>
+<g id="bush" fill="currentColor"><circle r="44"/><circle cx="-46" cy="13" r="27"/><circle cx="49" cy="10" r="33"/></g>
+</defs>
+<circle cx="421" cy="327" r="279" fill="url(#sky)"/>
+<circle cx="596" cy="154" r="56" fill="#ffda8e"/>
+<use xlink:href="#cloud" transform="translate(515 183) scale(.95)"/><use xlink:href="#cloud" transform="translate(116 214) scale(.85)"/><use xlink:href="#cloud" transform="translate(439 96) scale(.52)"/>
+<path d="M94 416L132 289H168V256H199V315H550V264H602V308H650V236H694V282H761V452Z" fill="#aacfff"/>
+<path d="M28 242C35 155 192 224 159 157C132 109 80 218 239 117" fill="none" stroke="#5487ef" stroke-width="2.5" stroke-dasharray="7 7"/>
+<path fill="#3871ee" d="M187 97L299 66L244 155L229 119Z"/><path fill="#153faa" d="M229 119L299 66L239 130L221 142Z"/><path fill="#98bcff" d="M221 142L223 116L299 66L231 123Z"/>
+<g fill="none" stroke="#456ec1" stroke-width="3" stroke-linecap="round"><path d="M302 151q9-2 15 6q3-10 14-12M631 88q8-1 14 6q3-8 12-10M688 131q6-2 11 4q3-7 9-8"/></g>
+<use xlink:href="#wing" x="84" y="273"/><use xlink:href="#wing" x="502" y="273"/>
+<path stroke="#3454a1" stroke-width="4" d="M407 186V64"/><circle cx="407" cy="64" r="4" fill="#e5ac4e"/>
+<g transform="translate(409 70)"><path fill="#00a6dc" d="M0 0C33-10 50 15 85 2V47C50 60 33 35 0 45Z"/><path fill="#ee4059" d="M0 15C33 5 50 30 85 17V47C50 60 33 35 0 45Z"/><path fill="#00a173" d="M0 30C33 20 50 45 85 32V47C50 60 33 35 0 45Z"/><circle cx="38" cy="24" r="6" fill="white"/><circle cx="40" cy="24" r="5" fill="#ee4059"/><path fill="white" d="M46 21l1 2 3-1-1 3 2 2h-3l-1 3-2-3h-3l2-2-1-3 2 1z"/></g>
+<path fill="#638ae0" d="M254 228h306v216H254z"/><path fill="url(#glass)" d="M270 264h274v164H270z"/>
+<path fill="#234aa8" d="M356 441V348a51 51 0 01102 0v93z"/><path stroke="#8bb1f8" stroke-width="4" d="M370 354h75M407 306v135"/>
+<path fill="#23459c" opacity=".35" d="M254 266h306v162L470 299H254z"/>
+<use xlink:href="#col" x="264" y="274"/><use xlink:href="#col" x="310" y="274"/><use xlink:href="#col" x="356" y="274"/><use xlink:href="#col" x="437" y="274"/><use xlink:href="#col" x="483" y="274"/><use xlink:href="#col" x="529" y="274"/>
+<path fill="#f8fbff" stroke="#a4bff7" stroke-width="4" d="M245 230h324v37H245z"/><text x="407" y="254" font-family="Arial,sans-serif" font-weight="bold" font-size="14" letter-spacing="1.6" text-anchor="middle" fill="#24499e">BAKI DÖVLƏT UNİVERSİTETİ</text>
+<path fill="#4774d7" d="M227 225L407 150L587 225V235H227z"/><path fill="#f9fcff" d="M221 224L407 145L593 224z"/><path fill="#accbff" d="M266 215L407 157L548 215z"/><circle cx="407" cy="193" r="21" fill="#fff"/><circle cx="407" cy="193" r="16" fill="#3869d3"/><path stroke="white" fill="none" stroke-width="2" d="M397 187l10 3 10-3v11l-10 3-10-3zM407 190v11"/>
+<path fill="#b0ceff" d="M241 435h332l94 65H142z"/><path stroke="#f5fbff" stroke-width="6" d="M240 437h335M222 449h371M202 462h408M181 476h451M158 491h491"/>
+<use xlink:href="#tree" transform="translate(174 409) scale(1.16)"/><use xlink:href="#tree" transform="translate(96 440) scale(.84)"/><use xlink:href="#tree" transform="translate(666 405) scale(1.38)"/><use xlink:href="#tree" transform="translate(738 421) scale(.95)"/>
+<use xlink:href="#bush" x="172" y="455" color="#598eef"/><use xlink:href="#bush" x="102" y="479" color="#2454c1"/><use xlink:href="#bush" x="647" y="461" color="#528bec"/><use xlink:href="#bush" x="722" y="465" color="#234eb6"/>
+<use xlink:href="#bush" x="192" y="517" color="#193f97"/><use xlink:href="#bush" x="614" y="525" color="#193f97"/>
+</svg>

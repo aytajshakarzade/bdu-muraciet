@@ -585,10 +585,18 @@ function renderReview() {
   `).join('');
 }
 
+function showDraft(visible) {
+  $('#draft-bar').hidden = !visible;
+  const label = $('.hero-actions .btn-primary span');
+  label.dataset.i18n = visible ? 'draft.resume' : 'home.apply';
+  label.textContent = t(label.dataset.i18n);
+}
+
 function saveDraft() {
   try {
     const d = collectApplyData();
     localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...d, step: state.apply.step, saved_at: Date.now() }));
+    showDraft(true);
   } catch {
     /* brauzer yaddaşı əlçatan deyilsə keç */
   }
@@ -602,6 +610,7 @@ function restoreDraft() {
     draft = null;
   }
   if (!draft || typeof draft !== 'object') return;
+  showDraft(true);
 
   const set = (id, value) => {
     const el = document.getElementById(id);
@@ -629,6 +638,7 @@ function restoreDraft() {
 }
 
 function clearDraft() {
+  showDraft(false);
   try { localStorage.removeItem(DRAFT_KEY); } catch { /* */ }
 }
 
@@ -1503,6 +1513,15 @@ function initFooterYear() {
   updateFooterCopy();
 }
 
+function filterFAQ() {
+  const query = $('#faq-search').value.trim().toLocaleLowerCase(getLang());
+  const entries = $$('#home-faq details');
+  for (const entry of entries) {
+    entry.hidden = !entry.textContent.toLocaleLowerCase(getLang()).includes(query);
+  }
+  $('#faq-empty').hidden = entries.some(entry => !entry.hidden);
+}
+
 function init() {
   initTheme();
   initLang();
@@ -1511,6 +1530,10 @@ function init() {
   initAuth();
   initAccount();
   initApplyForm();
+  $('#faq-search').addEventListener('input', filterFAQ);
+  $('#draft-clear').addEventListener('click', () => {
+    if (window.confirm(t('draft.confirm'))) resetApply();
+  });
   initTrack();
   initChatbot();
   initCopyButtons();
@@ -1521,7 +1544,7 @@ function init() {
   document.addEventListener('click', handleInternalLinkClick);
 
   // Dil dəyişəndə bütün dinamik mətnləri yenilə
-  onLangChange(() => handleLangChange());
+  onLangChange(() => { handleLangChange(); filterFAQ(); });
 
   // Sessiya vəziyyəti dəyişdikdə başlıqdakı hesab göstəricisini yenilə
   subscribeAuth(() => {

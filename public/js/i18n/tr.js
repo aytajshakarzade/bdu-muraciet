@@ -45,6 +45,12 @@ export const tr = {
 
   /* ---------- Ana sayfa ---------- */
   'home.eyebrow': 'Bakü Devlet Üniversitesi',
+  'faq.search': 'Sorularda ara',
+  'faq.empty': 'Sonuç bulunamadı.',
+  'draft.resume': 'Taslağa dön',
+  'draft.info': 'Taslak bu tarayıcıda kaydedildi',
+  'draft.clear': 'Sil',
+  'draft.confirm': 'Taslak ve seçili dosyalar silinsin mi?',
   'home.h1': 'Başvurunuzu gönderin, <span>süreci takip edin</span>',
   'home.lead': 'Sorununuzu çevrimiçi gönderin — anonim veya adınızla. Başvuru, kategorisine göre sorumlu birime yönlendirilir; durumu ise benzersiz kod ile istediğiniz zaman takip edilir.',
   'home.apply': 'Başvuru gönder',

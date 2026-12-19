@@ -45,6 +45,12 @@ export const en = {
 
   /* ---------- Home ---------- */
   'home.eyebrow': 'Baku State University',
+  'faq.search': 'Search FAQs',
+  'faq.empty': 'No matches found.',
+  'draft.resume': 'Resume draft',
+  'draft.info': 'Draft saved in this browser',
+  'draft.clear': 'Delete',
+  'draft.confirm': 'Clear draft and selected files?',
   'home.h1': 'Submit your request, <span>track its progress</span>',
   'home.lead': 'Submit your matter online — anonymously or with your name. Requests are routed to the responsible department by category, and the status can be tracked at any time using the unique code.',
   'home.apply': 'Submit a request',

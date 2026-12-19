@@ -8,12 +8,9 @@
   <title data-i18n="app.name">BDU Müraciət Sistemi</title>
   <link rel="icon" type="image/png" href="/img/favicon.png">
   <link rel="apple-touch-icon" href="/img/logo-192.png">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/all.min.css">
   <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/portal.css">
   <script src="/js/env.js"></script>
   <script src="/vendor/supabase.js"></script>
   <script type="module" src="/js/app.js"></script>
@@ -39,7 +36,7 @@
       </nav>
 
       <div class="header-tools" id="header-tools">
-        <div class="lang-switch" id="lang-select" data-lang-select></div>
+        <select id="lang-select" data-lang-select></select>
         <button type="button" class="theme-toggle" id="theme-toggle" data-theme-toggle data-i18n-aria-label="a11y.themeToggle" aria-label="Gecə və gündüz rejimini dəyiş" title="Tema">
           <i class="fa-solid fa-moon" aria-hidden="true"></i>
         </button>
@@ -65,35 +62,29 @@
               <a class="btn btn-primary btn-lg" href="/apply"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-i18n="home.apply">Sorğu göndər</span></a>
               <a class="btn btn-ghost btn-lg" href="/track"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span data-i18n="home.track">Statusu yoxla</span></a>
             </div>
-            <ul class="hero-points">
-              <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="home.point.secret">Məxfi və təhlükəsiz</span></li>
-              <li><i class="fa-solid fa-user-secret" aria-hidden="true"></i> <span data-i18n="home.point.anon">Anonim göndərmək mümkündür</span></li>
-              <li><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> <span data-i18n="home.point.mobile">Telefondan rahat istifadə</span></li>
-            </ul>
           </div>
-
+          <img class="campus" src="/img/campus.svg" alt="" fetchpriority="high">
+        </div>
+      </div>
+      <div class="container">
           <aside class="hero-card" data-i18n-aria-label="home.quickLabel" aria-label="Sürətli keçidlər">
             <h2 data-i18n="home.quick.title">Nə etmək istəyirsiniz?</h2>
             <a class="quick-card" href="/apply">
-              <span class="quick-icon"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span>
+              <span class="quick-icon"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></span>
               <span><strong data-i18n="home.quick.apply">Yeni müraciət göndər</strong><small data-i18n="home.quick.applySub">3 addımlıq sadə forma</small></span>
-              <i class="fa-solid fa-chevron-right quick-arrow" aria-hidden="true"></i>
+              <i class="fa-solid fa-arrow-right quick-arrow" aria-hidden="true"></i>
             </a>
             <a class="quick-card" href="/track">
-              <span class="quick-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+              <span class="quick-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span>
               <span><strong data-i18n="home.quick.track">Müraciətin statusunu yoxla</strong><small data-i18n="home.quick.trackSub">Kod və ya e-poçt ilə izləmə</small></span>
-              <i class="fa-solid fa-chevron-right quick-arrow" aria-hidden="true"></i>
+              <i class="fa-solid fa-arrow-right quick-arrow" aria-hidden="true"></i>
             </a>
             <button class="quick-card" type="button" id="home-chat-btn">
-              <span class="quick-icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+              <span class="quick-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
               <span><strong data-i18n="home.quick.ai">AI köməkçidən soruş</strong><small data-i18n="home.quick.aiSub">Mənbəli cavablar</small></span>
-              <i class="fa-solid fa-chevron-right quick-arrow" aria-hidden="true"></i>
+              <i class="fa-solid fa-arrow-right quick-arrow" aria-hidden="true"></i>
             </button>
           </aside>
-        </div>
-      </div>
-
-      <div class="container">
         <section class="section" aria-labelledby="how-title">
           <div class="section-head">
             <div>
@@ -147,6 +138,8 @@
 
         <section class="section" aria-labelledby="faq-title">
           <h2 class="section-title" id="faq-title" data-i18n="home.faq.title">Tez-tez verilən suallar</h2>
+          <input type="search" id="faq-search" data-i18n-placeholder="faq.search" data-i18n-aria-label="faq.search">
+          <p hidden id="faq-empty" role="status" data-i18n="faq.empty"></p>
           <div class="faq-list" id="home-faq">
             <details>
               <summary data-i18n="home.faq.q1">Müraciət anonim göndərilə bilərmi?</summary>
@@ -197,6 +190,7 @@
         </ol>
 
         <form id="apply-form" class="form-card" novalidate>
+          <div id="draft-bar" hidden><span><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="draft.info"></span></span><button type="button" id="draft-clear" data-i18n="draft.clear"></button></div>
           <fieldset class="form-step" data-step="1">
             <legend class="sr-only">Məsələ</legend>
             <div class="field">

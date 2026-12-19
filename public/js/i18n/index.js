@@ -195,7 +195,7 @@ export function initLangSelect(el) {
 
   if (el.tagName === 'SELECT') {
     el.innerHTML = LANGS.map((l) => (
-      `<option value="${l.code}">${l.short} · ${l.label}</option>`
+      `<option value="${l.code}" title="${l.label}">${l.short}</option>`
     )).join('');
     el.value = currentLang;
     if (el.dataset.langBound === '1') return;
