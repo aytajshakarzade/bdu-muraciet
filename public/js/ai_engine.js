@@ -11,7 +11,7 @@ let KB_CACHE = null;
 
 async function loadKB() {
   if (KB_CACHE) return KB_CACHE;
-  const res = await fetch("kb.json");
+  const res = await fetch("/kb.json");
   KB_CACHE = await res.json();
   return KB_CACHE;
 }
