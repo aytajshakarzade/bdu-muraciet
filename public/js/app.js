@@ -319,6 +319,19 @@ function initApplyForm() {
     saveDraft();
   });
 
+  $$('[data-apply-category]').forEach((button) => button.addEventListener('click', () => {
+    const next = button.dataset.applyCategory;
+    if (!Array.from(categorySelect.options).some(option => option.value === next)) return;
+    if (!form.hidden && categorySelect.value && categorySelect.value !== next && !window.confirm(t('workspace.changeCategory'))) return;
+    if (form.hidden) resetApply();
+    state.apply.step = 1;
+    updateStepper();
+    navigate('apply');
+    categorySelect.value = next;
+    categorySelect.dispatchEvent(new Event('change'));
+    categorySelect.focus({preventScroll:true});
+  }));
+
   const bindCounter = (inputId, counterId, max) => {
     const input = $(`#${inputId}`);
     const counter = $(`#${counterId}`);
@@ -595,8 +608,10 @@ function renderReview() {
 function showDraft(visible) {
   $('#draft-bar').hidden = !visible;
   const label = $('#service-apply');
-  label.dataset.i18n = visible ? 'draft.resume' : 'home.apply';
-  label.textContent = t(label.dataset.i18n);
+  if (label) {
+    label.dataset.i18n = visible ? 'draft.resume' : 'workspace.start';
+    label.textContent = t(label.dataset.i18n);
+  }
 }
 
 function saveDraft() {
@@ -775,6 +790,19 @@ function setTrackTab(tab) {
 }
 
 function initTrack() {
+  $('#quick-track-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const code = $('#quick-track-code').value.trim().toUpperCase();
+    $('#quick-track-code').value = '';
+    navigate('track');
+    setTrackTab('code');
+    $('#track-result').hidden = true;
+    state.track.appeal = null;
+    state.track.open = false;
+    $('#track-code').value = code;
+    $('#track-access-key').value = '';
+    (code ? $('#track-access-key') : $('#track-code')).focus({preventScroll:true});
+  });
   const form = $('#track-form');
   if (form) {
     form.addEventListener('submit', (e) => {
@@ -1279,6 +1307,10 @@ function initChatbot() {
   });
 
   const steps = $('#steps');
+  if (matchMedia('(max-width: 880px)').matches) {
+    steps.hidden = true;
+    $('#steps-toggle').setAttribute('aria-expanded', 'false');
+  }
   $('#steps-toggle').addEventListener('click', e => {
     steps.hidden = !steps.hidden;
     e.currentTarget.setAttribute('aria-expanded', String(!steps.hidden));

@@ -1,4 +1,4 @@
-const cacheName='bilik-static-5'
+const cacheName='bilik-static-6'
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(c=>c.addAll(['/','/kb.json','/img/buddy.webp','/img/bilik-192.png'])).then(()=>self.skipWaiting())))
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('bilik-static-')&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',event=>{

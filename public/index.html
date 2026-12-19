@@ -18,10 +18,9 @@
   <link rel="stylesheet" href="/css/bilik.css">
   <link rel="stylesheet" href="/css/campus-3d.css">
   <link rel="stylesheet" href="/css/refine.css">
-  <link rel="stylesheet" href="/css/spatial.css">
-  <script type="module" src="/js/spatial.js"></script>
+  <link rel="stylesheet" href="/css/workspace.css">
 </head>
-<body>
+<body class="portal-workspace">
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Əsas məzmuna keç</a>
 
   <header class="site-header" id="site-header">
@@ -34,7 +33,23 @@
         </span>
       </a>
 
-      <nav class="main-nav" id="main-nav" data-i18n-aria-label="a11y.menu" aria-label="Əsas menyu">
+      <div class="header-context" data-i18n="workspace.portal">Tələbə portalı</div>
+
+      <div class="header-tools" id="header-tools">
+        <button id="prefs" type="button" aria-label="Əlçatanlıq və tətbiq" title="Əlçatanlıq və tətbiq"><i class="fa-solid fa-universal-access"></i></button>
+        <select id="lang-select" data-lang-select></select>
+        <button type="button" class="theme-toggle" id="theme-toggle" data-theme-toggle data-i18n-aria-label="a11y.themeToggle" aria-label="Gecə və gündüz rejimini dəyiş" title="Tema">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" type="button" data-i18n-aria-label="nav.menuOpen" aria-label="Menyunu aç" aria-expanded="false" aria-controls="main-nav">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="workspace-sidebar" aria-label="Portal">
+      <nav class="main-nav workspace-nav" id="main-nav" data-i18n-aria-label="a11y.menu" aria-label="Əsas menyu">
         <a href="/" data-nav="home"><svg aria-hidden="true"
   class="lucide lucide-house"
   xmlns="http://www.w3.org/2000/svg"
@@ -101,309 +116,107 @@
   <circle cx="12" cy="12" r="10" />
 </svg> <span class="account-nav-label" data-i18n="nav.account">Hesab</span></a>
       </nav>
-
-      <div class="header-tools" id="header-tools">
-        <button id="prefs" type="button" aria-label="Əlçatanlıq və tətbiq" title="Əlçatanlıq və tətbiq"><i class="fa-solid fa-universal-access"></i></button>
-        <select id="lang-select" data-lang-select></select>
-        <button type="button" class="theme-toggle" id="theme-toggle" data-theme-toggle data-i18n-aria-label="a11y.themeToggle" aria-label="Gecə və gündüz rejimini dəyiş" title="Tema">
-          <i class="fa-solid fa-moon" aria-hidden="true"></i>
-        </button>
-        <button class="nav-toggle" id="nav-toggle" type="button" data-i18n-aria-label="nav.menuOpen" aria-label="Menyunu aç" aria-expanded="false" aria-controls="main-nav">
-          <i class="fa-solid fa-bars" aria-hidden="true"></i>
-        </button>
-      </div>
+    <div class="sidebar-support">
+      <a href="/privacy.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span data-i18n="v4.privacy">Məxfilik</span></a>
+      <a href="https://bsu.edu.az" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span data-i18n="workspace.website">Universitetin saytı</span></a>
     </div>
-  </header>
-
+  </aside>
   <main id="main">
     <section class="view" id="view-home" data-view="home">
-      <div class="container desk">
-        <section class="welcome">
-          <div class="welcome-copy">
-            <div class="hello"><span aria-hidden="true">👋</span> <span data-i18n="portal.hello"></span></div>
-            <h1 data-i18n-html="portal.head"></h1>
-            <p class="hero-desc" data-i18n="v4.heroDesc">Müraciətini göndər, aidiyyəti struktur bölməyə çatdır və gedişatını izlə.</p>
-            <div class="hero-actions">
-              <a href="/apply" class="primary-link" data-i18n="v4.newAppeal">Yeni müraciət</a>
-              <a href="/track" class="secondary-link" data-i18n="v4.trackAppeal">Statusu izlə</a>
-            </div>
-            <form id="ask" autocomplete="off">
-              <svg aria-hidden="true"
-  class="lucide lucide-sparkles"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
-  <path d="M20 2v4" />
-  <path d="M22 4h-4" />
-  <circle cx="4" cy="20" r="2" />
-</svg>
-              <input id="ask-text" data-i18n-placeholder="portal.ask" data-i18n-aria-label="chat.inputLabel" maxlength="500">
-              <button type="button" class="voice" data-input="ask-text" aria-label="Səslə soruş" title="Səslə soruş"><i class="fa-solid fa-microphone"></i></button>
-              <button type="submit" data-i18n-aria-label="chat.send"><svg aria-hidden="true"
-  class="lucide lucide-arrow-up"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="m5 12 7-7 7 7" />
-  <path d="M12 19V5" />
-</svg></button>
-            </form>
-            <div class="topics"><button type="button" data-topic="0"><svg aria-hidden="true"
-  class="lucide lucide-graduation-cap"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
-  <path d="M22 10v6" />
-  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
-</svg><span data-i18n="portal.chip0"></span></button><button type="button" data-topic="1"><svg aria-hidden="true"
-  class="lucide lucide-book-open"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M12 5v16" />
-  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
-</svg><span data-i18n="portal.chip1"></span></button><button type="button" data-topic="4"><svg aria-hidden="true"
-  class="lucide lucide-map-pin"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
-  <circle cx="12" cy="10" r="3" />
-</svg><span data-i18n="portal.chip4"></span></button></div>
-          </div>
-          <button type="button" class="scholar spatial-scene" id="home-chat-btn" data-i18n-aria-label="chat.launcher">
-            <span class="scene-atmosphere" aria-hidden="true"></span>
-            <span class="scene-world" aria-hidden="true">
-              <span class="scene-orbit orbit-one"></span>
-              <span class="scene-orbit orbit-two"></span>
-              <span class="scene-orbit orbit-three"></span>
-              <span class="scene-platform">
-                <span class="platform-face platform-top"></span>
-                <span class="platform-face platform-edge front"></span>
-                <span class="platform-face platform-edge back"></span>
-                <span class="platform-face platform-edge left"></span>
-                <span class="platform-face platform-edge right"></span>
-                <span class="platform-face platform-bottom"></span>
-              </span>
-              <span class="scene-tile tile-note"><img src="/img/note.webp" width="320" height="320" alt=""></span>
-              <span class="scene-tile tile-lens"><img src="/img/lens.webp" width="320" height="320" alt=""></span>
-              <span class="scene-tile tile-folder"><img src="/img/folder.webp" width="320" height="320" alt=""></span>
-              <span class="scene-mascot"><img src="/img/scholar.webp" width="1100" height="800" alt="" fetchpriority="high"></span>
-              <span class="scene-spark spark-a"></span><span class="scene-spark spark-b"></span><span class="scene-spark spark-c"></span>
-            </span>
-            <span class="scene-chat-label"><i class="fa-solid fa-message" aria-hidden="true"></i><span data-i18n="home.aiNoteBtn"></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          </button>
-        </section>
-        <div class="service-title">
-          <h2 data-i18n="portal.services"></h2>
-          <button id="steps-toggle" type="button" aria-expanded="false" aria-controls="steps">
-            <svg aria-hidden="true"
-  class="lucide lucide-circle-help"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <circle cx="12" cy="12" r="10" />
-  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
-  <path d="M12 17h.01" />
-</svg> <span data-i18n="home.how.title"></span> <svg aria-hidden="true"
-  class="lucide lucide-chevron-down"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="m6 9 6 6 6-6" />
-</svg>
-          </button>
-        </div>
-        <div class="services">
-          <a href="/apply" class="service">
-            <img src="/img/note.webp" alt="" width="92" height="92">
-            <span><strong data-i18n="home.apply" id="service-apply"></strong><small data-i18n="portal.applySub"></small></span>
-            <svg aria-hidden="true"
-  class="lucide lucide-arrow-up-right"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg>
-          </a>
-          <a href="/track" class="service">
-            <img src="/img/lens.webp" alt="" width="92" height="92">
-            <span><strong data-i18n="home.quick.track" id="service-track"></strong><small data-i18n="portal.trackSub"></small></span>
-            <svg aria-hidden="true"
-  class="lucide lucide-arrow-up-right"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg>
-          </a>
-          <a href="/account" class="service">
-            <img src="/img/folder.webp" alt="" width="92" height="92">
-            <span><strong data-i18n="portal.account" id="service-account"></strong><small data-i18n="portal.accountSub"></small></span>
-            <svg aria-hidden="true"
-  class="lucide lucide-arrow-up-right"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg>
-          </a>
-        </div>
-        <section id="steps" hidden>
-          <div class="flow" id="how-flow">
-            <div class="flow-track" aria-hidden="true"><span class="flow-pulse"></span></div>
-
-            <article class="flow-step" style="--i:0">
-              <span class="flow-node"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></span>
-              <span class="flow-num">01</span>
-              <h3 data-i18n="home.how.s1.title">Formu doldur</h3>
-              <p data-i18n="home.how.s1.desc">Kateqoriyanı seç, mövzunu və məsələni yaz. İstəsən anonim göndər.</p>
-            </article>
-
-            <article class="flow-step" style="--i:1">
-              <span class="flow-node"><i class="fa-solid fa-key" aria-hidden="true"></i></span>
-              <span class="flow-num">02</span>
-              <h3 data-i18n="home.how.s2.title">Kod al</h3>
-              <p data-i18n="home.how.s2.desc">Göndəriləndə unikal müraciət kodu göstərilir — prosesi onunla izləyirsiniz.</p>
-            </article>
-
-            <article class="flow-step" style="--i:2">
-              <span class="flow-node"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span>
-              <span class="flow-num">03</span>
-              <h3 data-i18n="home.how.s3.title">Bölməyə yönləndirmə</h3>
-              <p data-i18n="home.how.s3.desc">Müraciət kateqoriyasına uyğun məsul struktur bölməyə yönləndirilir.</p>
-            </article>
-
-            <article class="flow-step" style="--i:3">
-              <span class="flow-node"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
-              <span class="flow-num">04</span>
-              <h3 data-i18n="home.how.s4.title">İzlə və cavab al</h3>
-              <p data-i18n="home.how.s4.desc">Kod ilə prosesi, tarixçəni və bölmənin cavabını görürsən.</p>
-            </article>
-          </div>
-
-        </section>
-        <section class="answers" aria-labelledby="faq-title">
+      <div class="container workspace-home">
+        <header class="workspace-heading">
           <div>
-          <h2 class="section-title" id="faq-title" data-i18n="home.faq.title">Tez-tez verilən suallar</h2>
-          <input type="search" id="faq-search" data-i18n-placeholder="faq.search" data-i18n-aria-label="faq.search">
-          <p hidden id="faq-empty" role="status" data-i18n="faq.empty"></p>
-          <button type="button" id="home-chat-btn-2"><img width="42" height="42" src="/img/buddy.webp" alt=""><span data-i18n="home.aiNoteBtn"></span><svg aria-hidden="true"
-  class="lucide lucide-arrow-right"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M5 12h14" />
-  <path d="m12 5 7 7-7 7" />
-</svg></button>
+            <h1 data-i18n="workspace.title">Tələbə xidmətləri</h1>
+            <p data-i18n="workspace.intro">Müraciətlərini göndər, idarə et və universitetdən cavab al.</p>
           </div>
-          <div class="faq-list" id="home-faq">
-            <details>
-              <summary data-i18n="home.faq.q1">Müraciət anonim göndərilə bilərmi?</summary>
-              <p data-i18n="home.faq.a1">Bəli — uyğun kateqoriyalarda. «Anonim» seçimini etsəniz, ad, soyad və əlaqə məlumatları tələb olunmur. Anonim müraciətə də unikal kod verilir, ona görə də statusu izləmək mümkündür.</p>
-            </details>
-            <details>
-              <summary data-i18n="home.faq.q2">Müraciət kodunu itirsəm nə etməliyəm?</summary>
-              <p data-i18n="home.faq.a2">Kod müraciətin əsas açarıdır. Onu itirdikdə müraciəti izləmək mümkün olmur. Ona görə göndərmədən sonra kodu təhlükəsiz yerdə saxlayın.</p>
-            </details>
-            <details>
-              <summary data-i18n="home.faq.q3">Müraciətim hara yönləndirilir?</summary>
-              <p data-i18n="home.faq.a3">Kateqoriyaya uyğun olaraq məsul struktur bölməyə: məsələn, tədris məsələləri Tədrisin təşkili və idarə olunması Mərkəzinə, kitabxana məsələləri Elmi Kitabxanaya, texniki problemlər İnformasiya Texnologiyaları Mərkəzinə.</p>
-            </details>
-            <details>
-              <summary data-i18n="home.faq.q4">AI köməkçi cavabı hansı mənbələrə əsaslanır?</summary>
-              <p data-i18n="home.faq.a4">Köməkçi BDU-nun rəsmi mənbələrindən (bsu.edu.az, elibrary.bsu.edu.az, president.az) götürülmüş bilik bazası əsasında cavab verir və istifadə etdiyi mənbəni göstərir.</p>
-            </details>
+        </header>
+
+        <div class="workspace-grid">
+          <div class="workspace-core">
+            <section class="request-panel" aria-labelledby="request-panel-title">
+              <div class="request-panel-top">
+                <div class="request-icon" aria-hidden="true"><i class="fa-solid fa-file-pen"></i></div>
+
+              </div>
+              <div class="request-copy">
+                <h2 id="request-panel-title" data-i18n="home.apply">Yeni müraciət</h2>
+                <p data-i18n="workspace.newDesc">Sual, təklif və ya şikayətini aidiyyəti struktur bölməyə göndər. Uyğun kateqoriyalarda anonim müraciət edə bilərsən.</p>
+              </div>
+              <div class="request-bottom">
+                <div class="hero-actions"><a href="/apply" class="primary-link"><span id="service-apply" data-i18n="workspace.start">Müraciətə başla</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+                <span class="request-meta"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span data-i18n="workspace.threeSteps">3 sadə addım</span></span>
+              </div>
+            </section>
+
+            <section class="workspace-card tracking-shortcut" aria-labelledby="quick-track-title">
+              <div class="card-heading"><span class="utility-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><div><h2 id="quick-track-title" data-i18n="home.quick.track">Müraciəti izlə</h2><p data-i18n="workspace.trackDesc">Əvvəlki müraciətinin statusunu və cavabını yoxla.</p></div></div>
+              <form id="quick-track-form" class="quick-track-form" autocomplete="off">
+                <label class="sr-only" for="quick-track-code" data-i18n="track.code">Müraciət kodu</label>
+                <input type="text" id="quick-track-code" data-i18n-placeholder="track.codePh" placeholder="BDU-2026-…" maxlength="64" spellcheck="false" autocapitalize="characters">
+                <button class="btn btn-primary" type="submit"><span data-i18n="home.track">Statusu yoxla</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+              </form>
+              <div class="card-footnote"><i class="fa-solid fa-lock" aria-hidden="true"></i><span data-i18n="workspace.trackHint">İzləmə səhifəsində məxfi giriş açarını daxil etməlisən.</span></div>
+            </section>
+
+            <section class="workspace-card category-directory" aria-labelledby="category-directory-title">
+              <div class="section-heading"><h2 id="category-directory-title" data-i18n="workspace.categories">Müraciət kateqoriyaları</h2><a class="directory-all" href="/apply"><span data-i18n="workspace.allCategories">Bütün kateqoriyalar</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></div>
+              <div class="category-list">
+                <button type="button" data-apply-category="tedris"><span class="category-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><span data-i18n="workspace.education">Tədris və imtahan</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                <button type="button" data-apply-category="akademik-senedler"><span class="category-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span><span data-i18n="workspace.documents">Akademik sənədlər</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                <button type="button" data-apply-category="it"><span class="category-icon"><i class="fa-solid fa-desktop" aria-hidden="true"></i></span><span data-i18n="workspace.technical">Texniki dəstək</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                <button type="button" data-apply-category="teqaqud"><span class="category-icon"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span><span data-i18n="workspace.scholarships">Təqaüd və dəstək</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </section>
+
+            <section class="workspace-card process-overview" aria-labelledby="process-title">
+              <div class="section-heading"><h2 id="process-title" data-i18n="workspace.process">Müraciət prosesi</h2><button id="steps-toggle" type="button" aria-expanded="true" aria-controls="steps"><span data-i18n="workspace.details">Ətraflı</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div>
+              <div id="steps">
+                <ol class="process-list">
+                  <li><span class="process-icon"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></span><div><h3 data-i18n="home.how.s1.title">Formu doldur</h3><p data-i18n="home.how.s1.desc">Kateqoriyanı seç, mövzunu və məsələni yaz.</p></div></li>
+                  <li><span class="process-icon"><i class="fa-solid fa-key" aria-hidden="true"></i></span><div><h3 data-i18n="workspace.keys">Kod və məxfi açar al</h3><p data-i18n="workspace.keysDesc">Müraciətin izlənməsi üçün hər iki açarı təhlükəsiz saxla.</p></div></li>
+                  <li><span class="process-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span><div><h3 data-i18n="home.how.s3.title">Bölməyə yönləndirmə</h3><p data-i18n="home.how.s3.desc">Müraciət məsul struktur bölməyə yönləndirilir.</p></div></li>
+                  <li><span class="process-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><div><h3 data-i18n="home.how.s4.title">İzlə və cavab al</h3><p data-i18n="workspace.responseDesc">Tarixçəni və bölmənin cavabını şəxsi kabinetdə və ya məxfi açarla gör.</p></div></li>
+                </ol>
+              </div>
+            </section>
           </div>
-        </section>
+          <aside class="workspace-rail">
+            <section class="workspace-card assistant-card" aria-labelledby="assistant-title">
+              <div class="card-heading"><span class="utility-icon ai-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span><div><h2 id="assistant-title">BİLİK AI</h2><p data-i18n="workspace.assistant">Universitet üzrə rəqəmsal köməkçi</p></div></div>
+              <p class="assistant-desc" data-i18n="workspace.aiDesc">Tədris, fakültələr və universitet xidmətləri ilə bağlı sualını yaz.</p>
+              <form id="ask" autocomplete="off">
+                <label for="ask-text" class="sr-only" data-i18n="chat.inputLabel">Sualınızı yazın</label>
+                <input id="ask-text" data-i18n-placeholder="portal.ask" maxlength="500">
+                <button type="button" class="voice" data-input="ask-text" aria-label="Səslə soruş" title="Səslə soruş"><i class="fa-solid fa-microphone" aria-hidden="true"></i></button>
+                <button type="submit" data-i18n-aria-label="chat.send"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+              </form>
+              <div class="topics"><button type="button" data-topic="0"><span data-i18n="portal.chip0">Fakültələr</span></button><button type="button" data-topic="1"><span data-i18n="portal.chip1">Kitabxana</span></button><button type="button" data-topic="4"><span data-i18n="portal.chip4">Ünvan</span></button></div>
+              <button class="text-action" id="home-chat-btn" type="button"><span data-i18n="workspace.openChat">Söhbəti aç</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </section>
+            <section class="workspace-card account-shortcut">
+              <div class="card-heading"><span class="utility-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span><div><h2 data-i18n="portal.account">Şəxsi kabinet</h2><p data-i18n="workspace.accountDesc">Hesabına bağlı müraciətləri bir yerdə idarə et.</p></div></div>
+              <a class="text-action" href="/account"><span data-i18n="workspace.accountAction">Kabinetə keç</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </section>
+            <section class="workspace-card answers" aria-labelledby="faq-title">
+              <h2 id="faq-title" data-i18n="home.faq.title">Tez-tez verilən suallar</h2>
+              <input type="search" id="faq-search" data-i18n-placeholder="faq.search" data-i18n-aria-label="faq.search">
+              <p hidden id="faq-empty" role="status" data-i18n="faq.empty"></p>
+              <div class="faq-list" id="home-faq">
+                <details><summary data-i18n="home.faq.q1">Müraciət anonim göndərilə bilərmi?</summary><p data-i18n="workspace.anonAnswer">Uyğun kateqoriyalarda anonim müraciət edə bilərsən. İzləmə üçün kod və məxfi açarı saxla.</p></details>
+                <details><summary data-i18n="home.faq.q2">Müraciət kodunu itirsəm nə etməliyəm?</summary><p data-i18n="workspace.keyAnswer">Təsdiqlənmiş hesabla göndərdiyin müraciətləri kabinetdə tapa bilərsən. Anonim müraciətlərin kodunu və məxfi açarını təhlükəsiz saxla.</p></details>
+                <details><summary data-i18n="home.faq.q3">Müraciətim hara yönləndirilir?</summary><p data-i18n="home.faq.a3"></p></details>
+                <details><summary data-i18n="home.faq.q4">AI köməkçi cavabı hansı mənbələrə əsaslanır?</summary><p data-i18n="home.faq.a4"></p></details>
+              </div>
+              <button class="text-action" id="home-chat-btn-2" type="button"><span data-i18n="home.aiNoteBtn">Köməkçidən soruş</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </section>
+          </aside>
+        </div>
       </div>
     </section>
 
     <section class="view" id="view-apply" data-view="apply" hidden>
       <div class="container page-container">
-        <header class="page-head"><img class="page-art" alt="" src="/img/note.webp">
+        <header class="page-head">
           <h1 data-i18n="apply.title">Sorğu göndər</h1>
           <p class="muted" data-i18n="apply.sub">Form 3 sadə addımdan ibarətdir. Məlumatlarınız yalnız müraciətə baxılması üçün istifadə olunur.</p>
         </header>
@@ -418,7 +231,7 @@
           <div id="draft-bar" hidden><span><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="draft.info"></span></span><button type="button" id="draft-clear" data-i18n="draft.clear"></button></div>
           <fieldset class="form-step" data-step="1">
             <legend class="sr-only">Məsələ</legend>
-            <div class="smart"><div class="smart-row"><img src="/img/buddy.webp" width="51" alt=""><div><b>BİLİK AI</b><p>Problemi öz sözlərinlə yaz. Kateqoriya və bölmə təklif edim.</p></div></div>
+            <div class="smart"><div class="smart-row"><span class="utility-icon ai-icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div><b>BİLİK AI</b><p>Problemi öz sözlərinlə yaz. Kateqoriya və bölmə təklif edim.</p></div></div>
               <div class="smart-row"><textarea id="problem" rows="2" maxlength="1000" placeholder="Məsələn, 3-cü korpusda Wi-Fi işləmir" aria-label="Problemin qısa təsviri"></textarea><button type="button" class="voice" data-input="problem" aria-label="Səslə yaz"><i class="fa-solid fa-microphone"></i></button></div>
               <div class="smart-row"><button id="picture" class="soft" type="button"><i class="fa-solid fa-camera"></i> Şəkli analiz et</button><button type="button" class="btn btn-primary" id="generate">Qaralama hazırla</button></div>
               <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden>
@@ -636,7 +449,7 @@
 
     <section class="view" id="view-account" data-view="account" hidden>
       <div class="container page-container">
-        <header class="page-head"><img class="page-art" alt="" src="/img/folder.webp">
+        <header class="page-head">
           <h1 data-i18n="account.title">Hesabınız</h1>
           <p class="muted" data-i18n="account.sub">Qeydiyyatdan keçin, hesabınıza daxil olun və şəxsi məlumatlarınızı idarə edin. Sessiya bu cihazda saxlanılır — səhifəni yenilədikdə yenidən giriş tələb olunmur.</p>
         </header>
@@ -650,7 +463,7 @@
 
     <section class="view" id="view-track" data-view="track" hidden>
       <div class="container page-container">
-        <header class="page-head"><img class="page-art" alt="" src="/img/lens.webp">
+        <header class="page-head">
           <h1 data-i18n="track.title">Müraciətin gedişatı</h1>
           <p class="muted" data-i18n="track.sub">Müraciətin statusunu görmək üçün müraciət kodunu, ya da e-poçtunuzu daxil edin — prosesin bütün mərhələlərini, tarixçəni və cavabları görəcəksiniz.</p>
         </header>
@@ -787,34 +600,14 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong data-i18n="footer.brand">BDU Müraciət Sistemi</strong>
-        <p data-i18n="footer.desc">Tələbə müraciətlərinin yönləndirilməsi, izlənməsi və məsul bölmələrlə əlaqə platforması.</p>
-      </div>
-      <nav class="footer-links" data-i18n-aria-label="a11y.footerNav" aria-label="Footer menyusu">
-        <a href="/" data-i18n="nav.home">Ana səhifə</a>
-        <a href="/apply" data-i18n="nav.apply">Sorğu göndər</a>
-        <a href="/track" data-i18n="nav.track">İzləmə</a>
-        <a href="/account" data-i18n="nav.account">Hesab</a>
-        <a href="/privacy.html" data-i18n="v4.privacy">Məxfilik</a>
-      </nav>
-      <div class="footer-contact">
-        <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span data-i18n="footer.address">Akademik Zahid Xəlilov küçəsi 33, Bakı</span></p>
-        <p><i class="fa-solid fa-phone" aria-hidden="true"></i> (+994 12) 537 04 81</p>
-        <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@bsu.edu.az</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="container">
-        <span id="footer-copy">© <span id="copyright-year">2026</span> Bakı Dövlət Universiteti — Müraciət Sistemi</span>
-        <a href="https://bsu.edu.az" target="_blank" rel="noopener noreferrer">bsu.edu.az</a>
-      </div>
+      <span id="footer-copy">© <span id="copyright-year">2026</span> Bakı Dövlət Universiteti — Müraciət Sistemi</span>
+      <div class="footer-contact"><a href="tel:+994125370481"><i class="fa-solid fa-phone" aria-hidden="true"></i> (+994 12) 537 04 81</a><a href="mailto:info@bsu.edu.az">info@bsu.edu.az</a><a href="/privacy.html" data-i18n="v4.privacy">Məxfilik</a></div>
     </div>
   </footer>
 
   <div class="chatbot" id="chatbot">
     <button class="chat-launcher" id="chat-launcher" type="button" data-i18n-aria-label="chat.launcher" aria-label="AI köməkçini aç" aria-expanded="false" aria-controls="chat-panel">
-      <img class="mini-owl" src="/img/buddy.webp" alt="">
+      <i class="fa-solid fa-comments" aria-hidden="true"></i>
       <span class="chat-launcher-badge" id="chat-launcher-badge" hidden></span>
     </button>
 
@@ -824,7 +617,7 @@
           <i class="fa-solid fa-grip-vertical" aria-hidden="true"></i>
         </button>
         <div class="chat-title">
-          <span class="chat-avatar"><img class="mini-owl" src="/img/buddy.webp" alt=""></span>
+          <span class="chat-avatar"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
           <div>
             <strong data-i18n="chat.title">BDU AI köməkçi</strong>
             <small id="chat-mode-badge" class="chat-mode" data-i18n="chat.badge.connecting">Bağlanır…</small>

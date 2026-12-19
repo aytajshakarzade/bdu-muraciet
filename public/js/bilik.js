@@ -33,14 +33,16 @@ function setArt(img,src,fallback){
 }
 function paint(){
  const img=document.querySelector('.scene-mascot img')||document.querySelector('.scholar img')
+ const small=document.querySelector('.chat-avatar img')
+ if(!img&&!small)return
  const n=reduced()?'':pose==='joy'?'joy':talking?Date.now()%380<190?'speak':'':blink?'sleep':pose==='thinking'?'up':face|| (document.documentElement.dataset.theme==='dark'?'sleep':'')
  if(img&&img.dataset.pose!==n){setArt(img,art(n),'/img/scholar.webp');img.dataset.pose=n}
- const small=document.querySelector('.chat-avatar img')
  const src=pose==='thinking'||talking?art(n):'/img/buddy.webp'
  if(small&&small.dataset.requestedArt!==src)setArt(small,src,'/img/buddy.webp')
 }
 export function avatar(name){pose=name;paint()}
 export function celebrate(){
+ if(document.body.classList.contains('portal-workspace'))return
  avatar('joy')
  if(!reduced())confetti({particleCount:80,spread:80,origin:{y:.66},colors:['#7950e9','#ffb664','#61d6bb','#ed97bb']})
  const icon=document.createElement('img')
@@ -267,7 +269,8 @@ export function boot(hooks){
  $('track-timeline').addEventListener('click',e=>{const row=e.target.closest('.tl-item');if(row)row.classList.toggle('focused')})
  document.addEventListener('pointermove',e=>{
    if(reduced()||e.pointerType!=='mouse'||$('view-home').hidden)return
-   const r=document.querySelector('.scholar').getBoundingClientRect()
+   const scene=document.querySelector('.scholar');if(!scene)return
+   const r=scene.getBoundingClientRect()
    const x=e.clientX-r.x-r.width/2,y=e.clientY-r.y-r.height*.43
    const next=Math.abs(x)+Math.abs(y)<55?'':Math.abs(x)>Math.abs(y)?x>0?'right':'left':y>0?'down':'up'
    if(face!==next){face=next;paint()}
