@@ -175,7 +175,10 @@ async function push(code,b){
  try{
    const enabled=!localStorage.getItem('push-'+code)
    if(enabled&&await Notification.requestPermission()!=='granted')throw Error('Bildiriş icazəsi verilmədi.')
-   const reg=await navigator.serviceWorker.ready
+   const reg=await Promise.race([
+     navigator.serviceWorker.ready,
+     new Promise((_,reject)=>setTimeout(()=>reject(Error('Bildiriş xidməti aktiv deyil. Brauzerin təhlükəsizlik ayarlarını və bağlantını yoxla.')),12000))
+   ])
    const {key}=await request('push-key',{})
    let sub=await reg.pushManager.getSubscription()
    if(!sub&&enabled)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
