@@ -1,0 +1,37 @@
+/* BDU Digital Campus — spatial UI, no external dependencies */
+:root{--action:#174e79;--display:Inter,system-ui,sans-serif;--radius-lg:26px;--shadow-sm:0 8px 24px #15395712;--shadow:0 14px 38px #15395720}
+:root[data-theme=light]{--ink:#102b43;--ink-soft:#38536b;--muted:#526b80;--accent:#174e79;--navy:#174e79;--blue:#174e79;--navy-600:#123b60;--navy-700:#102f4d;--navy-800:#0b233c;--bg:#f1f5f9;--card:#fff;--field:#f7fafc;--panel:#e1edf5;--chip:#ffffffd9;--line:#d3e0ea;--line-soft:#e2ebf2;--blue-50:#e9f2f9;--blue-100:#dbeaf5;--blue-200:#a9c7dd}
+:root[data-theme=dark]{--ink:#eef5ff;--ink-soft:#c3d5e5;--muted:#a9bfd2;--accent:#a8d5f5;--navy:#245b86;--blue:#a8d5f5;--bg:#091827;--card:#12283b;--field:#0e2133;--panel:#18354d;--chip:#19384e;--line:#345169;--line-soft:#263f54;--blue-50:#203e57;--blue-100:#294b65;--blue-200:#527c9b}
+body{background:radial-gradient(ellipse at 90% 0%,var(--panel),transparent 48%),var(--bg)}
+#site-header{background:var(--header-bg);border-bottom:1px solid var(--line);box-shadow:0 5px 22px #102b430c}
+.brand-logo{filter:drop-shadow(0 3px 5px #15395730)}
+#main-nav a.active{box-shadow:inset 0 -2px 0 #c6a15b}
+.welcome{background:linear-gradient(125deg,#eaf3fa,#c9dfef 65%,#a9c6dd);border:1px solid #ffffffaa;box-shadow:0 22px 48px #173c6126,inset 0 1px 0 #fff;perspective:1000px}
+:root[data-theme=dark] .welcome{background:linear-gradient(125deg,#122b43,#204b6d 70%,#335875);border-color:#527c9b}
+.welcome:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,transparent 60%,#ffffff22),repeating-linear-gradient(90deg,transparent 0 39px,#ffffff15 40px);z-index:-1}
+.welcome h1{font-weight:800;letter-spacing:-.055em}
+.scholar{perspective:850px;transform-style:preserve-3d}
+.scholar:before{bottom:4%;height:24%;width:83%;border-radius:50%;background:linear-gradient(150deg,#f8fbff,#8aafca);border:2px solid #ffffff88;box-shadow:0 12px 0 #547b9b,0 26px 30px #102b4355;filter:none;transform:rotateX(58deg)}
+.scholar img{filter:drop-shadow(0 22px 15px #102b4340);transform:translateZ(28px)}
+.twinkle{background:#c49a4a}
+.services{perspective:1000px}
+.service{--tint:#9bc5e3;box-shadow:0 5px 0 var(--line),0 15px 28px #173c6115;transform-style:preserve-3d;border-radius:22px}
+.service:nth-child(2){--tint:#8bc7c2}.service:nth-child(3){--tint:#d8bd82}
+.service img{filter:drop-shadow(0 9px 6px #102b4330)}
+.page-head{background:linear-gradient(120deg,var(--panel),var(--blue-100));border:1px solid var(--line);box-shadow:0 6px 0 var(--line),0 16px 32px #173c6118;margin-bottom:24px}
+#main .form-card,#main .card,#main .success-card,#home-faq details,.process-card{box-shadow:0 5px 0 var(--line-soft),0 14px 32px #173c6112}
+#main .btn-primary,#ask button,#chat-send{background:linear-gradient(145deg,#28658f,#123d62);box-shadow:0 4px 0 #0c2d49,0 8px 16px #15395730;color:white}
+#chat-panel .chat-header,#chat-panel .chat-msg-user .chat-bubble{background:linear-gradient(120deg,#123653,#24658d)}
+:root[data-theme=light] #chat-messages{background:linear-gradient(145deg,#f5f9fc,#e0edf5)}
+:root[data-theme=dark] #chat-messages{background:linear-gradient(145deg,#102436,#18384e)}
+#chat-launcher{box-shadow:0 7px 0 #547b9b,0 15px 28px #102b4333}
+#main .stepper li.active .step-num{color:#174e79}
+#ask>.lucide,.topics svg{color:var(--accent);fill:none}
+.site-footer{border-top:2px solid #c6a15b}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.service{transition:transform .25s ease,box-shadow .25s ease}
+.service:hover{transform:rotateX(5deg) rotateY(-4deg) translateY(-7px);box-shadow:0 9px 0 var(--line),0 25px 40px #173c6128}
+.scholar:hover img{transform:translateZ(45px) rotateY(-9deg) translateY(-6px)}
+}
+@media(max-width:650px){.welcome{border-radius:24px;box-shadow:0 12px 25px #173c6118}.scholar:before{height:17%}.service{box-shadow:0 3px 0 var(--line),0 8px 18px #173c6112}}
+@media(prefers-reduced-motion:reduce){.service,.scholar img,.twinkle{animation:none!important;transition:none!important;transform:none!important}}
