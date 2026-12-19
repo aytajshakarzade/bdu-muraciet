@@ -219,6 +219,7 @@ export function notifyChange(a,b){
 }
 export function boot(hooks){
  api=hooks
+ document.getElementById('bilik-dialog').addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()})
  $('prefs').onclick=preferences
  applySettings()
  document.querySelectorAll('.voice').forEach(b=>b.onclick=()=>dictate(b))
