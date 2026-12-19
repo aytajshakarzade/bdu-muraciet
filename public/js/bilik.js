@@ -10,20 +10,41 @@ let settings={}
 try{settings=JSON.parse(localStorage.getItem('bilik-prefs')||'{}')||{}}catch{}
 const reduced=()=>settings.still||matchMedia('(prefers-reduced-motion: reduce)').matches
 const art=n=>n?'/img/poses/pose-'+n+'.webp':'/img/scholar.webp'
+// Keep the current image visible until an alternate pose is loaded.
+const poseImages=new Map()
+function setArt(img,src,fallback){
+ if(!img)return
+ img.dataset.requestedArt=src
+ if(img.getAttribute('src')===src)return
+ if(!src.startsWith('/img/poses/')){img.src=src;return}
+ let promise=poseImages.get(src)
+ if(!promise){
+   promise=new Promise(resolve=>{
+     const preload=new Image()
+     preload.onload=()=>resolve(true)
+     preload.onerror=()=>resolve(false)
+     preload.src=src
+   })
+   poseImages.set(src,promise)
+ }
+ promise.then(ok=>{
+   if(img.dataset.requestedArt===src)img.src=ok?src:fallback
+ })
+}
 function paint(){
- const img=document.querySelector('.scholar img')
+ const img=document.querySelector('.scene-mascot img')||document.querySelector('.scholar img')
  const n=reduced()?'':pose==='joy'?'joy':talking?Date.now()%380<190?'speak':'':blink?'sleep':pose==='thinking'?'up':face|| (document.documentElement.dataset.theme==='dark'?'sleep':'')
- if(img.dataset.pose!==n){img.src=art(n);img.dataset.pose=n}
+ if(img&&img.dataset.pose!==n){setArt(img,art(n),'/img/scholar.webp');img.dataset.pose=n}
  const small=document.querySelector('.chat-avatar img')
  const src=pose==='thinking'||talking?art(n):'/img/buddy.webp'
- if(small&&small.getAttribute('src')!==src)small.src=src
+ if(small&&small.dataset.requestedArt!==src)setArt(small,src,'/img/buddy.webp')
 }
 export function avatar(name){pose=name;paint()}
 export function celebrate(){
  avatar('joy')
  if(!reduced())confetti({particleCount:80,spread:80,origin:{y:.66},colors:['#7950e9','#ffb664','#61d6bb','#ed97bb']})
  const icon=document.createElement('img')
- icon.src=art('joy');icon.className='cheer';icon.alt=''
+ icon.src='/img/scholar.webp';setArt(icon,art('joy'),'/img/scholar.webp');icon.className='cheer';icon.alt=''
  document.body.append(icon)
  setTimeout(()=>{icon.remove();avatar('')},2600)
 }

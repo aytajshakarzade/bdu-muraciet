@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="/css/bilik.css">
   <link rel="stylesheet" href="/css/campus-3d.css">
   <link rel="stylesheet" href="/css/refine.css">
+  <link rel="stylesheet" href="/css/spatial.css">
+  <script type="module" src="/js/spatial.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Əsas məzmuna keç</a>
@@ -206,9 +208,27 @@
   <circle cx="12" cy="10" r="3" />
 </svg><span data-i18n="portal.chip4"></span></button></div>
           </div>
-          <button type="button" class="scholar" id="home-chat-btn" data-i18n-aria-label="chat.launcher">
-            <span aria-hidden="true" class="twinkle"></span><span aria-hidden="true" class="twinkle"></span>
-            <img src="/img/scholar.webp" width="1100" height="800" alt="" fetchpriority="high">
+          <button type="button" class="scholar spatial-scene" id="home-chat-btn" data-i18n-aria-label="chat.launcher">
+            <span class="scene-atmosphere" aria-hidden="true"></span>
+            <span class="scene-world" aria-hidden="true">
+              <span class="scene-orbit orbit-one"></span>
+              <span class="scene-orbit orbit-two"></span>
+              <span class="scene-orbit orbit-three"></span>
+              <span class="scene-platform">
+                <span class="platform-face platform-top"></span>
+                <span class="platform-face platform-edge front"></span>
+                <span class="platform-face platform-edge back"></span>
+                <span class="platform-face platform-edge left"></span>
+                <span class="platform-face platform-edge right"></span>
+                <span class="platform-face platform-bottom"></span>
+              </span>
+              <span class="scene-tile tile-note"><img src="/img/note.webp" width="320" height="320" alt=""></span>
+              <span class="scene-tile tile-lens"><img src="/img/lens.webp" width="320" height="320" alt=""></span>
+              <span class="scene-tile tile-folder"><img src="/img/folder.webp" width="320" height="320" alt=""></span>
+              <span class="scene-mascot"><img src="/img/scholar.webp" width="1100" height="800" alt="" fetchpriority="high"></span>
+              <span class="scene-spark spark-a"></span><span class="scene-spark spark-b"></span><span class="scene-spark spark-c"></span>
+            </span>
+            <span class="scene-chat-label"><i class="fa-solid fa-message" aria-hidden="true"></i><span data-i18n="home.aiNoteBtn"></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </button>
         </section>
         <div class="service-title">

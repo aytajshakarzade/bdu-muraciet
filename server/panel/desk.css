@@ -107,3 +107,28 @@ button,.primary{border-radius:9px;box-shadow:none}
 .admin-records{background:var(--card);padding:22px;border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
 .staff-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(100px,1fr) minmax(100px,2fr);gap:12px;border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
 @media(max-width:850px){.columns{grid-template-columns:minmax(0,1fr)}.staff-row{grid-template-columns:1fr}.top{flex-wrap:wrap}}
+
+/* Spatial edition: functional depth for data-heavy surfaces, not moving forms. */
+body{background:radial-gradient(ellipse at 92% 0,var(--panel),transparent 38rem),var(--bg)}
+header{background:var(--header-bg);box-shadow:0 8px 26px #17344c0c;border-bottom:1px solid var(--line)}
+.top{background:radial-gradient(ellipse at right,#397ca55e,transparent 65%),linear-gradient(125deg,#0d2841,#1c4d6c);border:1px solid #52799a;color:#fff;border-radius:23px;padding:26px 30px;margin:25px 0 20px;box-shadow:0 12px 32px #143c5e30}
+.top h1{color:white;letter-spacing:-.045em}
+.top small,#staff-role{color:#d8edf8}
+.top button{background:#e7f5ff;color:#133d58}
+.desk-tabs{gap:8px}
+.desk-tabs button{border:1px solid var(--line);background:var(--card);border-radius:12px;box-shadow:0 3px 9px #17344c12}
+.desk-tabs [aria-pressed=true],.primary{color:#fff;background:linear-gradient(145deg,#2b7a9c,#144968);box-shadow:0 3px 0 #0d3653;border-color:transparent}
+#login,.queue,.reader,.admin-records,#graphs article{border-radius:22px;box-shadow:0 4px 0 var(--line-soft),0 16px 32px #173d5717}
+#login{background:linear-gradient(155deg,var(--panel),var(--card) 62%);margin-top:6vh;padding:36px;max-width:460px}
+#login img{width:120px;filter:drop-shadow(0 12px 10px #173e633d)}
+#stats button{border-radius:18px;min-height:104px;background:linear-gradient(145deg,var(--card),var(--panel));box-shadow:0 4px 0 var(--line),0 10px 22px #173d5717}
+#stats img{width:54px;filter:drop-shadow(0 7px 5px #141f4226)}
+#stats small{color:var(--ink-soft)}
+#stats strong{letter-spacing:-.05em;font-size:31px}
+#tickets button{border-radius:13px;padding:15px;background:var(--field)}
+#tickets button[aria-current=true]{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.tools{background:var(--card);border-bottom:1px solid var(--line);margin-bottom:12px}
+.reader .entry{border:1px solid var(--line-soft)}
+.admin-records{padding:26px}
+@media(max-width:850px){.top{padding:21px 18px}.top .row{flex-wrap:wrap;gap:8px}#stats button{min-height:85px;padding:11px}#stats img{width:39px}#stats strong{font-size:25px}#login{padding:25px}.admin-records{padding:19px}}
+@media print{.top{box-shadow:none!important}}
