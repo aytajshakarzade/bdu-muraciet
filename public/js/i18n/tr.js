@@ -4,7 +4,7 @@
 export const tr = {
   /* ---------- Genel ---------- */
   'app.name': 'BDÜ Başvuru Sistemi',
-  'app.short': 'BDÜ Başvuru',
+  'app.short': 'BİLİK AI',
   'app.org': 'Bakü Devlet Üniversitesi',
   'common.close': 'Kapat',
   'common.cancel': 'İptal',
@@ -539,7 +539,7 @@ export const tr = {
 
   /* ---------- Sohbet botu ---------- */
   'chat.launcher': 'AI asistanını aç',
-  'chat.title': 'BDÜ AI asistan',
+  'chat.title': 'BİLİK AI',
   'chat.badge.connecting': 'Bağlanıyor…',
   'chat.badge.local': 'Yerel taban',
   'chat.badge.online': 'AI hizmeti · çevrimiçi',

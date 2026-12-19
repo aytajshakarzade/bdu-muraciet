@@ -4,7 +4,7 @@
 export const en = {
   /* ---------- Common ---------- */
   'app.name': 'BDU Appeals System',
-  'app.short': 'BDU Appeals',
+  'app.short': 'BİLİK AI',
   'app.org': 'Baku State University',
   'common.close': 'Close',
   'common.cancel': 'Cancel',
@@ -539,7 +539,7 @@ export const en = {
 
   /* ---------- Chatbot UI ---------- */
   'chat.launcher': 'Open AI assistant',
-  'chat.title': 'BDU AI assistant',
+  'chat.title': 'BİLİK AI',
   'chat.badge.connecting': 'Connecting…',
   'chat.badge.local': 'Local base',
   'chat.badge.online': 'AI service · online',

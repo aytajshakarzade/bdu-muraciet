@@ -25,7 +25,7 @@ function features(text) {
   }
   return terms
 }
-export function matches(a, list) {
+export function matches(a, list, threshold=42) {
   const docs = [a,...list.filter(b=>b.code!==a.code && !(a.cluster && a.cluster===b.cluster))]
   const sets = docs.map(b=>features(b.description || b.subject || ''))
   const df = new Map()
@@ -37,7 +37,7 @@ export function matches(a, list) {
     const set=sets[i+1]
     const dot=[...set].reduce((n,t)=>n+(sets[0].has(t)?weight(t):0),0)
     return {b,score:Math.round(100*dot/(base*norm(set)))}
-  }).filter(x=>x.score>=42).sort((x,y)=>y.score-x.score)
+  }).filter(x=>x.score>=threshold).sort((x,y)=>y.score-x.score)
 }
 export function metrics(list,unit) {
   const loads=new Map(), issues=new Map(), hours=[]

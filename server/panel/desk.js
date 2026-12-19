@@ -1,3 +1,5 @@
+import {related,compose} from "/intelligence.js"
+import {report,clearReport} from "./insights.js"
 const $=id=>document.getElementById(id)
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const names={new:'Yeni',in_review:'Baxılır',forwarded:'Yönləndirildi',resolved:'Həll olundu',rejected:'İmtina edildi'}
@@ -18,10 +20,11 @@ function logged(ok){
   $('login').hidden=ok
   $('inbox').hidden=$('logout').hidden=!ok
   if(!ok){
-    epoch++
+    groupMembers=[]
+    epoch++;clearReport();tab(false)
     current=null
     items=[]
-    for(const id of ['thread','tickets','stats'])$(id).replaceChildren()
+    for(const id of ['thread','tickets','stats','alerts','similar','graphs'])$(id).replaceChildren()
     $('detail').hidden=true
     $('empty').hidden=false
     $('response').reset()
@@ -48,6 +51,7 @@ function render(){
 }
 function openItem(a){
   current=a
+  groups(a)
   $('empty').hidden=!!a
   $('detail').hidden=!a
   $('reply').value=''
@@ -64,7 +68,7 @@ function openItem(a){
     ${a.history.filter(h=>h.type!=='created').map(h=>`<div class="entry ${esc(h.by)}"><div class="row"><b>${h.type==='status'?'Status · '+esc(names[h.status]):h.by==='admin'?'Cavab':'Əlavə məlumat'}</b><time>${date(h.at)}</time></div><p>${esc(h.text)}</p></div>`).join('')}`
 }
 async function refresh(first=false){
-  if(busy)return
+  if(busy||saving)return
   busy=true
   const revision=epoch
   try{
@@ -74,6 +78,7 @@ async function refresh(first=false){
     items=list
     logged(true)
     if(first||changed){
+      dashboard()
       render()
       const next=items.find(x=>x.code===current?.code)
       if(current && next?.updated_at!==current.updated_at){
@@ -118,19 +123,82 @@ $('thread').onclick=async e=>{
 $('response').onsubmit=async e=>{
   e.preventDefault()
   const a=current
-  $('reply').readOnly=true
-  $('save').disabled=true
-  try{
-    const next=await api('/desk/update',{code:a.code,version:a.updated_at,status:$('status').value,text:$('reply').value})
-    if($('inbox').hidden)return
-    epoch++
-    items=[next,...items.filter(x=>x.code!==next.code)]
-    if(current?.code===a.code)openItem(next)
-    else render()
-    notice('Yadda saxlanıldı. Dəyişiklik izləmə səhifəsində görünür.')
-  }catch(e){notice(e.message,true)}
-  finally{$('save').disabled=false;$('reply').readOnly=false}
+  const status=$('status').value,text=$('reply').value.trim()
+  if(/\[(nəticəni|əsaslandırmanı) yazın\]/.test(text))return notice('Mötərizədəki sahəni tamamla.',true)
+  const batch=$('batch')?.checked
+  if(batch&&(!text||!confirm('Seçilmiş status və cavab '+groupMembers.length+' müraciətə tətbiq ediləcək. Şəxsi məlumatları çıxardığını təsdiqləyirsən?')))return
+  await update(batch?groupMembers:[a],()=>({status,text}))
 }
-$('theme').onclick=()=>{const d=document.documentElement.dataset;d.theme=d.theme==='dark'?'light':'dark'}
+let saving=false,groupMembers=[]
+async function update(rows,patch){
+  if(saving||!rows.length)return
+  saving=true
+  const active=current, revision=++epoch
+  $('mail').inert=true
+  let count=0
+  try{
+    for(const a of rows){
+      if(epoch!==revision)return
+      const next=await api('/desk/update',{code:a.code,version:a.updated_at,status:a.status,...patch(a)})
+      if(epoch!==revision)return
+      count++
+      items=[next,...items.filter(x=>x.code!==next.code)]
+    }
+    openItem(items.find(x=>x.code===active.code))
+    dashboard()
+    notice('Yadda saxlanıldı · '+count+' müraciət')
+  }catch(e){
+    notice(count+' / '+rows.length+' saxlanıldı. '+e.message,true)
+    if(count&&epoch===revision){openItem(items.find(x=>x.code===active.code));dashboard()}
+  }finally{saving=false;$('mail').inert=false;refresh()}
+}
+function groups(a){
+  $('similar').replaceChildren()
+  groupMembers=[]
+  if(!a)return
+  const candidates=related(a,items.filter(x=>!x.cluster&&active(x)))
+  groupMembers=a.cluster?items.filter(x=>x.cluster===a.cluster):[]
+  const peers=groupMembers.filter(x=>x!==a)
+  $('similar').innerHTML=[
+    a.block||a.floor?'<p>⌖ Korpus '+esc(a.block||'—')+' · Mərtəbə '+esc(a.floor||'—')+'</p>':'',
+    a.rating?'<p>★ '+a.rating+'/5 · '+esc(a.feedback)+'</p>':'',
+    a.cluster?'<button id="leave">Qrupdan çıxar</button>':'',
+    peers.length?'<label><input type="checkbox" id="batch"> Qrupun hamısına göndər ('+groupMembers.length+')</label>'+peers.map(b=>'<p>'+esc(b.subject)+' · '+esc(names[b.status])+' · …'+esc(b.code.slice(-6))+'</p>').join(''):'',
+    candidates.length&&active(a)?'<details><summary>Oxşar müraciətlər · '+candidates.length+'</summary>'+candidates.map(({b,score})=>'<label><input type="checkbox" value="'+esc(b.code)+'"> '+score+'% · '+esc(b.subject)+' · …'+esc(b.code.slice(-6))+'<br><small>'+esc(items.find(x=>x.code===b.code).description.slice(0,180))+'</small></label>').join('')+'<button id="join">Seçilənləri qruplaşdır</button></details>':''
+  ].join('')
+  if($('leave'))$('leave').onclick=()=>update([a],()=>({cluster:''}))
+  if($('join'))$('join').onclick=()=>{
+    const rows=[...$('similar').querySelectorAll('details input:checked')].map(el=>items.find(x=>x.code===el.value))
+    if(!rows.length)return notice('Oxşar müraciət seç.',true)
+    const cluster=a.cluster||crypto.randomUUID()
+    update([a,...rows],()=>({cluster}))
+  }
+}
+$('suggest').onclick=()=>{
+  if($('reply').value&&!confirm('Mətni qaralama ilə əvəz edək?'))return
+  $('reply').value=compose(current,$('status').value)
+  $('reply').focus()
+}
+const active=a=>!['resolved','rejected'].includes(a.status)
+function tab(show){
+  $('report').hidden=!show
+  $('mail').hidden=show
+  $('queueTab').setAttribute('aria-pressed',!show)
+  $('reportTab').setAttribute('aria-pressed',show)
+  if(show)report(items,names,a=>{tab(false);select(a)})
+}
+function dashboard(){
+  const pending=items.filter(active)
+  const critical=pending.filter(a=>a.priority==='critical'||a.priority==='high')
+  const pool=pending.filter(b=>!b.cluster)
+  const collective=pool.find(a=>related(a,pool).length>=2)
+  $('alerts').innerHTML=(critical.length?'<button id="danger">⚠ Təcili və yüksək prioritet · '+critical.length+'</button>':'')+(collective?'<button id="collective">✦ Təkrarlanan problem · '+esc(collective.categoryName)+'</button>':'')
+  if($('danger'))$('danger').onclick=()=>select(critical.find(x=>x.priority==='critical')||critical[0])
+  if($('collective'))$('collective').onclick=()=>{select(collective);if(current===collective&&$('join'))$('join').parentElement.open=true}
+  if(!$('report').hidden)tab(true)
+}
+$('queueTab').onclick=()=>tab(false)
+$('reportTab').onclick=$('range').onchange=()=>tab(true)
+$('theme').onclick=()=>{const d=document.documentElement.dataset;d.theme=d.theme==='dark'?'light':'dark';if(!$('report').hidden)tab(true)}
 refresh(true)
 setInterval(()=>{if(!document.hidden&&!$('inbox').hidden)refresh()},10000)

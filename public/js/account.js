@@ -355,10 +355,12 @@ function renderMyAppeals() {
     box.innerHTML = `<p class="muted small">${escapeHtml(t('account.my.empty'))}</p>`;
     return;
   }
-  box.innerHTML = ui.myAppeals.map((a) => {
+  const solved=ui.myAppeals.filter(a=>a.status==='resolved').length
+  const active=ui.myAppeals.filter(a=>!['resolved','rejected'].includes(a.status)).length
+  box.innerHTML = `<div class="my-summary"><span>Aktiv · ${active}</span><span>Həll olundu · ${solved}</span><span>Ümumi · ${ui.myAppeals.length}</span></div>`+ui.myAppeals.map((a) => {
     const st = STATUSES[a.status] || STATUSES.new;
     return `
-      <article class="my-appeal" data-my-appeal="${escapeHtml(a.code)}">
+      <article role="button" tabindex="0" class="my-appeal" data-my-appeal="${escapeHtml(a.code)}">
         <div class="my-appeal-top">
           <strong>${escapeHtml(truncate(a.subject || t('admin.detail.title'), 60))}</strong>
           <span class="badge ${st.cls}">${escapeHtml(st.label)}</span>
@@ -381,6 +383,7 @@ function bindDelegated(root) {
   if (!root || root.dataset.bound === '1') return;
   root.dataset.bound = '1';
 
+  root.addEventListener('keydown', e=>{if(e.target.matches('[data-my-appeal]') && ['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}});
   // Tab keçidləri
   root.addEventListener('click', (e) => {
     const tabBtn = e.target.closest('[data-account-tab]');

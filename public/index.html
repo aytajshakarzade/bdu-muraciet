@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Bakı Dövlət Universiteti üzrə müraciətlərin onlayn göndərilməsi, yönləndirilməsi və statusunun izlənməsi sistemi.">
   <meta name="theme-color" content="#f9f8fd">
-  <title data-i18n="app.name">BDU Müraciət Sistemi</title>
+  <title data-i18n="app.name">BİLİK AI · Bakı Dövlət Universiteti</title>
   <link rel="icon" type="image/png" href="/img/favicon.png">
   <link rel="apple-touch-icon" href="/img/logo-192.png">
   <link rel="stylesheet" href="/css/all.min.css">
@@ -14,6 +14,8 @@
   <script src="/js/env.js"></script>
   <script src="/vendor/supabase.js"></script>
   <script type="module" src="/js/app.js"></script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/bilik.css">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Əsas məzmuna keç</a>
@@ -97,6 +99,7 @@
       </nav>
 
       <div class="header-tools" id="header-tools">
+        <button id="prefs" type="button" aria-label="Əlçatanlıq və tətbiq" title="Əlçatanlıq və tətbiq"><i class="fa-solid fa-universal-access"></i></button>
         <select id="lang-select" data-lang-select></select>
         <button type="button" class="theme-toggle" id="theme-toggle" data-theme-toggle data-i18n-aria-label="a11y.themeToggle" aria-label="Gecə və gündüz rejimini dəyiş" title="Tema">
           <i class="fa-solid fa-moon" aria-hidden="true"></i>
@@ -134,6 +137,7 @@
   <circle cx="4" cy="20" r="2" />
 </svg>
               <input id="ask-text" data-i18n-placeholder="portal.ask" data-i18n-aria-label="chat.inputLabel" maxlength="500">
+              <button type="button" class="voice" data-input="ask-text" aria-label="Səslə soruş" title="Səslə soruş"><i class="fa-solid fa-microphone"></i></button>
               <button type="submit" data-i18n-aria-label="chat.send"><svg aria-hidden="true"
   class="lucide lucide-arrow-up"
   xmlns="http://www.w3.org/2000/svg"
@@ -387,6 +391,12 @@
           <div id="draft-bar" hidden><span><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="draft.info"></span></span><button type="button" id="draft-clear" data-i18n="draft.clear"></button></div>
           <fieldset class="form-step" data-step="1">
             <legend class="sr-only">Məsələ</legend>
+            <div class="smart"><div class="smart-row"><img src="/img/buddy.webp" width="51" alt=""><div><b>BİLİK AI</b><p>Problemi öz sözlərinlə yaz. Kateqoriya və bölmə təklif edim.</p></div></div>
+              <div class="smart-row"><textarea id="problem" rows="2" maxlength="1000" placeholder="Məsələn, 3-cü korpusda Wi-Fi işləmir" aria-label="Problemin qısa təsviri"></textarea><button type="button" class="voice" data-input="problem" aria-label="Səslə yaz"><i class="fa-solid fa-microphone"></i></button></div>
+              <div class="smart-row"><button id="picture" class="soft" type="button"><i class="fa-solid fa-camera"></i> Şəkli analiz et</button><button type="button" class="btn btn-primary" id="generate">Qaralama hazırla</button></div>
+              <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden>
+              <p id="vision-result" role="status"></p><p id="urgent" hidden role="alert"></p>
+            </div>
             <div class="field">
               <label for="f-category"><span data-i18n="apply.category">Kateqoriya</span> <span class="req">*</span></label>
               <select id="f-category" name="category" required aria-describedby="category-hint"></select>
@@ -410,6 +420,7 @@
             </div>
 
             <div class="field">
+              <div class="smart-row location"><label>Korpus №<input id="f-block" type="number" min="1" max="99" inputmode="numeric" placeholder="İstəyə bağlı"></label><label>Mərtəbə<input id="f-floor" type="number" min="1" max="99" inputmode="numeric" placeholder="İstəyə bağlı"></label></div>
               <label for="f-attachments"><span data-i18n="apply.attach">Fayl əlavə et</span> <span class="optional" data-i18n="apply.optional">(istəyə bağlı)</span></label>
               <div class="file-drop">
                 <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
@@ -672,6 +683,7 @@
               </div>
               <span class="badge" id="track-status-badge">—</span>
             </div>
+            <div id="tracking-tools"></div>
             <div class="track-meta" id="track-meta"></div>
             <div class="progress" id="track-progress" aria-label="Müraciətin gedişatı"></div>
           </div>
@@ -796,6 +808,7 @@
       <form class="chat-form" id="chat-form" autocomplete="off">
         <label for="chat-input" class="sr-only" data-i18n="chat.inputLabel">Sualınızı yazın</label>
         <input type="text" id="chat-input" data-i18n-placeholder="chat.placeholder" placeholder="Sualınızı buraya yazın…" maxlength="500" required>
+        <button type="button" class="voice" data-input="chat-input" aria-label="Səslə soruş"><i class="fa-solid fa-microphone"></i></button>
         <button type="submit" class="btn btn-primary chat-send" id="chat-send" data-i18n-aria-label="chat.send" aria-label="Göndər"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
       </form>
 
@@ -807,5 +820,6 @@
 
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
   <script src="/js/ai_engine.js"></script>
+  <dialog id="bilik-dialog"><form method="dialog"><button aria-label="Bağla" class="soft">✕</button></form><div id="dialog-content"></div></dialog>
 </body>
 </html>

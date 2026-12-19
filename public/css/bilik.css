@@ -1,0 +1,49 @@
+html.bilik-large{font-size:120%}
+html.bilik-contrast{--muted:var(--ink);--ink-soft:var(--ink);--line:currentColor;--line-soft:currentColor}
+html.bilik-contrast .welcome h1 span{color:var(--ink)}
+.bilik-still *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.soft,#ask .voice,.voice{border:1px solid var(--blue-100);background:var(--blue-50);color:var(--accent);font:650 .84rem var(--font);border-radius:14px;min-height:39px;padding:10px 14px;display:inline-flex;gap:6px;align-items:center;justify-content:center}
+.soft:hover,.voice:hover{border-color:var(--accent)}
+#ask .voice,.voice{box-shadow:none;width:36px;height:39px;flex:none;font-size:16px;background:transparent;border:none;padding:0}
+#ask .listening,.listening{background:#ffe5ef;color:#b10c50;animation:pulseMic 1s infinite alternate}
+@keyframes pulseMic{to{box-shadow:0 0 0 5px #f7257924}}
+dialog{margin:auto;max-height:85dvh;width:min(94vw,570px);background:var(--card);color:var(--ink);padding:25px;border:none;border-radius:25px;box-shadow:0 20px 90px #21085336}
+dialog::backdrop{background:#16073582;backdrop-filter:blur(4px)}
+dialog form{float:right}
+#dialog-content{overflow-wrap:anywhere}
+#dialog-content h3{margin:18px 0 7px}
+.pref{display:flex;justify-content:space-between;font-weight:600;padding:14px 0;border-bottom:1px solid var(--line)}
+.pref input{width:22px;height:22px;accent-color:var(--action)}
+#dialog-content p{margin:14px 0;color:var(--ink-soft)}
+.extract{white-space:pre-wrap;line-height:1.95}
+.extract mark{background:#fff0af;color:#432e12;padding:3px}
+.smart{padding:18px;border:1px solid var(--blue-200);background:linear-gradient(130deg,var(--blue-50),var(--card));border-radius:20px;margin-bottom:22px}
+.smart p,.smart-row span{font-size:.86rem;color:var(--ink-soft);line-height:1.5;margin:5px 0}
+.smart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.smart-row :is(textarea,div,label,span){flex:1;min-width:100px}
+.smart-row input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);background:var(--field);border-radius:14px;color:var(--ink)}
+.location{margin-bottom:17px}
+#urgent{color:#91223a;background:#ffe5ec;padding:12px;border-radius:12px}
+.chat-plan{flex:none;align-self:stretch;margin:0;overflow-wrap:anywhere}
+.chat-plan label{display:block;margin:8px 0;font-size:14px}
+.chat-plan input:not([type=checkbox]){width:100%;padding:9px;color:var(--ink);border:1px solid var(--line);background:var(--field);border-radius:10px}
+.chat-plan textarea{font-size:14px}
+.chat-plan summary{margin:10px 0 0;font-size:14px;font-weight:650;color:var(--accent);cursor:pointer}
+.chat-plan code{display:block;margin:10px 0}
+.answer-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.answer-buttons .soft{background:var(--card);padding:7px 11px;min-height:34px;font-size:.78rem}
+.stars button{padding:0 4px;color:var(--muted);background:none;border:none;font-size:32px}
+.stars [aria-pressed=true]{color:#ef9c15}
+#tracking-tools{margin-top:12px}
+#tracking-tools .smart{margin-top:12px}
+#tracking-tools textarea{margin-bottom:8px}
+#track-timeline .tl-item{cursor:pointer}
+#track-timeline .focused .tl-body{background:var(--blue-50);padding:15px;border-radius:16px;box-shadow:0 0 0 2px var(--blue-200)}
+.cheer{position:fixed;bottom:90px;right:10px;width:160px;z-index:130;pointer-events:none;animation:yay .6s ease-in-out infinite alternate}
+@keyframes yay{to{transform:translateY(-14px) rotate(-6deg)}}
+.my-appeal{cursor:pointer}
+.my-appeal:hover{background:var(--blue-50)}
+.my-summary{display:flex;gap:12px;flex-wrap:wrap;font:700 1rem var(--display);color:var(--accent);padding:15px;background:var(--blue-50);border-radius:18px}
+@media(max-width:540px){#ask{gap:3px;padding-left:12px}#ask>.lucide{display:none}#ask-text::placeholder{font-size:13px}.header-tools{gap:3px}.header-tools button{width:34px}.smart{padding:12px}#chat-form{gap:3px}.smart-row .btn,.smart-row .soft{font-size:.78rem;padding:9px}}
+@media(max-width:350px){.brand-logo{width:32px;height:32px}.brand-text strong{font-size:.75rem}.header-tools button{width:31px}}
+@media(prefers-reduced-motion:reduce){.cheer,.listening{animation:none!important}}

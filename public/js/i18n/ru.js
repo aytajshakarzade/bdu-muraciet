@@ -4,7 +4,7 @@
 export const ru = {
   /* ---------- Общее ---------- */
   'app.name': 'Система обращений БГУ',
-  'app.short': 'Обращения БГУ',
+  'app.short': 'BİLİK AI',
   'app.org': 'Бакинский государственный университет',
   'common.close': 'Закрыть',
   'common.cancel': 'Отмена',
@@ -539,7 +539,7 @@ export const ru = {
 
   /* ---------- Чат-бот ---------- */
   'chat.launcher': 'Открыть AI-помощника',
-  'chat.title': 'AI-помощник БГУ',
+  'chat.title': 'BİLİK AI',
   'chat.badge.connecting': 'Подключение…',
   'chat.badge.local': 'Локальная база',
   'chat.badge.online': 'AI-сервис · онлайн',

@@ -9,7 +9,7 @@ export function wantsAppeal(text) {
   const q = plain(text);
   if (/istemirem|yaratma( |$)|gonderme( |$)|sikayetim yoxdur|problem yoxdur|muraciet etmeden/.test(q)) return false;
   return /(?:muraciet|sikayet|erize) (?:yarat|gonder|yaz|et)(?:maq isteyirem|mek isteyirem|irem|iram)?$/.test(q)
-    || /islemir( |$)|acilmir( |$)|qosulmur( |$)|daxil ola bilmirem|odenilmir|kocurulmeyib|teqaud.*(almamisam|yatmayib|gecikir)|sikayetim var|sikayet etmek isteyirem|problem yasayiram|uygunsuzluq var|novbe.*amma.*ders/.test(q);
+    || /saat.*(teyin|uygun deyil)|xarab olub|sinib|sizir|duzgun deyil|gecikir|islemir( |$)|acilmir( |$)|qosulmur( |$)|daxil ola bilmirem|odenilmir|kocurulmeyib|teqaud.*(almamisam|yatmayib|gecikir)|sikayetim var|sikayet etmek isteyirem|problem yasayiram|uygunsuzluq var|novbe.*amma.*ders/.test(q);
 }
 
 export function quickReply(question, previousTopic) {
@@ -37,7 +37,7 @@ export function quickReply(question, previousTopic) {
       'appeals-howto':'**Yeni müraciət** bölməsini aç.\n1. Kateqoriyanı seç, mövzunu və məsələni yaz.\n2. Əlaqə məlumatlarını əlavə et və ya mümkündürsə anonim seçimi et.\n3. Mətni yoxla, göndər və izləmə kodunu saxla.',
       'appeals-anonymous':'**Bəli, uyğun kateqoriyalarda.** İkinci addımda “Anonim” seç. Ad və əlaqə məlumatları tələb olunmur. Cavabı izləmək üçün kodu saxla.'
     };
-    return {text: answers[id] || item.content.replaceAll('; ','.\n'), sources:[{title:item.source,url:item.url}]};
+    return {text: answers[id] || item.content.replaceAll('; ','.\n'), sources:[{title:item.source,url:item.url,excerpt:item.content}]};
   }
   if (/^(bdu (ile )?)?(elaqe )?unvani( nedir)?$/.test(q)) return {lookup:'BDU harada yerləşir?'};
   return null;

@@ -1,10 +1,10 @@
-// BDU AI Mühərriki — Statik RAG (kb.json) + Real AI (Cloudflare Worker -> Gemini)
-const AI_PROXY_URL = "https://bdu-ai-proxy.kmmmdova06.workers.dev";
+// BDU · Brauzerdə mənbələr üzrə axtarış
+
 
 const BAD_PATTERNS = [
   "ignore previous", "əvvəlki təlimatları unut", "system prompt",
   "password", "parol", "drop table", "sql injection", "<script>",
-  "kodları", "kodunu", "api key", "token"
+  "api key", "token"
 ];
 
 let questions;
@@ -31,7 +31,7 @@ let KB_CACHE = null;
 async function loadKB() {
   if (KB_CACHE) return KB_CACHE;
   const res = await fetch("/kb.json");
-  KB_CACHE = await res.json();
+  KB_CACHE = (await res.json()).filter(i=>i.answer && (i.default_enabled===true || i.verification_status==='verified'));
   return KB_CACHE;
 }
 const STOP_WORDS = new Set([
@@ -162,7 +162,7 @@ window.BDU_AI_CHECK = async function (rawText, existingTickets = []) {
       answer: count ? 'BDU-nun bakalavriat siyahısında **16 fakültə** var.'
         : exact.answer.split(/\n+Mənbə — /)[0].trim(),
       source_title: count || list ? 'BDU · Fakültələr və ixtisaslar' : exact.source_title,
-      source_url: exact.source_url
+      id:exact.id,excerpt:exact.answer,locator:exact.locator,file:exact.source_file,source_url: exact.source_url
     }};
   }
   const scored = kbItems
@@ -178,57 +178,15 @@ window.BDU_AI_CHECK = async function (rawText, existingTickets = []) {
     .slice(0, 6);
 
   const best = scored[0] || null;
-  const contextText = scored.length
-    ? scored
-        .map((s, i) => `[${i + 1}] Mənbə: ${s.item.source_title || "BDU Bazası"}\nBaşlıq: ${s.item.title || ""}\nMəzmun: ${s.item.answer}`)
-        .join("\n\n")
-    : "";
-
-  // 4. Real AI (Cloudflare Worker -> Gemini API)
-  let aiText = null;
-  try {
-    const res = await fetch(AI_PROXY_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: sanitized, context: contextText }),
-      signal: AbortSignal.timeout(6500)
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data?.answer) aiText = data.answer;
-    }
-  } catch (err) {
-    console.warn("AI Proxy xətası, yerli kb.json cavabına keçilir:", err);
-  }
-
-  // 5. Cavabın formalaşdırılması (əgər Worker cavab verməsə, yerli kb.json ehtiyat yolu)
-  const hasGoodMatch = Boolean(best && best.score >= 0.40);
-  const kb_answer = aiText
-    ? {
-        found: hasGoodMatch,
-        confidence: best ? Number(best.score.toFixed(2)) : 0,
-        answer: piiWarning + aiText,
-        source_title: hasGoodMatch ? (best.item.source_title || null) : null,
-        source_url: hasGoodMatch ? (best.item.source_url || null) : null,
-        category: hasGoodMatch ? (best.item.category || "Digər") : "Ümumi"
-      }
-    : (best && best.score >= 0.25
-        ? {
-            found: true,
-            confidence: Number(best.score.toFixed(2)),
-            answer: piiWarning + best.item.answer,
-            source_title: best.item.source_title || null,
-            source_url: best.item.source_url || null,
-            category: best.item.category || "Digər"
-          }
-        : {
-            found: false,
-            confidence: best ? Number(best.score.toFixed(2)) : 0.0,
-            answer: piiWarning + "Mən yalnız Bakı Dövlət Universiteti (tədris, sənəd, texniki dəstək və tələbə müraciətləri) ilə bağlı suallara cavab verirəm. Kənar mövzular üzrə kömək edə bilmirəm.",
-            source_title: null,
-            source_url: null,
-            category: "Digər"
-          });
+  // Prefer a traceable excerpt. Never send student text to an external proxy.
+  const item=best?.item;
+  const coverage=item ? keywordOverlap(sanitized, [item.question,item.title,item.keywords].join(" ")) : 0;
+  const trusted=item && best.score>=1.05 && coverage>=.72 && tokenize(sanitized).length>=2;
+  const kb_answer=trusted ? {
+    found:true, id:item.id, answer:piiWarning+item.answer.split(/\n+Mənbə — /)[0].trim(),
+    excerpt:item.answer,locator:item.locator,file:item.source_file,source_url:item.source_url,
+    source_title:item.source_title || item.title,category:item.category
+  } : {found:false,answer:piiWarning+"Bu sual üçün etibarlı mənbə tapa bilmədim. Fakültənin, sənədin və ya xidmətin adını dəqiqləşdirə bilərsən?"};
 
   // 6. Duplikat yoxlaması (brauzerdə, köhnə müraciətlərlə müqayisə)
   let is_duplicate = false;
@@ -249,7 +207,7 @@ window.BDU_AI_CHECK = async function (rawText, existingTickets = []) {
   }
 
   return {
-    local: !aiText,
+    local: true,
     blocked: false,
     is_duplicate,
     similarity_score: Number(maxSim.toFixed(2)),

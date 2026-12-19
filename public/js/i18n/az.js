@@ -3,8 +3,8 @@
  */
 export const az = {
   /* ---------- Ümumi ---------- */
-  'app.name': 'BDU Müraciət Sistemi',
-  'app.short': 'BDU Müraciət',
+  'app.name': 'BİLİK AI · Bakı Dövlət Universiteti',
+  'app.short': 'BİLİK AI',
   'app.org': 'Bakı Dövlət Universiteti',
   'common.close': 'Bağla',
   'common.cancel': 'Ləğv et',
@@ -106,7 +106,7 @@ export const az = {
 
   /* ---------- Footer ---------- */
   'footer.brand': 'BDU Müraciət Sistemi',
-  'footer.desc': 'Tələbə müraciətlərinin yönləndirilməsi, izlənməsi və məsul bölmələrlə əlaqə platforması.',
+  'footer.desc': 'Sualını ver. Səsini çatdır. Nəticəni izlə.',
   'footer.address': 'Akademik Zahid Xəlilov küçəsi 33, Bakı',
   'footer.copyright': '© {year} Bakı Dövlət Universiteti — Müraciət Sistemi',
 
@@ -539,7 +539,7 @@ export const az = {
 
   /* ---------- Çatbot UI ---------- */
   'chat.launcher': 'AI köməkçini aç',
-  'chat.title': 'BDU köməkçisi',
+  'chat.title': 'BİLİK AI',
   'chat.badge.connecting': 'Bağlanır…',
   'chat.badge.local': 'Universitet bələdçisi',
   'chat.badge.online': 'AI servisi · onlayn',
@@ -550,7 +550,7 @@ export const az = {
   'chat.send': 'Göndər',
   'chat.suggestionsLabel': 'Təklif olunan suallar',
   'chat.panelLabel': 'BDU AI köməkçi',
-  'chat.greeting': '**Salam! 👋 Nəyi öyrənmək istəyirsən?**\nSualını yaz və ya aşağıdakı mövzulardan birini seç.',
+  'chat.greeting': '**Salam, mən BİLİK!** Sualını yaz və ya aşağıdan mövzu seç.',
   'chat.source': 'Mənbə',
   'chat.fromAI': 'AI servisindən cavab',
   'chat.fromLocal': 'Yerli bazadan cavab',

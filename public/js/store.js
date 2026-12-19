@@ -4,7 +4,7 @@ import { getSupabase } from './supabase.js'
 import { normalizeAppealCode, normalizeUrl } from './utils.js'
 
 const base = 'https://bdu-muraciet-desk.onrender.com/api/'
-async function request(action,data) {
+export async function request(action,data) {
   const multipart=data instanceof FormData
   const result=await fetch(base+action,{
     method:'POST',

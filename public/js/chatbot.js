@@ -140,7 +140,7 @@ export function normalizeTicketResponse(data) {
   const sources = [];
   if (kb.found) {
     sources.push({
-      id: 'ai-kb',
+      id: kb.id || 'ai-kb', excerpt:kb.excerpt, locator:kb.locator, file:kb.file,
       title: kb.source_title || 'BDU bilik bazası',
       source: kb.source_title ? 'BDU rəsmi mənbəyi' : 'BDU bilik bazası',
       url: kb.source_url || '',

@@ -1,3 +1,5 @@
+import { boot, enrich, celebrate, draftCard, tracking, speak, avatar, notifyChange, draftFields } from './bilik.js'
+import { analyse } from './intelligence.js'
 import { quickReply } from './dialogue.js';
 /**
  * BDU Müraciət Sistemi — ictimai tətbiq
@@ -503,6 +505,7 @@ function collectApplyData() {
     description: v('f-description'),
     faculty: v('f-faculty'),
     study_level: v('f-level'),
+    block: v('f-block'), floor: v('f-floor'),
     priority: v('f-priority') || 'normal',
     due_date: v('f-due-date'),
     anonymous,
@@ -565,6 +568,7 @@ function renderReview() {
   const level = d.study_level ? getLevelLabel(d.study_level) : '—';
   const rows = [
     [t('review.category'), cat.label],
+    ['Korpus / mərtəbə', (d.block||'—')+' / '+(d.floor||'—')],
     [t('review.subject'), d.subject || '—'],
     [t('review.desc'), d.description || '—'],
     [t('review.unit'), cat.unit],
@@ -617,6 +621,7 @@ function restoreDraft() {
     const el = document.getElementById(id);
     if (el && value !== undefined && value !== null) el.value = value;
   };
+  set('f-block', draft.block); set('f-floor', draft.floor);
   set('f-category', draft.category);
   set('f-subject', draft.subject);
   set('f-description', draft.description);
@@ -679,6 +684,7 @@ async function submitAppeal() {
       description: data.description,
       faculty: data.faculty,
       study_level: data.study_level,
+      block:data.block, floor:data.floor,
       priority: data.priority,
       due_date: data.due_date || '',
       anonymous: data.anonymous,
@@ -711,6 +717,7 @@ async function submitAppeal() {
       $('#apply-stepper').hidden = true;
       success.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    celebrate();
     vibrate(30);
     showToast(t('apply.saved'), 'success');
   } catch (err) {
@@ -1014,6 +1021,7 @@ function renderTrackResult() {
   if (!appeal || !wrap) return;
   wrap.hidden = false;
 
+  tracking(appeal);
   const status = STATUSES[appeal.status] || STATUSES.new;
   const category = getCategory(appeal.category);
 
@@ -1099,11 +1107,11 @@ function renderTrackResult() {
     return `
       <li class="tl-item ${cls}">
         <span class="tl-dot" aria-hidden="true"></span>
-        <div class="tl-body">
-          <div class="tl-top"><span class="tl-type">${escapeHtml(typeLabel)}</span><time datetime="${escapeHtml(h.at)}">${escapeHtml(formatDate(h.at))}</time></div>
+        <details open class="tl-body">
+          <summary class="tl-top"><span class="tl-type">${escapeHtml(typeLabel)}</span><time datetime="${escapeHtml(h.at)}">${escapeHtml(formatDate(h.at))}</time></summary>
           <p>${body}</p>
           ${h.by && h.by !== 'system' ? `<span class="tl-by">${h.by === 'user' ? escapeHtml(t('track.byYou')) : escapeHtml(t('track.byUnit'))}</span>` : ''}
-        </div>
+        </details>
       </li>
     `;
   }).join('') || `<li class="tl-empty">${escapeHtml(t('track.emptyHistory'))}</li>`;
@@ -1416,6 +1424,7 @@ function addChatMessage(role, text, sources = [], meta = {}) {
     };
     el.append(more);
   }
+  if(role==='bot' && meta.answer)enrich(el,text,sources);
   box.appendChild(el);
   scrollChatToBottom();
   if (el.offsetHeight > box.clientHeight) box.scrollTop -= el.offsetHeight - box.clientHeight;
@@ -1452,9 +1461,10 @@ async function sendChatMessage(question) {
   addChatMessage('user', question);
   state.chat.messages.push({ role: 'user', text: question });
   const typing = showTyping();
+  avatar("thinking");
 
   try {
-    const quick = quickReply(question, state.chat.topic);
+    const quick = analyse(question).hazard ? {text:'Təhlükəsiz yerə keç. Dərhal təhlükə varsa, 112-yə zəng et. Portal təcili yardım xidməti deyil.',offer:true} : quickReply(question, state.chat.topic);
     const result = quick?.text ? quick : await answerQuestion({
       question: quick?.lookup || question,
       baseUrl: state.chat.aiUrl,
@@ -1469,10 +1479,12 @@ async function sendChatMessage(question) {
       updateChatModeBadge(false);
     }
     addChatMessage('bot', result.text, result.sources, {
-      topic: result.topic,
+      answer:true, topic: result.topic,
       duplicate: result.duplicate,
       error: result.error ? t('chat.errorAI') : null
     });
+    avatar('');
+    speak(result.text);
     state.chat.topic = result.topic;
     if (result.offer && !result.blocked) offerAction(question);
     state.chat.messages.push({ role: 'assistant', text: result.text });
@@ -1482,6 +1494,7 @@ async function sendChatMessage(question) {
       error: err?.message || t('chat.errorGeneric')
     });
   } finally {
+    if(state.chat.busy) avatar('ready');
     state.chat.busy = false;
     $('#chat-send')?.removeAttribute('disabled');
     $('#chat-input')?.focus();
@@ -1537,6 +1550,15 @@ function init() {
   });
   initTrack();
   initChatbot();
+  boot({navigate, open:()=>toggleChat(true), send:question=>{if(!state.chat.busy)sendChatMessage(question)}, toast:showToast});
+  document.addEventListener('click',e=>{
+    const link=e.target.closest('[data-my-appeal]');
+    if(!link)return;
+    navigate('track');
+    setTrackTab('code');
+    $('#track-code').value=link.dataset.myAppeal;
+    runTrackLookup();
+  });
   initCopyButtons();
   initAttachmentLinks();
   initFooterYear();
@@ -1585,15 +1607,10 @@ if (document.readyState === 'loading') {
   init();
 }
 
-import {draft} from './workflow.js'
 import {getAppeal} from './store.js'
 function offerAction(question) {
-  const d=draft(question)
-  const card=document.createElement('button')
-  card.type='button'
-  card.className='chat-more'
-  card.textContent=t('home.quick.apply')+' →'
-  card.onclick=()=>{
+  const d=analyse(question)
+  const card=draftCard(d,()=>{
     if(state.apply.submitting) return
     const old=collectApplyData()
     if(!state.apply.lastResult && (old.subject||old.description||state.apply.files.length) &&
@@ -1601,13 +1618,10 @@ function offerAction(question) {
     toggleChat(false)
     navigate('apply')
     resetApply()
-    for(const [key,value] of Object.entries(d)){
-      const input=$('#f-'+key)
-      input.value=value
-      input.dispatchEvent(new Event(key==='category'?'change':'input',{bubbles:true}))
-    }
+    draftFields(d)
     saveDraft()
-  }
+    goToStep(2)
+  })
   $('#chat-messages').append(card)
   scrollChatToBottom()
 }
@@ -1621,6 +1635,7 @@ async function refreshTracking(){
     if(state.track.appeal!==a || !state.track.open) return
     if(!next) throw Error()
     if(next.updated_at!==a.updated_at){
+      notifyChange(a,next);
       state.track.appeal=next
       renderTrackResult()
     }
