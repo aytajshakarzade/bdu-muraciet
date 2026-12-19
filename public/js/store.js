@@ -2,13 +2,16 @@
 import { CONFIG } from './config.js'
 import { getSupabase } from './supabase.js'
 import { normalizeAppealCode, normalizeUrl } from './utils.js'
+import { t } from './i18n/index.js'
 
 const base = CONFIG.api.baseUrl.replace(/\/+$/,'')+'/api/'
 const accessKeys=new Map()
+let privateEpoch=0
 export function rememberAccess(code,key){
   if(key&&/^[a-f0-9]{32}$/i.test(key))accessKeys.set(normalizeAppealCode(code),key.toUpperCase())
 }
-export function clearPrivateSession(){accessKeys.clear();try{sessionStorage.removeItem(CONFIG.storageKeys.myAppeals);sessionStorage.removeItem(CONFIG.storageKeys.draft)}catch{}}
+export function forgetAccess(code){accessKeys.delete(normalizeAppealCode(code))}
+export function clearPrivateSession(){privateEpoch++;accessKeys.clear();try{sessionStorage.removeItem(CONFIG.storageKeys.myAppeals);sessionStorage.removeItem(CONFIG.storageKeys.draft)}catch{}}
 async function authHeader(){
   const sb=getSupabase()
   if(!sb)return {}
@@ -17,15 +20,16 @@ async function authHeader(){
 export async function request(action,data) {
   const multipart=data instanceof FormData
   const auth=await authHeader()
-  const payload=multipart?data:{...data,...(data?.code&&accessKeys.has(normalizeAppealCode(data.code))?{accessKey:accessKeys.get(normalizeAppealCode(data.code))}:{})}
-  const result=await fetch(base+action,{
+  const payload=multipart?data:{...(data?.code&&accessKeys.has(normalizeAppealCode(data.code))?{accessKey:accessKeys.get(normalizeAppealCode(data.code))}:{}),...data}
+  let result
+  try{result=await fetch(base+action,{
     method:'POST',
     headers:multipart?auth:{'Content-Type':'application/json',...auth},
     body:multipart?payload:JSON.stringify(payload),
     signal:AbortSignal.timeout(45000),
     credentials:'omit',
     referrerPolicy:'no-referrer'
-  })
+  })}catch{throw new Error(t('polish.network'))}
   if(!result.ok){
     const info=await result.json().catch(()=>({}))
     throw new Error(info.error||'Serverə qoşulmaq alınmadı. Bir az sonra yenidən yoxla.')
@@ -42,8 +46,12 @@ export function createAppeal(payload,files) {
 
 export const getAppeal=code=>request('track',{code:normalizeAppealCode(code)})
 export async function verifyAppealAccess(code,key) {
-  rememberAccess(code,key)
-  const appeal=await getAppeal(code)
+  const supplied=String(key||'').trim().toUpperCase()
+  if(supplied&&!/^[A-F0-9]{32}$/.test(supplied))throw new Error(t('polish.keyFormat'))
+  const normalized=normalizeAppealCode(code)
+  const epoch=privateEpoch
+  const appeal=await request('track',{code:normalized,...(supplied?{accessKey:supplied}:{})})
+  if(supplied&&epoch===privateEpoch)rememberAccess(normalized,supplied)
   return {ok:true,appeal}
 }
 export const appendToAppeal=(code,{text})=>request('message',{code,text})
@@ -60,6 +68,7 @@ export async function downloadAttachment(path,name) {
 // Email alone is not proof of ownership. Only check links for the current user.
 export async function searchAppealsByEmail(email){
   const client=getSupabase()
+  if(!client)throw Error(t('track.email.error'))
   const {data}=await client.auth.getUser()
   if(!data.user?.email_confirmed_at || data.user.email.toLowerCase()!==email.toLowerCase())
     throw Error('Həmin e-poçtla hesabına daxil ol və ya müraciət kodundan istifadə et.')

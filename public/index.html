@@ -4,21 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Bakı Dövlət Universiteti üzrə müraciətlərin onlayn göndərilməsi, yönləndirilməsi və statusunun izlənməsi sistemi.">
-  <meta name="theme-color" content="#f9f8fd">
+  <meta name="theme-color" content="#eef3f8">
   <title data-i18n="app.name">BİLİK AI · Bakı Dövlət Universiteti</title>
   <link rel="icon" type="image/png" href="/img/favicon.png">
-  <link rel="apple-touch-icon" href="/img/logo-192.png">
+  <link rel="apple-touch-icon" href="/img/bilik-192.png">
   <link rel="stylesheet" href="/css/all.min.css">
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/portal.css">
   <script src="/js/env.js"></script>
-  <script src="/vendor/supabase.js"></script>
+  <script defer src="/vendor/supabase.js"></script>
   <script type="module" src="/js/app.js"></script>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/css/bilik.css">
   <link rel="stylesheet" href="/css/campus-3d.css">
   <link rel="stylesheet" href="/css/refine.css">
   <link rel="stylesheet" href="/css/spatial.css">
+  <link rel="stylesheet" href="/css/polish.css">
   <script type="module" src="/js/spatial.js"></script>
 </head>
 <body>
@@ -103,7 +104,7 @@
       </nav>
 
       <div class="header-tools" id="header-tools">
-        <button id="prefs" type="button" aria-label="Əlçatanlıq və tətbiq" title="Əlçatanlıq və tətbiq"><i class="fa-solid fa-universal-access"></i></button>
+        <button id="prefs" type="button" data-i18n-aria-label="polish.preferences" data-i18n-title="polish.preferences" aria-label="Əlçatanlıq və tətbiq" title="Əlçatanlıq və tətbiq"><i class="fa-solid fa-universal-access"></i></button>
         <select id="lang-select" data-lang-select></select>
         <button type="button" class="theme-toggle" id="theme-toggle" data-theme-toggle data-i18n-aria-label="a11y.themeToggle" aria-label="Gecə və gündüz rejimini dəyiş" title="Tema">
           <i class="fa-solid fa-moon" aria-hidden="true"></i>
@@ -120,8 +121,8 @@
       <div class="container desk">
         <section class="welcome">
           <div class="welcome-copy">
-            <div class="hello"><span aria-hidden="true">👋</span> <span data-i18n="portal.hello"></span></div>
-            <h1 data-i18n-html="portal.head"></h1>
+            <div class="hello"><span class="portal-dot" aria-hidden="true"></span> <span data-i18n="polish.portal">BDU · Tələbə xidmətləri</span></div>
+            <h1 data-i18n-html="portal.head">Sənin müraciətin, <span>sənin səsin.</span></h1>
             <p class="hero-desc" data-i18n="v4.heroDesc">Müraciətini göndər, aidiyyəti struktur bölməyə çatdır və gedişatını izlə.</p>
             <div class="hero-actions">
               <a href="/apply" class="primary-link" data-i18n="v4.newAppeal">Yeni müraciət</a>
@@ -146,7 +147,7 @@
   <circle cx="4" cy="20" r="2" />
 </svg>
               <input id="ask-text" data-i18n-placeholder="portal.ask" data-i18n-aria-label="chat.inputLabel" maxlength="500">
-              <button type="button" class="voice" data-input="ask-text" aria-label="Səslə soruş" title="Səslə soruş"><i class="fa-solid fa-microphone"></i></button>
+              <button type="button" class="voice" data-input="ask-text" data-i18n-aria-label="polish.voice" aria-label="Səslə soruş" title="Səslə soruş"><i class="fa-solid fa-microphone"></i></button>
               <button type="submit" data-i18n-aria-label="chat.send"><svg aria-hidden="true"
   class="lucide lucide-arrow-up"
   xmlns="http://www.w3.org/2000/svg"
@@ -230,6 +231,14 @@
             </span>
             <span class="scene-chat-label"><i class="fa-solid fa-message" aria-hidden="true"></i><span data-i18n="home.aiNoteBtn"></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </button>
+        </section>
+        <section class="quick-lookup" aria-labelledby="quick-lookup-title">
+          <div class="lookup-heading"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><div><h2 id="quick-lookup-title" data-i18n="polish.quickTitle">Müraciətini sürətli izlə</h2><p data-i18n="polish.quickDesc">Kodu yaz, növbəti ekranda məxfi açarla statusu yoxla.</p></div></div>
+          <form id="quick-lookup-form" autocomplete="off">
+            <label class="sr-only" for="quick-lookup-code" data-i18n="track.code">Müraciət kodu</label>
+            <input id="quick-lookup-code" maxlength="64" autocapitalize="characters" spellcheck="false" data-i18n-placeholder="track.codePh" placeholder="BDU-2026-…">
+            <button type="submit" class="btn btn-primary"><span data-i18n="home.quick.track">Müraciəti izlə</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </form>
         </section>
         <div class="service-title">
           <h2 data-i18n="portal.services"></h2>
@@ -324,6 +333,15 @@
 </svg>
           </a>
         </div>
+        <section class="category-shortcuts" aria-labelledby="shortcut-title">
+          <div class="shortcut-heading"><h2 id="shortcut-title" data-i18n="polish.categories">Müraciət mövzuları</h2><a href="/apply"><span data-i18n="polish.allCategories">Bütün kateqoriyalar</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></div>
+          <div class="shortcut-grid">
+            <button type="button" data-quick-category="tedris"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span data-i18n="polish.education">Tədris və imtahan</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" data-quick-category="akademik-senedler"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span data-i18n="polish.documents">Akademik sənədlər</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" data-quick-category="it"><i class="fa-solid fa-desktop" aria-hidden="true"></i><span data-i18n="polish.it">Texniki dəstək</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" data-quick-category="teqaqud"><i class="fa-solid fa-wallet" aria-hidden="true"></i><span data-i18n="polish.scholarship">Təqaüd və dəstək</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+          </div>
+        </section>
         <section id="steps" hidden>
           <div class="flow" id="how-flow">
             <div class="flow-track" aria-hidden="true"><span class="flow-pulse"></span></div>
@@ -418,8 +436,8 @@
           <div id="draft-bar" hidden><span><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="draft.info"></span></span><button type="button" id="draft-clear" data-i18n="draft.clear"></button></div>
           <fieldset class="form-step" data-step="1">
             <legend class="sr-only">Məsələ</legend>
-            <div class="smart"><div class="smart-row"><img src="/img/buddy.webp" width="51" alt=""><div><b>BİLİK AI</b><p>Problemi öz sözlərinlə yaz. Kateqoriya və bölmə təklif edim.</p></div></div>
-              <div class="smart-row"><textarea id="problem" rows="2" maxlength="1000" placeholder="Məsələn, 3-cü korpusda Wi-Fi işləmir" aria-label="Problemin qısa təsviri"></textarea><button type="button" class="voice" data-input="problem" aria-label="Səslə yaz"><i class="fa-solid fa-microphone"></i></button></div>
+            <div class="smart"><div class="smart-row"><img src="/img/buddy.webp" width="51" alt=""><div><b>BİLİK AI</b><p data-i18n="polish.smart">Problemi öz sözlərinlə yaz. Kateqoriya və bölmə təklif edim.</p></div></div>
+              <div class="smart-row"><textarea id="problem" rows="2" maxlength="1000" data-i18n-placeholder="polish.problemExample" placeholder="Məsələn, 3-cü korpusda Wi-Fi işləmir" data-i18n-aria-label="polish.problem" aria-label="Problemin qısa təsviri"></textarea><button type="button" class="voice" data-input="problem" data-i18n-aria-label="polish.voice" aria-label="Səslə yaz"><i class="fa-solid fa-microphone"></i></button></div>
               <div class="smart-row"><button id="picture" class="soft" type="button"><i class="fa-solid fa-camera"></i> Şəkli analiz et</button><button type="button" class="btn btn-primary" id="generate">Qaralama hazırla</button></div>
               <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden>
               <p id="vision-result" role="status"></p><p id="urgent" hidden role="alert"></p>
@@ -656,10 +674,10 @@
         </header>
 
         <div class="track-tabs" role="tablist" id="track-tabs" data-i18n-aria-label="track.tabsLabel" aria-label="İzləmə üsulu">
-          <button type="button" class="track-tab active" role="tab" aria-selected="true" aria-controls="track-panel-code" id="track-tab-code" data-track-tab="code">
+          <button type="button" class="track-tab active" role="tab" aria-selected="true" aria-controls="track-panel-code" id="track-tab-code" tabindex="0" data-track-tab="code">
             <i class="fa-solid fa-key" aria-hidden="true"></i> <span data-i18n="track.tab.code">Kod ilə</span>
           </button>
-          <button type="button" class="track-tab" role="tab" aria-selected="false" aria-controls="track-panel-email" id="track-tab-email" data-track-tab="email">
+          <button type="button" class="track-tab" role="tab" aria-selected="false" aria-controls="track-panel-email" id="track-tab-email" tabindex="-1" data-track-tab="email">
             <i class="fa-solid fa-envelope" aria-hidden="true"></i> <span data-i18n="track.tab.email">E-poçt ilə</span>
           </button>
         </div>
@@ -668,13 +686,13 @@
           <form id="track-form" class="form-card track-form" novalidate>
             <div class="field">
               <label for="track-code" data-i18n="track.code">Müraciət kodu</label>
-              <input type="text" id="track-code" name="code" data-i18n-placeholder="track.codePh" placeholder="BDU-2026-ABC123" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
-              <p class="hint" data-i18n="track.codeHint">Kodu müraciət göndərildikdə aldığınız ekranda görə bilərsiniz.</p>
+              <input type="text" id="track-code" name="code" maxlength="64" aria-describedby="track-code-hint track-error" data-i18n-placeholder="track.codePh" placeholder="BDU-2026-ABC123" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+              <p class="hint" id="track-code-hint" data-i18n="track.codeHint">Kodu müraciət göndərildikdə aldığınız ekranda görə bilərsiniz.</p>
             </div>
             <div class="field">
               <label for="track-access-key" data-i18n="v4.accessKey">Məxfi giriş açarı</label>
-              <input type="password" id="track-access-key" autocomplete="off" maxlength="32" spellcheck="false" autocapitalize="characters">
-              <p class="hint" data-i18n="v4.keyHint">Yeni müraciətlərdə kodla birlikdə tələb olunur. Təsdiqlənmiş bağlı hesab üçün vacib deyil.</p>
+              <input type="password" id="track-access-key" aria-describedby="track-key-hint track-error" autocomplete="off" maxlength="32" spellcheck="false" autocapitalize="characters">
+              <p class="hint" id="track-key-hint" data-i18n="v4.keyHint">Yeni müraciətlərdə kodla birlikdə tələb olunur. Təsdiqlənmiş bağlı hesab üçün vacib deyil.</p>
             </div>
             <p class="field-error" id="track-error" role="alert"></p>
             <div class="form-actions">
@@ -690,8 +708,8 @@
           <form id="track-email-form" class="form-card track-form" novalidate>
             <div class="field">
               <label for="track-email" data-i18n="track.email.label">E-poçt ünvanınız</label>
-              <input type="email" id="track-email" name="email" data-i18n-placeholder="track.email.ph" placeholder="ad@example.com" autocomplete="email" inputmode="email" required>
-              <p class="hint" data-i18n="track.email.hint">Müraciəti adlı göndərərkən göstərdiyiniz e-poçtu yazın — həmin e-poçtla göndərilmiş müraciətlər siyahıda görünəcək. Bu üsul kodu yadda saxlamağı tələb etmir.</p>
+              <input type="email" id="track-email" name="email" aria-describedby="track-email-hint track-email-error" data-i18n-placeholder="track.email.ph" placeholder="ad@example.com" autocomplete="email" inputmode="email" required>
+              <p class="hint" id="track-email-hint" data-i18n="track.email.hint">Müraciəti adlı göndərərkən göstərdiyiniz e-poçtu yazın — həmin e-poçtla göndərilmiş müraciətlər siyahıda görünəcək. Bu üsul kodu yadda saxlamağı tələb etmir.</p>
             </div>
             <p class="field-error" id="track-email-error" role="alert"></p>
             <div class="form-actions">
@@ -845,7 +863,7 @@
       <form class="chat-form" id="chat-form" autocomplete="off">
         <label for="chat-input" class="sr-only" data-i18n="chat.inputLabel">Sualınızı yazın</label>
         <input type="text" id="chat-input" data-i18n-placeholder="chat.placeholder" placeholder="Sualınızı buraya yazın…" maxlength="500" required>
-        <button type="button" class="voice" data-input="chat-input" aria-label="Səslə soruş"><i class="fa-solid fa-microphone"></i></button>
+        <button type="button" class="voice" data-input="chat-input" data-i18n-aria-label="polish.voice" aria-label="Səslə soruş"><i class="fa-solid fa-microphone"></i></button>
         <button type="submit" class="btn btn-primary chat-send" id="chat-send" data-i18n-aria-label="chat.send" aria-label="Göndər"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
       </form>
 
@@ -856,7 +874,7 @@
   </div>
 
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
-  <script src="/js/ai_engine.js"></script>
+  <script defer src="/js/ai_engine.js"></script>
   <dialog id="bilik-dialog"><form method="dialog"><button aria-label="Bağla" class="soft">✕</button></form><div id="dialog-content"></div></dialog>
 </body>
 </html>

@@ -1,52 +1,25 @@
 import {analyse,plain} from './intelligence.js'
 import {getCategory,escapeHtml as esc} from './utils.js'
 import {isAnonAllowed,getPriorityLabel} from './constants.js'
-import {request,createAppeal,saveLocalAppeal} from './store.js'
-import confetti from '/vendor/confetti.mjs'
+import {request,createAppeal,saveLocalAppeal,rememberAccess} from './store.js'
+import { t, getLocale } from './i18n/index.js'
+import {copyText} from './ui.js'
 const $=id=>document.getElementById(id)
 const safety='Dərhal təhlükə varsa, təhlükəsiz yerə keç və 112-yə zəng et. Portal təcili yardım xidməti deyil.'
-let api,pose='',talking=false,face='',blink=false,install,activeMic
+let api,pose='',talking=false,install,activeMic
 let settings={}
 try{settings=JSON.parse(localStorage.getItem('bilik-prefs')||'{}')||{}}catch{}
 const reduced=()=>settings.still||matchMedia('(prefers-reduced-motion: reduce)').matches
-const art=n=>n?'/img/poses/pose-'+n+'.webp':'/img/scholar.webp'
-// Keep the current image visible until an alternate pose is loaded.
-const poseImages=new Map()
-function setArt(img,src,fallback){
- if(!img)return
- img.dataset.requestedArt=src
- if(img.getAttribute('src')===src)return
- if(!src.startsWith('/img/poses/')){img.src=src;return}
- let promise=poseImages.get(src)
- if(!promise){
-   promise=new Promise(resolve=>{
-     const preload=new Image()
-     preload.onload=()=>resolve(true)
-     preload.onerror=()=>resolve(false)
-     preload.src=src
-   })
-   poseImages.set(src,promise)
- }
- promise.then(ok=>{
-   if(img.dataset.requestedArt===src)img.src=ok?src:fallback
- })
-}
+// The project ships one mascot and one compact avatar. Express state via CSS
+// instead of requesting non-existent pose images or running idle timers.
 function paint(){
- const img=document.querySelector('.scene-mascot img')||document.querySelector('.scholar img')
- const n=reduced()?'':pose==='joy'?'joy':talking?Date.now()%380<190?'speak':'':blink?'sleep':pose==='thinking'?'up':face|| (document.documentElement.dataset.theme==='dark'?'sleep':'')
- if(img&&img.dataset.pose!==n){setArt(img,art(n),'/img/scholar.webp');img.dataset.pose=n}
- const small=document.querySelector('.chat-avatar img')
- const src=pose==='thinking'||talking?art(n):'/img/buddy.webp'
- if(small&&small.dataset.requestedArt!==src)setArt(small,src,'/img/buddy.webp')
+ const mascot=document.querySelector('.scene-mascot')
+ if(mascot)mascot.dataset.avatar=reduced()?'':pose
 }
 export function avatar(name){pose=name;paint()}
 export function celebrate(){
  avatar('joy')
- if(!reduced())confetti({particleCount:80,spread:80,origin:{y:.66},colors:['#7950e9','#ffb664','#61d6bb','#ed97bb']})
- const icon=document.createElement('img')
- icon.src='/img/scholar.webp';setArt(icon,art('joy'),'/img/scholar.webp');icon.className='cheer';icon.alt=''
- document.body.append(icon)
- setTimeout(()=>{icon.remove();avatar('')},2600)
+ setTimeout(()=>avatar(''),1600)
 }
 function modal(html){
  const box=$('dialog-content')
@@ -59,7 +32,7 @@ function preferences(){
  const box=modal('<h2>Görünüş və səs</h2>'+Object.entries(choices).map(([key,name])=>`<label class="pref">${name}<input type="checkbox" data-setting="${key}" ${settings[key]?'checked':''}></label>`).join('')+'<p>Mikrofonla “ana səhifə”, “yeni müraciət”, “müraciəti izlə” və ya “şəxsi kabinet” deyə bilərsən.</p><p>Səs tanıma brauzerin səs xidmətindən istifadə edə bilər. Şəxsi məlumatları diktə etmə.</p><h3>Tətbiqi quraşdır</h3>'+(install?'<button class="soft" id="install">BİLİK AI quraşdır</button>':'<p>Brauzer menyusundan “Əsas ekrana əlavə et” və ya “Quraşdır” seç. iPhone-da paylaş menyusundan istifadə et.</p>'))
  box.querySelectorAll('input').forEach(input=>input.onchange=()=>{
    settings[input.dataset.setting]=input.checked
-   localStorage.setItem('bilik-prefs',JSON.stringify(settings))
+   try{localStorage.setItem('bilik-prefs',JSON.stringify(settings))}catch{}
    if(!settings.voice)window.speechSynthesis?.cancel()
    applySettings()
  })
@@ -75,8 +48,8 @@ export function speak(text,manual=false){
  if(!engine)return api.toast('Bu brauzerdə səsləndirmə yoxdur.')
  if(engine.speaking){engine.cancel();talking=false;if(manual)return}
  const u=new SpeechSynthesisUtterance(text.replace(/\*+/g,''))
- u.lang='az-AZ'
- const az=engine.getVoices().find(v=>/^az/i.test(v.lang))
+ u.lang=getLocale()
+ const az=engine.getVoices().find(v=>v.lang.toLowerCase().startsWith(u.lang.split('-')[0].toLowerCase()))
  if(az)u.voice=az
  u.onstart=()=>{talking=true}
  u.onend=()=>{talking=false;paint()}
@@ -93,7 +66,7 @@ function dictate(button){
  }
  window.speechSynthesis?.cancel()
  const r=new Rec()
- r.lang='az-AZ'
+ r.lang=getLocale()
  r.onresult=e=>{
    const value=e.results[0][0].transcript
    const command=plain(value).replace(/[.!?]+$/,'')
@@ -156,11 +129,18 @@ export function draftCard(d,edit){
    if(!card.querySelector('[type=checkbox]').checked)return api.toast('Razılığı təsdiqlə.')
    b.disabled=true
    try{
-     const {appeal:a}=await createAppeal({...d,anonymous:true,consent:true},[])
+     const {appeal:a,accessKey}=await createAppeal({...d,anonymous:true,consent:true},[])
      saveLocalAppeal(a)
-     card.innerHTML='<b>Qeydə alındı</b><p>Kodu məxfi saxla.</p><code>'+esc(a.code)+'</code><button class="soft">İzlə</button>'
-     card.querySelector('button').onclick=()=>{
-       $('chat-close').click();api.navigate('track');$('track-tab-code').click();$('track-code').value=a.code;$('track-form').requestSubmit()
+     if(accessKey)rememberAccess(a.code,accessKey)
+     card.classList.add('chat-receipt-card')
+     card.innerHTML='<div class="chat-receipt"><b>'+esc(t('polish.chatReceipt'))+'</b><p>'+esc(t(accessKey?'polish.receiptDesc':'polish.receiptMissing'))+'</p><label>'+esc(t('track.code'))+'<code data-receipt-code>'+esc(a.code)+'</code></label>'+(accessKey?'<label>'+esc(t('v4.accessKey'))+'<code data-receipt-key>'+esc(accessKey)+'</code></label>':'')+'<div class="receipt-actions"><button type="button" class="soft" data-copy-receipt>'+esc(t(accessKey?'polish.copyCredentials':'polish.copyCode'))+'</button><button type="button" class="btn btn-primary" data-track-receipt>'+esc(t('home.quick.track'))+'</button></div></div>'
+     card.querySelector('[data-copy-receipt]').onclick=async()=>{
+       const content=accessKey?t('track.code')+': '+a.code+'\n'+t('v4.accessKey')+': '+accessKey:a.code
+       api.toast(t(await copyText(content)?'common.copied':'common.copyFailed'))
+     }
+     card.querySelector('[data-track-receipt]').onclick=()=>{
+       $('chat-close').click();api.navigate('track');$('track-tab-code').click();$('track-code').value=a.code;$('track-access-key').value=accessKey||''
+       if(accessKey)$('track-form').requestSubmit()
      }
      celebrate()
    }catch(err){api.toast(err.message,'error');b.disabled=false}
@@ -265,17 +245,7 @@ export function boot(hooks){
  })
  $('apply-form').addEventListener('reset',()=>{$('urgent').hidden=true;$('vision-result').textContent=''})
  $('track-timeline').addEventListener('click',e=>{const row=e.target.closest('.tl-item');if(row)row.classList.toggle('focused')})
- document.addEventListener('pointermove',e=>{
-   if(reduced()||e.pointerType!=='mouse'||$('view-home').hidden)return
-   const r=document.querySelector('.scholar').getBoundingClientRect()
-   const x=e.clientX-r.x-r.width/2,y=e.clientY-r.y-r.height*.43
-   const next=Math.abs(x)+Math.abs(y)<55?'':Math.abs(x)>Math.abs(y)?x>0?'right':'left':y>0?'down':'up'
-   if(face!==next){face=next;paint()}
- })
- document.addEventListener('pointerleave',()=>{face='';paint()})
- setInterval(()=>{if(!document.hidden&&!reduced()){blink=true;paint();setTimeout(()=>{blink=false;paint()},175)}},4100)
- setInterval(()=>{if(talking&&!document.hidden)paint()},165)
- window.addEventListener('bdu:theme-changed',()=>{face='';paint()})
+ window.addEventListener('bdu:theme-changed',paint)
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();install=e})
  if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
 }

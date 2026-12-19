@@ -34,8 +34,8 @@ export function quickReply(question, previousTopic) {
     const item=KNOWLEDGE_BASE.find(x=>x.id===id);
     const answers={
       'library-fund':'Elmi Kitabxananın fondunda **2 132 017 nüsxə** ədəbiyyat var. Kitabxana 20 mindən çox oxucuya xidmət göstərir.',
-      'appeals-howto':'**Yeni müraciət** bölməsini aç.\n1. Kateqoriyanı seç, mövzunu və məsələni yaz.\n2. Əlaqə məlumatlarını əlavə et və ya mümkündürsə anonim seçimi et.\n3. Mətni yoxla, göndər və izləmə kodunu saxla.',
-      'appeals-anonymous':'**Bəli, uyğun kateqoriyalarda.** İkinci addımda “Anonim” seç. Ad və əlaqə məlumatları tələb olunmur. Cavabı izləmək üçün kodu saxla.'
+      'appeals-howto':'**Yeni müraciət** bölməsini aç.\n1. Kateqoriyanı seç, mövzunu və məsələni yaz.\n2. Əlaqə məlumatlarını əlavə et və ya mümkündürsə anonim seçimi et.\n3. Mətni yoxla, göndər və izləmə kodunu və məxfi giriş açarını saxla.',
+      'appeals-anonymous':'**Bəli, uyğun kateqoriyalarda.** İkinci addımda “Anonim” seç. Ad və əlaqə məlumatları tələb olunmur. Cavabı izləmək üçün həm kodu, həm də məxfi giriş açarını saxla.'
     };
     return {text: answers[id] || item.content.replaceAll('; ','.\n'), sources:[{title:item.source,url:item.url,excerpt:item.content}]};
   }

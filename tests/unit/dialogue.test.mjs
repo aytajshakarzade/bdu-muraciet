@@ -30,3 +30,11 @@ test('Faculty count, alternate spellings and follow-up work without an AI connec
   }
   assert.equal(quickReply('Hansılardır?'),null);
 });
+
+test('Tracking instructions require a private key and not just a reference code',()=>{
+  for(const question of ['Müraciəti necə izləyim?', 'Anonim müraciət mümkündür?', 'Müraciəti necə göndərmək olar?']){
+    const result=quickReply(question);
+    assert.ok(result?.text,question);
+    assert.match(result.text,/məxfi giriş açar/);
+  }
+});

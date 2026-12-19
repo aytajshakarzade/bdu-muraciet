@@ -24,7 +24,7 @@ import {
 import {
   createAppeal, verifyAppealAccess, appendToAppeal,
   downloadAttachment, pingAi,
-  listSavedAppeals, saveLocalAppeal, removeLocalAppeal, rememberAccess,
+  listSavedAppeals, saveLocalAppeal, removeLocalAppeal, rememberAccess, forgetAccess, clearPrivateSession,
   searchAppealsByEmail
 } from './store.js';
 import { getSuggestedQuestions, answerQuestion } from './chatbot.js';
@@ -42,13 +42,14 @@ const state = {
   apply: { step: 1, files: [], submitting: false, lastResult: null },
   track: {
     tab: 'code', code: '', appeal: null, attachments: [],
-    open: false, busy: false, emailQuery: '', emailResults: []
+    open: false, busy: false, epoch: 0, emailQuery: '', emailResults: []
   },
   chat: { open: false, busy: false, messages: [], aiUrl: '', aiOnline: null, escHandled: false }
 };
 
 /** Çatbot pəncərəsi idarəçisi (chat_position.js) */
 let chatWin = null;
+let chatReturnFocus=null;
 
 /** Sürətli suallardan çıxarılmışlar (cari sessiya) */
 const removedSuggestions = new Set();
@@ -223,7 +224,7 @@ function handleLangChange() {
   renderRoutePreview();
   renderSavedAppeals();
   renderEmailResults();
-  renderTrackResult();
+  if(state.track.open)renderTrackResult();
   document.title = routeTitle(state.route);
   renderChatSuggestions();
   updateChatModeBadge(state.chat.aiOnline);
@@ -760,6 +761,15 @@ function resetApply() {
 /* İZLƏMƏ                                                              */
 /* ------------------------------------------------------------------ */
 
+function hideTrackedResult({forget=false}={}) {
+  state.track.epoch++;
+  if($('#track-message'))$('#track-message').value='';
+  if(forget&&state.track.code)forgetAccess(state.track.code);
+  state.track.appeal=null;state.track.open=false;state.track.code='';state.track.attachments=[];
+  $('#track-result').hidden=true;
+  for(const id of ['track-code-display','track-subject','track-meta','track-details','track-timeline','track-key-code','tracking-tools']) {const el=document.getElementById(id);if(el)el.textContent='';}
+}
+
 function setTrackTab(tab) {
   const isEmail = tab === 'email';
   state.track.tab = isEmail ? 'email' : 'code';
@@ -767,6 +777,7 @@ function setTrackTab(tab) {
     const active = btn.dataset.trackTab === state.track.tab;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-selected', String(active));
+    btn.tabIndex=active?0:-1;
   });
   const pCode = $('#track-panel-code');
   const pEmail = $('#track-panel-email');
@@ -792,6 +803,23 @@ function initTrack() {
     });
   });
 
+  $('#track-tabs')?.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    const tab=e.key==='Home'?'code':e.key==='End'?'email':state.track.tab==='code'?'email':'code';
+    setTrackTab(tab); $('#track-tab-'+tab)?.focus();
+  });
+  $('#quick-lookup-form')?.addEventListener('submit',e=>{
+    e.preventDefault();
+    const input=$('#quick-lookup-code');
+    const code=input.value.trim().toUpperCase();
+    input.value='';
+    hideTrackedResult();
+    navigate('track');setTrackTab('code');
+    $('#track-code').value=code;$('#track-access-key').value='';
+    if(code)$('#track-access-key').focus({preventScroll:true});else $('#track-code').focus({preventScroll:true});
+  });
+
   // E-poçt ilə axtarış forması
   $('#track-email-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -804,7 +832,7 @@ function initTrack() {
     if (!btn) return;
     const code = btn.dataset.emailAppeal;
     const found = (state.track.emailResults || []).find((a) => a.code === code);
-    if (found) openTrackedAppeal(found, { save: false });
+    if (found) {hideTrackedResult();openTrackedAppeal(found, { save: false });}
   });
 
   const list = $('#saved-list');
@@ -841,11 +869,13 @@ function initTrack() {
     const btn = $('#track-message-submit');
     setLoading(btn, true);
     try {
+      const epoch=state.track.epoch;
       const updated = await appendToAppeal(state.track.code, {
         type: 'user_message',
         text,
         by: 'user'
       });
+      if(epoch!==state.track.epoch)return;
       if (updated && typeof updated === 'object' && updated.history) state.track.appeal = updated;
       textarea.value = '';
       renderTrackResult();
@@ -858,9 +888,8 @@ function initTrack() {
   });
 
   $('#track-exit-btn')?.addEventListener('click', () => {
-    $('#track-result').hidden = true;
-    state.track.appeal = null;
-    state.track.open = false;
+    hideTrackedResult({forget:true});
+    $('#track-access-key').value='';
     renderSavedAppeals();
     $('#track-code')?.focus();
   });
@@ -918,6 +947,7 @@ async function runEmailLookup() {
   const errEl = $('#track-email-error');
   const btn = $('#track-email-submit');
   const email = (input?.value || '').trim();
+  hideTrackedResult(); const epoch=state.track.epoch;state.track.emailQuery='';state.track.emailResults=[];renderEmailResults();
   if (errEl) errEl.textContent = '';
 
   if (!isValidEmail(email)) {
@@ -929,11 +959,12 @@ async function runEmailLookup() {
   setLoading(btn, true);
   try {
     const list = await searchAppealsByEmail(email);
+    if(epoch!==state.track.epoch)return;
     state.track.emailQuery = email;
     state.track.emailResults = list || [];
     renderEmailResults();
   } catch (err) {
-    if (errEl) errEl.textContent = err?.message || t('track.email.error');
+    if (epoch===state.track.epoch&&errEl) errEl.textContent = err?.message || t('track.email.error');
   } finally {
     setLoading(btn, false);
   }
@@ -962,6 +993,9 @@ async function runTrackLookup() {
   const errEl = $('#track-error');
   const btn = $('#track-submit');
   const code = (codeInput?.value || '').trim().toUpperCase();
+  if(state.track.busy)return;
+  hideTrackedResult();
+  const epoch=state.track.epoch;
 
   if (errEl) errEl.textContent = '';
   if (!code) {
@@ -975,18 +1009,22 @@ async function runTrackLookup() {
     return;
   }
 
+  state.track.busy=true;
   setLoading(btn, true);
   try {
     const res = await verifyAppealAccess(code,$('#track-access-key')?.value.trim());
+    if(epoch!==state.track.epoch)return;
     if (!res.ok) {
       if (errEl) errEl.textContent = res.reason || t('track.failed');
       $('#track-result').hidden = true;
       return;
     }
+    $('#track-access-key').value='';
     await openTrackedAppeal(res.appeal, { save: true });
   } catch (err) {
-    if (errEl) errEl.textContent = err?.message || t('track.failed');
+    if (epoch===state.track.epoch&&errEl) errEl.textContent = err?.message || t('track.failed');
   } finally {
+    state.track.busy=false;
     setLoading(btn, false);
   }
 }
@@ -1250,7 +1288,7 @@ function initChatbot() {
     onEscape: () => { state.chat.escHandled = true; }
   });
 
-  launcher.addEventListener('click', () => toggleChat(true));
+  launcher.addEventListener('click', () => toggleChat(!state.chat.open));
   close?.addEventListener('click', () => toggleChat(false));
 
   panel.addEventListener('click', (e) => {
@@ -1352,6 +1390,7 @@ function toggleChat(open) {
   const panel = $('#chat-panel');
   const launcher = $('#chat-launcher');
   if (!panel || !launcher) return;
+  if(open&&!state.chat.open)chatReturnFocus=document.activeElement;
   state.chat.open = open;
   panel.hidden = !open;
   launcher.setAttribute('aria-expanded', String(open));
@@ -1363,6 +1402,8 @@ function toggleChat(open) {
   } else {
     panel.classList.remove('open');
     if (chatWin && chatWin.isFullscreen()) chatWin.exitFullscreen();
+    if(chatReturnFocus?.isConnected&&chatReturnFocus.offsetWidth)chatReturnFocus.focus({preventScroll:true});else launcher.focus({preventScroll:true});
+    chatReturnFocus=null;
   }
 }
 
@@ -1499,7 +1540,7 @@ async function sendChatMessage(question) {
     if(state.chat.busy) avatar('ready');
     state.chat.busy = false;
     $('#chat-send')?.removeAttribute('disabled');
-    $('#chat-input')?.focus();
+    if(state.chat.open)$('#chat-input')?.focus();
   }
 }
 
@@ -1546,6 +1587,13 @@ function init() {
   initAuth();
   initAccount();
   initApplyForm();
+  $$('[data-quick-category]').forEach(button=>button.addEventListener('click',()=>{
+    if(state.apply.submitting)return;
+    const category=$('#f-category');
+    if(state.apply.lastResult)resetApply();
+    if(category.value&&category.value!==button.dataset.quickCategory&&!confirm(t('polish.changeCategory')))return;
+    navigate('apply');state.apply.step=1;updateStepper();category.value=button.dataset.quickCategory;category.dispatchEvent(new Event('change'));category.focus();
+  }));
   $('#faq-search').addEventListener('input', filterFAQ);
   $('#draft-clear').addEventListener('click', () => {
     if (window.confirm(t('draft.confirm'))) resetApply();
@@ -1573,7 +1621,16 @@ function init() {
   onLangChange(() => { handleLangChange(); filterFAQ(); });
 
   // Sessiya vəziyyəti dəyişdikdə başlıqdakı hesab göstəricisini yenilə
-  subscribeAuth(() => {
+  let previousUser=getAuthState().user?.id||null;
+  subscribeAuth((auth) => {
+    const nextUser=auth.user?.id||null;
+    if(previousUser&&previousUser!==nextUser){
+      clearPrivateSession();hideTrackedResult();state.track.emailQuery='';state.track.emailResults=[];
+      $('#track-code').value='';$('#track-access-key').value='';$('#track-email').value='';renderEmailResults();renderSavedAppeals();
+      resetApply();$('#success-code').textContent='';$('#success-access-key').textContent='';
+      $('#chat-messages').replaceChildren();state.chat.messages=[];addChatMessage('bot',t('chat.greeting'),[]);
+    }
+    previousUser=nextUser;
     updateAccountIndicator();
     if (state.route === 'account') openAccount();
   });
