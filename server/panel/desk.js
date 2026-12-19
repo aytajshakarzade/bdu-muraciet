@@ -43,8 +43,8 @@ function render(){
   const status=$('filter').value
   const q=fold($('search').value.trim())
   const sla=$('sla-filter').value
-  const stats=[['','Hamısı','layer-group'],['new','Yeni','file-lines'],['in_review','Baxılır','clock'],['resolved','Həll olundu','circle-check']]
-  $('stats').innerHTML=stats.map(([id,name,img])=>`<button data-filter="${id}" aria-pressed="${status===id}"><span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-${img}"></i></span><span>${name}<strong>${items.filter(a=>!id||a.status===id).length}</strong></span></button>`).join('')
+  const stats=[['','Hamısı','folder'],['new','Yeni','note'],['in_review','Baxılır','buddy'],['resolved','Həll olundu','lens']]
+  $('stats').innerHTML=stats.map(([id,name,img])=>`<button data-filter="${id}" aria-pressed="${status===id}"><img src="/img/${img}.webp" alt=""><span>${name}<strong>${items.filter(a=>!id||a.status===id).length}</strong></span></button>`).join('')
   $('tickets').innerHTML=items.filter(a=>(!status||status===a.status)&&(!sla||a.sla_state===sla)&&fold([a.subject,a.code,a.full_name,a.email,a.categoryName].join(' ')).includes(q)).map(a=>`
     <button data-code="${esc(a.code)}" aria-current="${a.code===current?.code}">
     <span class="row">${tag(a)}<time>${date(a.updated_at)}</time></span>
@@ -185,7 +185,6 @@ $('suggest').onclick=()=>{
 }
 const active=a=>!['resolved','rejected'].includes(a.status)
 function tab(show){
-  $('admin-heading').textContent=show?'Analitika':'Müraciətlər'
   $('staff-panel').hidden=true
   $('staffTab').setAttribute('aria-pressed','false')
   $('report').hidden=!show
@@ -214,7 +213,6 @@ setInterval(()=>{if(!document.hidden&&!$('inbox').hidden)refresh()},10000)
 
 $('staffTab').onclick=async()=>{
  if(staff?.role!=='super_admin')return
- $('admin-heading').textContent='İdarəetmə'
  $('report').hidden=$('mail').hidden=true
  $('staff-panel').hidden=false
  for(const id of ['queueTab','reportTab'])$(id).setAttribute('aria-pressed','false')
