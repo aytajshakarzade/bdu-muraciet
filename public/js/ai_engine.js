@@ -7,6 +7,25 @@ const BAD_PATTERNS = [
   "kodları", "kodunu", "api key", "token"
 ];
 
+let questions;
+function lookupQuestion(items, text) {
+  const key = value => normalizeAz(value).replace(/[^a-z0-9]+/g, " ").trim();
+  if (!questions) {
+    questions = new Map();
+    for (const item of items) {
+      for (const alt of item.alternate_questions || []) {
+        if (!questions.has(key(alt))) questions.set(key(alt), item);
+      }
+    }
+    for (const item of items) if (item.question) questions.set(key(item.question), item);
+  }
+  const q = key(text).replace(/^salam /, "");
+  if (!q) return;
+  if (/^(?:bdu(?: da|da)? )?(?:nece (?:dene )?fakulte (?:var|vardir)|fakultelerin sayi|fakulte sayi)$/.test(q))
+    return items.find(i=>i.id==="hack.ba.faculty_count");
+  return questions.get(q);
+}
+
 let KB_CACHE = null;
 
 async function loadKB() {
@@ -134,6 +153,18 @@ window.BDU_AI_CHECK = async function (rawText, existingTickets = []) {
 
   // 3. BDU bilik bazasından ən uyğun məlumatları tap (RAG context üçün)
   const kbItems = await loadKB();
+  const exact = !hasPII && !existingTickets.length && lookupQuestion(kbItems, sanitized);
+  if (exact && exact.answer) {
+    const count = exact.id === 'hack.ba.faculty_count';
+    const list = exact.id === 'm04';
+    return { local: true, topic: count ? 'faculties' : null, kb_answer: {
+      found: true,
+      answer: count ? 'BDU-nun bakalavriat siyahısında **16 fakültə** var.'
+        : exact.answer.split(/\n+Mənbə — /)[0].trim(),
+      source_title: count || list ? 'BDU · Fakültələr və ixtisaslar' : exact.source_title,
+      source_url: exact.source_url
+    }};
+  }
   const scored = kbItems
     .map(item => {
       const titleQ = `${item.title || ""} ${item.question || ""} ${item.keywords || ""}`;
@@ -160,7 +191,7 @@ window.BDU_AI_CHECK = async function (rawText, existingTickets = []) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question: sanitized, context: contextText }),
-      signal: AbortSignal.timeout(20000)
+      signal: AbortSignal.timeout(6500)
     });
     if (res.ok) {
       const data = await res.json();
@@ -218,6 +249,7 @@ window.BDU_AI_CHECK = async function (rawText, existingTickets = []) {
   }
 
   return {
+    local: !aiText,
     blocked: false,
     is_duplicate,
     similarity_score: Number(maxSim.toFixed(2)),

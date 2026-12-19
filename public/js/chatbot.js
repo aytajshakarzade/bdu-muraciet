@@ -179,7 +179,7 @@ export async function answerQuestion({ question, baseUrl = '', timeoutMs = 25000
     try {
       const data = await window.BDU_AI_CHECK(question, existingTickets);
       const normalized = normalizeTicketResponse(data);
-      return { ...normalized, error: null };
+      return { ...normalized, usedAI: !data.local, topic: data.topic, error: null };
     } catch (err) {
       console.warn('BDU_AI_CHECK xətası:', err);
     }

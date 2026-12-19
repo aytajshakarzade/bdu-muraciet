@@ -1,3 +1,4 @@
+import { quickReply } from './dialogue.js';
 /**
  * BDU Müraciət Sistemi — ictimai tətbiq
  * Router: / (ana səhifə), /apply (sorğu göndər), /track (izləmə), /account (hesab)
@@ -1269,7 +1270,7 @@ function initChatbot() {
 
   panel.addEventListener('click', (e) => {
     const sug = e.target.closest('[data-suggestion]');
-    if (!sug) return;
+    if (!sug || state.chat.busy) return;
     const wrap = $('#chat-suggestions');
     if (wrap && wrap.dataset.suppressClick === '1') {
       delete wrap.dataset.suppressClick;
@@ -1354,7 +1355,7 @@ function toggleChat(open) {
   launcher.setAttribute('aria-expanded', String(open));
   launcher.classList.toggle('is-open', open);
   if (open) {
-    $('#chat-input')?.focus();
+    if (!matchMedia('(pointer: coarse)').matches) $('#chat-input')?.focus();
     panel.classList.add('open');
     scrollChatToBottom();
   } else {
@@ -1395,7 +1396,7 @@ function addChatMessage(role, text, sources = [], meta = {}) {
   const srcHtml = sources?.length
     ? `<div class="chat-sources">
          <span class="chat-sources-title"><i class="fa-solid fa-bookmark" aria-hidden="true"></i> ${escapeHtml(t('chat.source'))}</span>
-         <ul>${sources.map((s) => `<li>${s.url
+         <ul>${sources.map((s) => `<li>${/^https?:\/\//i.test(s.url)
            ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title || s.source || t('chat.source'))}</a>`
            : escapeHtml(s.title || s.source || t('chat.source'))}</li>`).join('')}</ul>
        </div>`
@@ -1406,20 +1407,26 @@ function addChatMessage(role, text, sources = [], meta = {}) {
   const dupHtml = meta.duplicate?.isDuplicate
     ? `<p class="chat-dup"><i class="fa-solid fa-clone" aria-hidden="true"></i> ${escapeHtml(meta.duplicate.message || '')}</p>`
     : '';
-  const badgeHtml = role === 'bot'
-    ? (meta.usedAI
-        ? `<span class="chat-ai-badge"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> ${escapeHtml(t('chat.fromAI'))}</span>`
-        : `<span class="chat-ai-badge chat-ai-badge-local"><i class="fa-solid fa-database" aria-hidden="true"></i> ${escapeHtml(t('chat.fromLocal'))}</span>`)
-    : '';
-
   el.innerHTML = `
     <div class="chat-bubble">${formatChatText(text)}${errHtml}</div>
     ${dupHtml}
-    ${badgeHtml}
     ${srcHtml}
   `;
+  if (meta.topic === 'faculties') {
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'chat-more';
+    more.textContent = 'Fakültələrin siyahısını göstər →';
+    more.onclick = () => {
+      if (state.chat.busy) return;
+      more.remove();
+      sendChatMessage('BDU-da hansı fakültələr var?');
+    };
+    el.append(more);
+  }
   box.appendChild(el);
   scrollChatToBottom();
+  if (el.offsetHeight > box.clientHeight) box.scrollTop -= el.offsetHeight - box.clientHeight;
   return el;
 }
 
@@ -1455,8 +1462,9 @@ async function sendChatMessage(question) {
   const typing = showTyping();
 
   try {
-    const result = await answerQuestion({
-      question,
+    const quick = quickReply(question, state.chat.topic);
+    const result = quick?.text ? quick : await answerQuestion({
+      question: quick?.lookup || question,
       baseUrl: state.chat.aiUrl,
       timeoutMs: CONFIG.ai.timeoutMs
     });
@@ -1469,11 +1477,12 @@ async function sendChatMessage(question) {
       updateChatModeBadge(false);
     }
     addChatMessage('bot', result.text, result.sources, {
-      usedAI: result.usedAI,
+      topic: result.topic,
       duplicate: result.duplicate,
       error: result.error ? t('chat.errorAI') : null
     });
-    offerAction(question);
+    state.chat.topic = result.topic;
+    if (result.offer && !result.blocked) offerAction(question);
     state.chat.messages.push({ role: 'assistant', text: result.text });
   } catch (err) {
     typing?.remove();
@@ -1587,14 +1596,12 @@ if (document.readyState === 'loading') {
 import {draft} from './workflow.js'
 import {getAppeal} from './store.js'
 function offerAction(question) {
-  const d=draft(question), cat=getCategory(d.category)
-  const card=document.createElement('section')
-  card.className='flow-card'
-  card.innerHTML=`<strong>${d.subject==='Dərs cədvəlində uyğunsuzluq'?'Məsələniz dərs cədvəli və tədrisin təşkili ilə əlaqəlidir. ':''}Bununla bağlı müraciət yarada bilərsiniz.</strong>
-    <p>Kateqoriya · ${escapeHtml(cat.label)}</p><p>Mövzu · ${escapeHtml(d.subject)}</p>
-    <p>Məsul bölmə · ${escapeHtml(localizeUnit(cat.unitCanonical))}</p>
-    <button type="button" class="btn btn-primary">Müraciət yarat</button>`
-  card.querySelector('button').onclick=()=>{
+  const d=draft(question)
+  const card=document.createElement('button')
+  card.type='button'
+  card.className='chat-more'
+  card.textContent=t('home.quick.apply')+' →'
+  card.onclick=()=>{
     if(state.apply.submitting) return
     const old=collectApplyData()
     if(!state.apply.lastResult && (old.subject||old.description||state.apply.files.length) &&
