@@ -588,7 +588,7 @@ function renderReview() {
 
 function showDraft(visible) {
   $('#draft-bar').hidden = !visible;
-  const label = $('.hero-actions .btn-primary span');
+  const label = $('#service-apply');
   label.dataset.i18n = visible ? 'draft.resume' : 'home.apply';
   label.textContent = t(label.dataset.i18n);
 }
@@ -1293,13 +1293,30 @@ function initChatbot() {
     await sendChatMessage(question);
   });
 
+  const steps = $('#steps');
+  $('#steps-toggle').addEventListener('click', e => {
+    steps.hidden = !steps.hidden;
+    e.currentTarget.setAttribute('aria-expanded', String(!steps.hidden));
+    if (!steps.hidden) steps.scrollIntoView({block:'nearest'});
+  });
+  function askFromHome(value) {
+    toggleChat(true);
+    const input = $('#chat-input');
+    if (value && !state.chat.busy && !input.value.trim()) {
+      input.value = value;
+      form.requestSubmit();
+      $('#ask-text').value = '';
+    } else input.focus();
+  }
+  $('#ask').addEventListener('submit', e => {
+    e.preventDefault();
+    askFromHome($('#ask-text').value.trim());
+  });
+  for (const chip of $$('[data-topic]')) {
+    chip.addEventListener('click', () => askFromHome(getSuggestedQuestions()[Number(chip.dataset.topic)]));
+  }
   $('#home-chat-btn')?.addEventListener('click', () => toggleChat(true));
   $('#home-chat-btn-2')?.addEventListener('click', () => toggleChat(true));
-  $('#how-chat-btn')?.addEventListener('click', () => {
-    toggleChat(true);
-    $('#chat-input')?.focus();
-  });
-
   initSuggestionScroller();
   renderChatSuggestions();
   if (!state.chat.messages.length) {

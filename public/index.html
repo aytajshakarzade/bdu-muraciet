@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Bakı Dövlət Universiteti üzrə müraciətlərin onlayn göndərilməsi, yönləndirilməsi və statusunun izlənməsi sistemi.">
-  <meta name="theme-color" content="#1A4E73">
+  <meta name="theme-color" content="#f9f8fd">
   <title data-i18n="app.name">BDU Müraciət Sistemi</title>
   <link rel="icon" type="image/png" href="/img/favicon.png">
   <link rel="apple-touch-icon" href="/img/logo-192.png">
@@ -29,10 +29,71 @@
       </a>
 
       <nav class="main-nav" id="main-nav" data-i18n-aria-label="a11y.menu" aria-label="Əsas menyu">
-        <a href="/" data-nav="home"><i class="fa-solid fa-house" aria-hidden="true"></i> <span data-i18n="nav.home">Ana səhifə</span></a>
-        <a href="/apply" data-nav="apply"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-i18n="nav.apply">Sorğu göndər</span></a>
-        <a href="/track" data-nav="track"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span data-i18n="nav.track">İzləmə</span></a>
-        <a href="/account" data-nav="account" id="account-nav-link" data-i18n-title="nav.accountTitle" title="Hesabınıza daxil olun"><i class="fa-solid fa-circle-user" aria-hidden="true"></i> <span class="account-nav-label" data-i18n="nav.account">Hesab</span></a>
+        <a href="/" data-nav="home"><svg aria-hidden="true"
+  class="lucide lucide-house"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg> <span data-i18n="nav.home">Ana səhifə</span></a>
+        <a href="/apply" data-nav="apply"><svg aria-hidden="true"
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg> <span data-i18n="nav.apply">Sorğu göndər</span></a>
+        <a href="/track" data-nav="track"><svg aria-hidden="true"
+  class="lucide lucide-scan-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <circle cx="12" cy="12" r="3" />
+  <path d="m16 16-1.9-1.9" />
+</svg> <span data-i18n="nav.track">İzləmə</span></a>
+        <a href="/account" data-nav="account" id="account-nav-link" data-i18n-title="nav.accountTitle" title="Hesabınıza daxil olun"><svg aria-hidden="true"
+  class="lucide lucide-circle-user-round"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17.925 20.056a6 6 0 0 0-11.851.001" />
+  <circle cx="12" cy="11" r="4" />
+  <circle cx="12" cy="12" r="10" />
+</svg> <span class="account-nav-label" data-i18n="nav.account">Hesab</span></a>
       </nav>
 
       <div class="header-tools" id="header-tools">
@@ -49,50 +110,190 @@
 
   <main id="main">
     <section class="view" id="view-home" data-view="home">
-      <div class="hero">
-        <div class="container hero-inner">
-          <div class="hero-copy">
-            <span class="eyebrow"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> <span data-i18n="home.eyebrow">Bakı Dövlət Universiteti</span></span>
-            <h1 data-i18n-html="home.h1">Müraciətinizi göndərin, <span>gedişatı izləyin</span></h1>
-            <p class="lead" data-i18n="home.lead">
-              Məsələnizi onlayn göndərin — anonim və ya adınızla. Müraciət kateqoriyaya uyğun məsul bölməyə
-              yönləndirilir, statusu isə unikal kod ilə istənilən vaxt izlənir.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary btn-lg" href="/apply"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-i18n="home.apply">Sorğu göndər</span></a>
-              <a class="btn btn-ghost btn-lg" href="/track"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span data-i18n="home.track">Statusu yoxla</span></a>
-            </div>
+      <div class="container desk">
+        <section class="welcome">
+          <div class="welcome-copy">
+            <div class="hello"><span aria-hidden="true">👋</span> <span data-i18n="portal.hello"></span></div>
+            <h1 data-i18n-html="portal.head"></h1>
+            <form id="ask" autocomplete="off">
+              <svg aria-hidden="true"
+  class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+              <input id="ask-text" data-i18n-placeholder="portal.ask" data-i18n-aria-label="chat.inputLabel" maxlength="500">
+              <button type="submit" data-i18n-aria-label="chat.send"><svg aria-hidden="true"
+  class="lucide lucide-arrow-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</svg></button>
+            </form>
+            <div class="topics"><button type="button" data-topic="0"><svg aria-hidden="true"
+  class="lucide lucide-graduation-cap"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg><span data-i18n="portal.chip0"></span></button><button type="button" data-topic="1"><svg aria-hidden="true"
+  class="lucide lucide-book-open"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg><span data-i18n="portal.chip1"></span></button><button type="button" data-topic="4"><svg aria-hidden="true"
+  class="lucide lucide-map-pin"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</svg><span data-i18n="portal.chip4"></span></button></div>
           </div>
-          <img class="campus" src="/img/campus.svg" alt="" fetchpriority="high">
+          <button type="button" class="scholar" id="home-chat-btn" data-i18n-aria-label="chat.launcher">
+            <span aria-hidden="true" class="twinkle"></span><span aria-hidden="true" class="twinkle"></span>
+            <img src="/img/scholar.webp" width="1100" height="800" alt="" fetchpriority="high">
+          </button>
+        </section>
+        <div class="service-title">
+          <h2 data-i18n="portal.services"></h2>
+          <button id="steps-toggle" type="button" aria-expanded="false" aria-controls="steps">
+            <svg aria-hidden="true"
+  class="lucide lucide-circle-help"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+  <path d="M12 17h.01" />
+</svg> <span data-i18n="home.how.title"></span> <svg aria-hidden="true"
+  class="lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+          </button>
         </div>
-      </div>
-      <div class="container">
-          <aside class="hero-card" data-i18n-aria-label="home.quickLabel" aria-label="Sürətli keçidlər">
-            <h2 data-i18n="home.quick.title">Nə etmək istəyirsiniz?</h2>
-            <a class="quick-card" href="/apply">
-              <span class="quick-icon"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></span>
-              <span><strong data-i18n="home.quick.apply">Yeni müraciət göndər</strong><small data-i18n="home.quick.applySub">3 addımlıq sadə forma</small></span>
-              <i class="fa-solid fa-arrow-right quick-arrow" aria-hidden="true"></i>
-            </a>
-            <a class="quick-card" href="/track">
-              <span class="quick-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span>
-              <span><strong data-i18n="home.quick.track">Müraciətin statusunu yoxla</strong><small data-i18n="home.quick.trackSub">Kod və ya e-poçt ilə izləmə</small></span>
-              <i class="fa-solid fa-arrow-right quick-arrow" aria-hidden="true"></i>
-            </a>
-            <button class="quick-card" type="button" id="home-chat-btn">
-              <span class="quick-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
-              <span><strong data-i18n="home.quick.ai">AI köməkçidən soruş</strong><small data-i18n="home.quick.aiSub">Mənbəli cavablar</small></span>
-              <i class="fa-solid fa-arrow-right quick-arrow" aria-hidden="true"></i>
-            </button>
-          </aside>
-        <section class="section" aria-labelledby="how-title">
-          <div class="section-head">
-            <div>
-              <h2 class="section-title" id="how-title" data-i18n="home.how.title">Müraciət necə işləyir?</h2>
-              <p class="muted" data-i18n="home.how.sub">Dörd sadə mərhələ — qeydiyyatdan nəticəyə qədər hər addım şəffaf görünür.</p>
-            </div>
-          </div>
-
+        <div class="services">
+          <a href="/apply" class="service">
+            <img src="/img/note.webp" alt="" width="92" height="92">
+            <span><strong data-i18n="home.apply" id="service-apply"></strong><small data-i18n="portal.applySub"></small></span>
+            <svg aria-hidden="true"
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+          </a>
+          <a href="/track" class="service">
+            <img src="/img/lens.webp" alt="" width="92" height="92">
+            <span><strong data-i18n="home.quick.track" id="service-track"></strong><small data-i18n="portal.trackSub"></small></span>
+            <svg aria-hidden="true"
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+          </a>
+          <a href="/account" class="service">
+            <img src="/img/folder.webp" alt="" width="92" height="92">
+            <span><strong data-i18n="portal.account" id="service-account"></strong><small data-i18n="portal.accountSub"></small></span>
+            <svg aria-hidden="true"
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+          </a>
+        </div>
+        <section id="steps" hidden>
           <div class="flow" id="how-flow">
             <div class="flow-track" aria-hidden="true"><span class="flow-pulse"></span></div>
 
@@ -125,21 +326,28 @@
             </article>
           </div>
 
-          <div class="ai-note" id="how-ai-note">
-            <span class="ai-note-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
-            <p data-i18n="home.aiNote">
-              Çətinlik çəkirsinizsə, süni intellekt (AI) çatbotumuzdan dəstək alın.
-            </p>
-            <button type="button" class="ai-note-link" id="how-chat-btn">
-              <span data-i18n="home.aiNoteBtn">AI çatbotu aç</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </button>
-          </div>
         </section>
-
-        <section class="section" aria-labelledby="faq-title">
+        <section class="answers" aria-labelledby="faq-title">
+          <div>
           <h2 class="section-title" id="faq-title" data-i18n="home.faq.title">Tez-tez verilən suallar</h2>
           <input type="search" id="faq-search" data-i18n-placeholder="faq.search" data-i18n-aria-label="faq.search">
           <p hidden id="faq-empty" role="status" data-i18n="faq.empty"></p>
+          <button type="button" id="home-chat-btn-2"><img width="42" height="42" src="/img/buddy.webp" alt=""><span data-i18n="home.aiNoteBtn"></span><svg aria-hidden="true"
+  class="lucide lucide-arrow-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg></button>
+          </div>
           <div class="faq-list" id="home-faq">
             <details>
               <summary data-i18n="home.faq.q1">Müraciət anonim göndərilə bilərmi?</summary>
@@ -159,26 +367,12 @@
             </details>
           </div>
         </section>
-
-        <section class="section">
-          <div class="cta-band">
-            <div>
-              <h2 data-i18n="home.cta.title">Sualınız var? Köməkçidən soruşun</h2>
-              <p data-i18n="home.cta.text">Universitet haqqında məlumatı AI köməkçidən alın və ya birbaşa sorğu göndərin.</p>
-            </div>
-            <div class="cta-actions">
-              <button class="btn btn-primary btn-lg" type="button" id="home-chat-btn-2"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> <span data-i18n="home.cta.ask">Köməkçidən soruş</span></button>
-              <a class="btn btn-outline-light btn-lg" href="/apply"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-i18n="home.cta.apply">Sorğu göndər</span></a>
-            </div>
-          </div>
-        </section>
       </div>
     </section>
 
     <section class="view" id="view-apply" data-view="apply" hidden>
       <div class="container page-container">
-        <header class="page-head">
-          <p class="eyebrow eyebrow-dark"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-i18n="apply.eyebrow">Yeni sorğu</span></p>
+        <header class="page-head"><img class="page-art" alt="" src="/img/note.webp">
           <h1 data-i18n="apply.title">Sorğu göndər</h1>
           <p class="muted" data-i18n="apply.sub">Form 3 sadə addımdan ibarətdir. Məlumatlarınız yalnız müraciətə baxılması üçün istifadə olunur.</p>
         </header>
@@ -217,7 +411,11 @@
 
             <div class="field">
               <label for="f-attachments"><span data-i18n="apply.attach">Fayl əlavə et</span> <span class="optional" data-i18n="apply.optional">(istəyə bağlı)</span></label>
-              <input type="file" id="f-attachments" name="attachments" multiple accept=".pdf,.png,.jpg,.jpeg,.docx,.txt">
+              <div class="file-drop">
+                <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+                <span data-i18n="portal.pick"></span>
+                <input type="file" id="f-attachments" name="attachments" multiple accept=".pdf,.png,.jpg,.jpeg,.docx,.txt">
+              </div>
               <p class="hint" data-i18n="apply.attachHint">PDF, PNG, JPG, DOCX, TXT. Hər fayl maksimum 5 MB, cəmi 3 fayl.</p>
               <ul class="attachment-list" id="attachment-list" aria-live="polite"></ul>
               <p class="field-error" id="f-attachments-error" role="alert"></p>
@@ -395,8 +593,7 @@
 
     <section class="view" id="view-account" data-view="account" hidden>
       <div class="container page-container">
-        <header class="page-head">
-          <p class="eyebrow eyebrow-dark"><i class="fa-solid fa-circle-user" aria-hidden="true"></i> <span data-i18n="account.eyebrow">Şəxsi hesab</span></p>
+        <header class="page-head"><img class="page-art" alt="" src="/img/folder.webp">
           <h1 data-i18n="account.title">Hesabınız</h1>
           <p class="muted" data-i18n="account.sub">Qeydiyyatdan keçin, hesabınıza daxil olun və şəxsi məlumatlarınızı idarə edin. Sessiya bu cihazda saxlanılır — səhifəni yenilədikdə yenidən giriş tələb olunmur.</p>
         </header>
@@ -410,8 +607,7 @@
 
     <section class="view" id="view-track" data-view="track" hidden>
       <div class="container page-container">
-        <header class="page-head">
-          <p class="eyebrow eyebrow-dark"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span data-i18n="track.eyebrow">İzləmə</span></p>
+        <header class="page-head"><img class="page-art" alt="" src="/img/lens.webp">
           <h1 data-i18n="track.title">Müraciətin gedişatı</h1>
           <p class="muted" data-i18n="track.sub">Müraciətin statusunu görmək üçün müraciət kodunu, ya da e-poçtunuzu daxil edin — prosesin bütün mərhələlərini, tarixçəni və cavabları görəcəksiniz.</p>
         </header>
@@ -568,7 +764,7 @@
 
   <div class="chatbot" id="chatbot">
     <button class="chat-launcher" id="chat-launcher" type="button" data-i18n-aria-label="chat.launcher" aria-label="AI köməkçini aç" aria-expanded="false" aria-controls="chat-panel">
-      <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+      <img class="mini-owl" src="/img/buddy.webp" alt="">
       <span class="chat-launcher-badge" id="chat-launcher-badge" hidden></span>
     </button>
 
@@ -578,7 +774,7 @@
           <i class="fa-solid fa-grip-vertical" aria-hidden="true"></i>
         </button>
         <div class="chat-title">
-          <span class="chat-avatar"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+          <span class="chat-avatar"><img class="mini-owl" src="/img/buddy.webp" alt=""></span>
           <div>
             <strong data-i18n="chat.title">BDU AI köməkçi</strong>
             <small id="chat-mode-badge" class="chat-mode" data-i18n="chat.badge.connecting">Bağlanır…</small>
